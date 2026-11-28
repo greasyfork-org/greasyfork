@@ -124,4 +124,26 @@ class UserTest < ActiveSupport::TestCase
   test '#search_data' do
     assert_not_empty User.first.search_data
   end
+
+  test 'serialization does not expose fields outside the public allowlist' do
+    user = users(:one)
+
+    serialized = user.serializable_hash(only: [:id, :email, :encrypted_password, :current_sign_in_ip, :otp_secret])
+
+    assert_includes serialized.keys, 'id'
+    assert_includes serialized.keys, :url
+    assert_not_includes serialized.keys, 'email'
+    assert_not_includes serialized.keys, 'encrypted_password'
+    assert_not_includes serialized.keys, 'current_sign_in_ip'
+    assert_not_includes serialized.keys, 'otp_secret'
+  end
+
+  test 'serialization does not expose public fields through excluded options' do
+    user = users(:one)
+
+    serialized = user.serializable_hash(only: [:name])
+
+    assert_includes serialized.keys, 'name'
+    assert_not_includes serialized.keys, 'email'
+  end
 end
