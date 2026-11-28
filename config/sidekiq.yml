@@ -16,6 +16,9 @@
     banned_user_delete_job:
       cron: '0 0 0 * * *'
       class: BannedUserDeleteJob
+    banned_email_hash_cleanup_job:
+      cron: '0 0 0 * * *'
+      class: BannedEmailHashCleanupJob
     discussion_read_cleanup_job:
       interval: '1h'
       class: DiscussionReadCleanupJob
