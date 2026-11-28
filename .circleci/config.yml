@@ -56,8 +56,10 @@ jobs:
       - run:
           name: Install and enable Corepack
           command: |
-            sudo npm install --global corepack@0.34.5
-            sudo corepack enable
+            npm install --global --prefix /tmp/corepack corepack@0.34.5
+            echo 'export PATH="/tmp/corepack/bin:$PATH"' >> "$BASH_ENV"
+            export PATH="/tmp/corepack/bin:$PATH"
+            corepack enable --install-directory /tmp/corepack/bin
       - restore_cache:
           keys:
             - yarn-cache-{{ checksum "yarn.lock" }}
