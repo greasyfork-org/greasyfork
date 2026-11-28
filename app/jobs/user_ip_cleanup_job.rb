@@ -7,6 +7,7 @@ class UserIpCleanupJob
     cutoff = 1.year.ago
     User.where.not(current_sign_in_ip: nil).where(current_sign_in_at: ..cutoff)
         .or(User.where.not(last_sign_in_ip: nil).where(last_sign_in_at: ..cutoff))
+        .limit(10_000)
         .find_each do |user|
       user.with_lock(requires_new: true) do
         attributes = {}
