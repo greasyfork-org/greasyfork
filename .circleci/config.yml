@@ -53,11 +53,12 @@ jobs:
       - run:
           name: Grant privileges to create parallel test DBs
           command: echo "GRANT ALL PRIVILEGES ON *.* TO user@'%';FLUSH PRIVILEGES" | mysql -uroot -p$MYSQL_ROOT_PASSWORD
+      - run: corepack enable
       - restore_cache:
           keys:
             - yarn-cache-{{ checksum "yarn.lock" }}
             - yarn-cache
-      - run: bin/yarn
+      - run: bin/yarn install --immutable
       - save_cache:
           key: yarn-cache-{{ checksum "yarn.lock" }}
           paths:

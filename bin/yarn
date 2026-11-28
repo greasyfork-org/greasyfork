@@ -3,17 +3,17 @@ require 'pathname'
 
 APP_ROOT = File.expand_path('..', __dir__)
 Dir.chdir(APP_ROOT) do
-  executable_path = ENV["PATH"].split(File::PATH_SEPARATOR).find do |path|
+  corepack_path = ENV["PATH"].split(File::PATH_SEPARATOR).find do |path|
     normalized_path = File.expand_path(path)
 
-    normalized_path != __dir__ && File.executable?(Pathname.new(normalized_path).join('yarn'))
+    normalized_path != __dir__ && File.executable?(Pathname.new(normalized_path).join('corepack'))
   end
 
-  if executable_path
-    exec File.expand_path(Pathname.new(executable_path).join('yarn')), *ARGV
+  if corepack_path
+    exec File.expand_path(Pathname.new(corepack_path).join('corepack')), 'yarn', *ARGV
   else
-    $stderr.puts "Yarn executable was not detected in the system."
-    $stderr.puts "Download Yarn at https://yarnpkg.com/en/docs/install"
+    $stderr.puts "Corepack executable was not detected in the system."
+    $stderr.puts "Install Corepack at https://yarnpkg.com/corepack"
     exit 1
   end
 end
