@@ -76,7 +76,6 @@ jobs:
       - save_cache:
           key: precompile-cache
           paths:
-            - public/packs-test
-            - tmp/cache/webpacker
+            - public/vite-test
       - run: mkdir -p tmp/sockets
       - run: bin/rails test:all
