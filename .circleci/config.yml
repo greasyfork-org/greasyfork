@@ -53,11 +53,18 @@ jobs:
       - run:
           name: Grant privileges to create parallel test DBs
           command: echo "GRANT ALL PRIVILEGES ON *.* TO user@'%';FLUSH PRIVILEGES" | mysql -uroot -p$MYSQL_ROOT_PASSWORD
+      - run:
+          name: Install and enable Corepack
+          command: |
+            npm install --global --prefix /tmp/corepack corepack@0.34.5
+            echo 'export PATH="/tmp/corepack/bin:$PATH"' >> "$BASH_ENV"
+            export PATH="/tmp/corepack/bin:$PATH"
+            corepack enable --install-directory /tmp/corepack/bin
       - restore_cache:
           keys:
             - yarn-cache-{{ checksum "yarn.lock" }}
             - yarn-cache
-      - run: bin/yarn
+      - run: bin/yarn install --immutable
       - save_cache:
           key: yarn-cache-{{ checksum "yarn.lock" }}
           paths:
