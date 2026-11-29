@@ -31,4 +31,11 @@ class LocalizedRequestTest < ActionDispatch::IntegrationTest
     get '/invalidlocale/scripts/1/code/Name.user.js'
     assert_response :moved_permanently
   end
+
+  test 'sets url locale before authenticating the user' do
+    I18n.with_locale(:ja) do
+      get '/de/scripts/1/code/Name.user.js'
+      assert_equal :de, I18n.locale
+    end
+  end
 end

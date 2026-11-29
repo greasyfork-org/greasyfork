@@ -32,6 +32,10 @@ module LocalizedRequest
       return
     end
 
+    # Set the URL locale before current_user is called, since authenticating a
+    # timed-out user can generate a Devise message before this method continues.
+    Pagy::I18n.locale = I18n.locale = params[:locale] if I18n.locale_available?(params[:locale])
+
     # Redirect a logged-in user to their preferred locale, if it's available
     if current_user&.locale_id && current_user.locale.ui_available? && params[:locale] != current_user.locale.code && (!overriding_locale? || params[:locale].nil?)
       redirect_to current_path_with_params(locale: current_user.locale.code, locale_override: nil), status: :found
