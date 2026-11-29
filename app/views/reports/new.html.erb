@@ -21,6 +21,8 @@
   <%= t('reports.new_user_report_notes_html') %>
 <% elsif @report.item.is_a?(Script) %>
   <%= it('reports.new_script_report_notes_html', feedback_link: feedback_script_path(@report.item), rules_link: help_code_rules_path, site_name: site_name) %>
+<% elsif @report.item.is_a?(Message) %>
+  <%= t('reports.new_message_report_notes_html') %>
 <% else %>
   <%= t('reports.new_report_notes_html') %>
 <% end %>
