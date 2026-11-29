@@ -57,7 +57,8 @@ Capybara.server = :puma
 
 Capybara.register_driver :headless_chrome do |app|
   options = Selenium::WebDriver::Options.chrome(
-    args: ['verbose', 'disable-gpu', 'no-sandbox', 'disable-dev-shm-usage', 'window-size=1400,1400', (ENV['HEADED'] == '1') ? nil : 'headless=new'].compact
+    # Resolve the update host to the system-test server without requiring a hosts-file entry.
+    args: ['verbose', 'disable-gpu', 'no-sandbox', 'disable-dev-shm-usage', 'window-size=1400,1400', 'host-resolver-rules=MAP update.greasyfork.local 127.0.0.1', (ENV['HEADED'] == '1') ? nil : 'headless=new'].compact
   )
   # Chrome 158 breaks Capybara's session reset: https://github.com/teamcapybara/capybara/issues/2865
   options.browser_version = '157.0.8103.78'
