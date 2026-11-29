@@ -161,6 +161,32 @@ class DiscussionsTest < ApplicationSystemTestCase
     assert_selector '.user-screenshots img', count: 1
   end
 
+  test 'adding a discussion with text attachments' do
+    user = User.first
+    login_as(user, scope: :user)
+    visit new_discussion_path(locale: :en)
+    fill_in 'Title', with: 'discussion title'
+    fill_in 'discussion_comments_attributes_0_text', with: 'this is my comment'
+    choose 'Greasy Fork Feedback'
+    assert_selector 'input[type=file]', count: 1
+    assert_selector 'input[type=file][accept*=".txt"][accept*=".log"][accept*=".json"]', count: 1
+    attach_file 'Add:', Rails.root.join('test/fixtures/files/hamlet.txt')
+
+    click_on 'Post comment'
+
+    within '.user-text-attachments' do
+      assert_selector 'a[download]', text: 'hamlet.txt'
+      assert_selector 'a[href*="/proxy/"][href*="disposition=attachment"]'
+    end
+
+    click_on 'Edit'
+    within '.remove-attachment' do
+      check 'Remove'
+    end
+    click_on 'Update comment'
+    assert_no_selector '.user-text-attachments'
+  end
+
   test 'locale detection' do
     Greasyfork::Application.config.enable_detect_locale = true
     DetectLanguage.expects(:detect_code).with("discussion title\nthis is my comment").returns('fr')

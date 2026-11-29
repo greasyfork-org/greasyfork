@@ -9,6 +9,8 @@ class ScriptVersion < ApplicationRecord
   include ScriptVersionJs
   include HasAttachments
 
+  has_attachments
+
   before_validation :set_locale
   # This needs to be before_save to run before the autosave callbacks.
   # It will actually only do anything when new_record?.

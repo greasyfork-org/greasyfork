@@ -1,10 +1,22 @@
 <%# locals: (attachable:)  %>
 
 <% attachments = attachable.attachments.includes(blob: { variant_records: { image_attachment: :blob }}).load %>
-<% if attachments.any? %>
+<% image_attachments = attachments.select { |attachment| HasAttachments::ALLOWED_CONTENT_TYPES.include?(attachment.blob.content_type) } %>
+<% text_attachments = attachments - image_attachments %>
+<% if image_attachments.any? %>
   <div class="user-screenshots">
-    <% attachments.each do |attachment| %>
+    <% image_attachments.each do |attachment| %>
       <%= render partial: 'screenshots/attachment', locals: { attachment: } %>
     <% end %>
   </div>
+<% end %>
+<% if attachable.class.allows_text_attachments? && text_attachments.any? %>
+  <ul class="user-text-attachments">
+    <% text_attachments.each do |attachment| %>
+      <li>
+        <%= link_to attachment.filename.to_s, rails_storage_proxy_path(attachment.blob, disposition: :attachment, only_path: true, locale: nil, locale_override: nil), download: attachment.filename.to_s %>
+        (<%= number_to_human_size(attachment.blob.byte_size) %>)
+      </li>
+    <% end %>
+  </ul>
 <% end %>

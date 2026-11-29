@@ -1696,6 +1696,9 @@ en:
     update_message_submit: Update message
     moderator_notice: If you want to report an infringement of %{site_name}'s rules, use the Report link on that script, user, or comment. Moderators cannot remove content based on reports through direct messages.
     rate_limited: You've reached the limit for how many conversations you can start. Try again later.
+  attachments:
+    requirements: "Maximum of %{number} attachments total, smaller than %{size} each. PNG, GIF, JPEG, and WebP images and .txt, .log, and valid .json text files are allowed."
+    invalid_text_attachment: "must be a .txt or .log text file, or valid .json file."
   screenshots:
     requirements: "Maximum of %{number} PNG, GIF, JPEG, or WebP images, smaller than %{size} each."
   moderator_actions:

@@ -15,6 +15,17 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to discussion.path(locale: :en)
   end
 
+  test 'text attachments are streamed as downloads with nosniff' do
+    comment = comments(:non_script_comment_2)
+    comment.attachments.attach(io: StringIO.new('plain text'), filename: 'notes.txt', content_type: 'text/plain')
+
+    get rails_storage_proxy_path(comment.attachments.first.blob, disposition: :attachment)
+
+    assert_response :success
+    assert_includes response.headers['Content-Disposition'], 'attachment'
+    assert_equal 'nosniff', response.headers['X-Content-Type-Options']
+  end
+
   test 'editing an eligible discussion title queues a check even after later discussions' do
     comment = comments(:non_script_comment)
     discussion = comment.discussion

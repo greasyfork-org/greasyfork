@@ -1,16 +1,24 @@
 <%# locals: (f:, current_attachments: nil)  %>
 
 <% current_attachments ||= f.object.attachments.reject(&:new_record?) %>
-<%= t('screenshots.requirements', size: number_to_human_size(Rails.configuration.screenshot_max_size), number: Rails.configuration.screenshot_max_count ) %>
+<% if f.object.class.allows_text_attachments? %>
+  <%= t('attachments.requirements', size: number_to_human_size(Rails.configuration.screenshot_max_size), number: Rails.configuration.screenshot_max_count) %>
+<% else %>
+  <%= t('screenshots.requirements', size: number_to_human_size(Rails.configuration.screenshot_max_size), number: Rails.configuration.screenshot_max_count ) %>
+<% end %>
 <div>
   <%= f.label :attachments, t('scripts.screenshots_add') %>
-  <%= f.file_field :attachments, multiple: true, accept: HasAttachments::ALLOWED_CONTENT_TYPES.join(',') %>
+  <%= f.file_field :attachments, multiple: true, accept: f.object.class.attachment_accept_types.join(',') %>
 </div>
 <% if current_attachments.any? %>
   <div class="remove-attachments">
     <% current_attachments.each do |attachment| %>
       <div class="remove-attachment">
-        <%= render partial: 'screenshots/attachment', locals: { attachment: } %>
+        <% if HasAttachments::ALLOWED_CONTENT_TYPES.include?(attachment.blob.content_type) %>
+          <%= render partial: 'screenshots/attachment', locals: { attachment: } %>
+        <% else %>
+          <%= link_to attachment.filename.to_s, rails_storage_proxy_path(attachment.blob, disposition: :attachment, only_path: true, locale: nil, locale_override: nil) %>
+        <% end %>
         <div class="remove-attachment-selecter">
           <%= f.hidden_field('attachments', multiple: true, value: attachment.signed_id) %>
           <input id="remove-attachment-<%= attachment.id %>" name="remove-attachment-<%= attachment.signed_id %>" type="checkbox" value="1"><label class="checkbox-label" for="remove-attachment-<%= attachment.id %>"><%= t('scripts.screenshots_remove') %></label>

@@ -1,5 +1,8 @@
 class Message < ApplicationRecord
   include HasAttachments
+
+  has_attachments(allow_text_attachments: true)
+
   include MentionsUsers
 
   belongs_to :conversation

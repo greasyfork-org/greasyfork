@@ -45,9 +45,13 @@ class ConversationsController < ApplicationController
     end
 
     # Reuse an existing conversation if available.
+    draft_conversation = @conversation
     previous_conversation = current_user.conversations.where(id: other_user.conversations).first
     if previous_conversation
-      previous_conversation.messages.build(content: @conversation.messages.first.content, content_markup: @conversation.messages.first.content_markup)
+      message = @conversation.messages.first
+      change = message.attachment_changes['attachments']
+      attachments = change.respond_to?(:attachables) ? change.attachables : []
+      previous_conversation.messages.build(content: message.content, content_markup: message.content_markup, attachments:)
       @conversation = previous_conversation
     else
       @conversation.users = [current_user, other_user]
@@ -65,6 +69,10 @@ class ConversationsController < ApplicationController
 
     unless @conversation.save
       @show_moderator_notice = self.class.show_moderator_notice?(current_user, @conversation.users)
+      if previous_conversation
+        @conversation.errors.each { |error| draft_conversation.errors.import(error) }
+        @conversation = draft_conversation
+      end
       render :new
       return
     end

@@ -9,18 +9,38 @@ class ConversationsTest < ApplicationSystemTestCase
     visit new_user_conversation_url(user, locale: :en)
     fill_in 'User', with: "https://greasyfork.org/users/#{to_user.id}"
     fill_in 'Message', with: '1 2 3 4'
+    assert_content 'PNG, GIF, JPEG, and WebP images and .txt, .log, and valid .json text files are allowed.'
+    attach_file 'Add:', [Rails.public_path.join('images/blacklogo16.png'), Rails.root.join('test/fixtures/files/hamlet.txt')]
     assert_difference -> { Conversation.count } => 1, -> { Message.count } => 1 do
       click_on 'Create conversation'
       assert_content "Conversation with #{to_user.name}"
+      assert_selector '.user-screenshots img', count: 1
+      assert_selector '.user-text-attachments a[download]', text: 'hamlet.txt'
+      assert_selector '.user-text-attachments a[href*="/proxy/"][href*="disposition=attachment"]'
     end
 
     assert_equal [user, to_user].sort, Conversation.last.users
 
-    fill_in 'Message', with: '5 6 7 8'
+    within '#post-reply' do
+      fill_in 'Message', with: '5 6 7 8'
+      attach_file 'Add:', Rails.root.join('test/fixtures/files/hamlet.txt')
+    end
     assert_difference -> { Conversation.count } => 0, -> { Message.count } => 1 do
       click_on 'Post reply'
       assert_content '5 6 7 8'
+      assert_selector '.user-text-attachments a[download]', text: 'hamlet.txt', count: 2
     end
+
+    within "#message-#{Message.last.id}" do
+      click_on 'Edit'
+      within '.edit-comment-form' do
+        within '.remove-attachment' do
+          check 'Remove'
+        end
+        click_on 'Update message'
+      end
+    end
+    assert_selector '.user-text-attachments a[download]', text: 'hamlet.txt', count: 1
   end
 
   test 'following conversation link when it already exists' do
@@ -43,9 +63,38 @@ class ConversationsTest < ApplicationSystemTestCase
     fill_in 'User', with: "https://greasyfork.org/users/#{to_user.id}"
 
     fill_in 'Message', with: '1 2 3 4'
+    attach_file 'Add:', Rails.root.join('test/fixtures/files/hamlet.txt')
     assert_difference -> { Conversation.count } => 0, -> { Message.count } => 1 do
       click_on 'Create conversation'
       assert_content "Conversation with #{to_user.name}"
+      assert_selector '.user-text-attachments a[download]', text: 'hamlet.txt'
+    end
+
+    visit new_user_conversation_url(user, locale: :en)
+    fill_in 'User', with: "https://greasyfork.org/users/#{to_user.id}"
+    fill_in 'Message', with: 'no attachments'
+    assert_difference -> { Message.count } => 1 do
+      click_on 'Create conversation'
+      assert_content 'no attachments'
+    end
+  end
+
+  test 'invalid attachment when starting an existing conversation retains the new-message form' do
+    user = users(:geoff)
+    to_user = users(:junior)
+    login_as(user, scope: :user)
+
+    visit new_user_conversation_url(user, locale: :en)
+    fill_in 'User', with: "https://greasyfork.org/users/#{to_user.id}"
+    fill_in 'Message', with: 'new message'
+    attach_file 'Add:', Rails.root.join('app/javascript/attachments.js')
+
+    assert_no_difference -> { Message.count } do
+      click_on 'Create conversation'
+      assert_content 'must be a .txt or .log text file, or valid .json file.'
+      assert_field 'User', with: "https://greasyfork.org/users/#{to_user.id}"
+      assert_field 'Message', with: 'new message'
+      assert_selector 'input[type=file]', count: 1
     end
   end
 

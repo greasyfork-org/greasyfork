@@ -1,5 +1,8 @@
 class Comment < ApplicationRecord
   include HasAttachments
+
+  has_attachments(allow_text_attachments: true)
+
   include SoftDeletable
   include MentionsUsers
   include CommentIndexing

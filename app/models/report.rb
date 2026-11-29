@@ -1,6 +1,8 @@
 class Report < ApplicationRecord
   include HasAttachments
 
+  has_attachments
+
   REASON_SPAM = 'spam'.freeze
   REASON_DUPLICATE = 'duplicate'.freeze
   REASON_ABUSE = 'abuse'.freeze
