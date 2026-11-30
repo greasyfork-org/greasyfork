@@ -655,40 +655,6 @@ ro:
       comment: "Raportează un comentariu făcut de %{user}"
       message: "Raportează un mesaj trimis de %{user}"
       script: "Raportează script-ul %{script}"
-    new_report_notes_html: >
-        <p>Înainte de a raporta, te rog să ții minte:</p> <ul>
-
-        <li>Un moderator va verifica raportul tau și va lua o decizie pe măsură.</li>
-
-        <li>Dacă nu ești de acord cu conținutul sau ți se pare că nu este adevărat
-        nu este un motiv valid de a raporta.</li>
-
-        <li>Abuzul de raporturi poate duce la banarea contului <i>tău</i>.</li>
-
-        </ul>
-    new_script_report_notes_html: >
-        <p>Înainte de a raporta, te rog să ții minte:</p> <ul>
-
-        <li>Scriptul va fi șters doar dacă încalcă %{rules_link:regulamentul siteului
-        %{site_name}}. Dacă scriptul este stricat sau nu funcționează, {feedback_link:lasă
-        o părere întâi.}</li>
-
-        <li>Un moderator va verifica scriptul și va lua o decizie pe măsura.</li>
-
-        <li>Abuzul de raporturi poate duce la banarea contului <i>tău</i>.
-
-        </ul>
-    new_user_report_notes_html: >
-        <p>Înainte de a raporta, te rog să ții minte că:</p> <ul>
-
-        <li>Dacă raportezi conținutul unui script sau comentariu, te rog raportează
-        acel script sau comentariu specific.</li>
-
-        <li>Un moderator se va uita la raportul tău și va lua o decizie pe masură.</li>
-
-        <li>Abuzul de raporturi poate duce la banarea contului <i>tău</i>.
-
-        </ul>
     reason:
       non_functional: "Script-ul nu merge"
       spam: "Spam"

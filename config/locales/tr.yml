@@ -812,21 +812,6 @@ tr:
       comment: "%{user}tarafından yapılan yorumu raporla"
       message: "%{user} kullanıcısının mesajını şikayet et"
       script: "%{script} scriptini şikayet et"
-    new_script_report_notes_html: >
-        <p>Bildirimde bulunmadan önce lütfen şunu unutmayın:</p> <ul>
-
-        <li>Betikler yalnızca %{rules_link:%{site_name} adlı sitenin kurallarını}
-        ihlal ettikleri için kaldırılacaktır. Betik bozuk veya çalışmıyorsa, %{feedback_link:bunun
-        yerine geri bildirimde bulunun.}
-
-        </li>
-
-        <li>Bir moderatör, bildiriminizi inceleyecek ve buna göre işlem yapacaktır.</li>
-
-        <li>Bu bildirim özelliğinin kötüye kullanılması, <i>hesabınızın</i> engellenmesine
-        yol açabilir.</li>
-
-        </ul>
     reason:
       non_functional: "Script çalışmıyor"
       spam: "Spam"

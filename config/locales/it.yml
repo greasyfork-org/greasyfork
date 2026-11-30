@@ -1149,43 +1149,6 @@ it:
       comment: "Segnala un commento di %{user}"
       message: "Segnala un messaggio di %{user}"
       script: "Segnala %{script}"
-    new_report_notes_html: >
-        <p>Prima di segnalare, per favore nota che:</p><ul>
-
-        <li>Un moderatore valuterà la tua segnalazione e agirà di conseguenza.</li>
-
-        <li>Non approvare il contenuto o credere che non sia vero non è una valida
-        ragione per segnalare.</li>
-
-        <li>L'abuso di questa funzione di segnalazione potrebbe portare alla <i>tua</i>
-        espulsione.</li>
-
-        </ul>
-    new_script_report_notes_html: >
-        <p>Prima di segnalare, per favore considera che:</p><ul>
-
-        <li>Gli scripts saranno rimossi solo se violano le %{rules_link:regole di
-        %{site_name}}. Se lo script non è funzionale o non funziona, %{feedback_link:lascia
-        un feedback piuttosto}</li>
-
-        <li>Un moderatore verificherà la tua segnalazione e agirà in base a essa.</li>
-
-        <li>L'abuso di questa funzione di segnalazione potrebbe portare alla <i>tua</i>
-        espulsione.</li>
-
-        </ul>
-    new_user_report_notes_html: >
-        <p>Before reporting, please note:</p> <ul>
-
-        <li>Se stai facendo una segnalazione sulla base del contenuto di uno script
-        o di un commento, per favore segnala invece quello specifico script o commeno.</li>
-
-        <li>Un moderatore valuterà la tua segnalazione e agirà di conseguenza.</li>
-
-        <li>L'abuso di questa funzione di segnalazione potrebbe portare alla <i>tua</i>
-        espulsione.</li>
-
-        </ul>
     reason:
       non_functional: "Lo script non funziona"
       paid_benefits: "Ha pagato per le funzionalità ma non ha ricevuto ciò che è stato acquistato"

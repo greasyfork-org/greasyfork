@@ -1133,41 +1133,6 @@ fr:
       comment: "Signaler un commentaire de %{user}"
       message: "Signaler un message de %{user}"
       script: "Signaler %{script}"
-    new_report_notes_html: >
-        <p>Avant de signaler, veuillez noter que:</p> <ul>
-
-        <li>Un modérateur examinera votre rapport et agira en conséquence.</li>
-
-        <li>Le fait de ne pas être d'accord avec le contenu ou de le croire faux n'est
-        pas une raison valable pour signaler.</li>
-
-        <li>L'abus de cette fonctionnalité de rapport peut entraîner <i>votre</i>  bannissement.</li>
-
-        </ul>
-    new_script_report_notes_html: >
-        <p>Avant de signaler, veuillez noter:</p> <ul>
-
-        <li>Les scripts ne seront supprimés que s'ils enfreignent les règles de %{rules_link:%{site_name}}.
-        Si le script est défectueux ou non fonctionnel, %{feedback_link:laissez un
-        commentaire à la place.}</li>
-
-        <li>Un modérateur examinera votre rapport et agira en conséquence.</li>
-
-        <li>L'utilisation abusive de la fonction de signaler peut entraîner <i>votre</i>
-        bannissement.</li>
-
-        </ul>
-    new_user_report_notes_html: >
-        <p>Avant de signaler, veuillez noter:</p> <ul>
-
-        <li>Si vous générez des rapports sur la base du contenu d'un script ou d'un
-        commentaire, veuillez plutôt signaler ce script ou commentaire spécifiquement.</li>
-
-        <li>Un modérateur examinera votre rapport et agira en conséquence.</li>
-
-        <li>L'abus de cette fonctionnalité de rapport peut conduire à <i>votre</i>bannisement.</li>
-
-        </ul>
     reason:
       non_functional: "Le script ne fonctionne pas"
       paid_benefits: "Payé pour des fonctionnalités mais n'a pas les avoir reçu"

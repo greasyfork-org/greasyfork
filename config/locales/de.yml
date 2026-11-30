@@ -815,43 +815,6 @@ de:
       comment: "Einen Kommentar melden von %{user}"
       message: "Eine Nachricht von %{user} melden"
       script: "%{script} melden"
-    new_report_notes_html: >
-        <p>Bevor Sie eine Meldung machen, beachten Sie bitte:</p><ul>
-
-        <li>Ein Moderator wird Ihre Meldung überprüfen und entsprechend darauf reagieren.</li>
-
-        <li>Mit dem Inhalt nicht einverstanden zu sein oder zu glauben, dass er unwahr
-        ist, ist kein gültiger Grund für eine Meldung.</li>
-
-        <li>Der Missbrauch dieser Meldefunktion kann dazu führen, dass <i>Sie</i>
-        gebannt werden.</li>
-
-        </ul>
-    new_script_report_notes_html: >
-        <p>Bitte beachten Sie vor der Meldung:</p> <ul>
-
-        <li>Skripte werden nur dann entfernt, wenn sie gegen %{rules_link:%{site_name}'s
-        Regeln} verstoßen. Wenn das Skript defekt oder nicht funktionsfähig ist, %{feedback_link:hinterlassen
-        Sie stattdessen Feedback}.
-
-        <li>Ein Moderator wird Ihre Meldung überprüfen und entsprechend handeln.</li>
-
-        <li>Der Missbrauch dieser Meldefunktion kann dazu führen, dass <i>Sie</i>
-        gebannt werden.</li>
-
-        </ul>
-    new_user_report_notes_html: >
-        <p>Bitte beachten Sie vor der Meldung:</p> <ul>
-
-        <li>Wenn Sie eine Meldung aufgrund des Inhalts eines Skripts oder Kommentars
-        machen, melden Sie bitte stattdessen dieses spezielle Skript oder diesen Kommentar.</li>
-
-        <li>Ein Moderator wird Ihre Meldung überprüfen und entsprechend handeln.</li>
-
-        <li>Der Missbrauch dieser Meldefunktion kann dazu führen, dass <i>Sie</i>
-        gebannt werden.</li>
-
-        </ul>
     reason:
       non_functional: "Skript funktioniert nicht"
       spam: "Spam"

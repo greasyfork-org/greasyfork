@@ -1202,11 +1202,15 @@ sk:
       message: "Nahlásiť správu používateľa %{user} "
       script: "Nahlásiť %{script}"
     new_report_notes_html: >
-        <p>Pred nahlásením, si uvedomte, že: <ul>
+        <p>Pred nahlásením si uvedomte:</p> <ul>
 
         <li>Moderátor posúdi vašu sťažnosť a podľa toho bude konať.</li>
 
-        <li>Nesúhlas s obsahom alebo jeho pravdivosťou nie je dôvod pre jeho nahlásenie.</li>
+        <li>Všetko, čo do svojej sťažnosti zahrniete, bude verejne viditeľné, avšak
+        len moderátori budú vedieť, že ste to práve vy, kto ju odoslal.</li>
+
+        <li>Nesúhlas s obsahom alebo presvedčenie, že je nepravdivý, nie je platným
+        dôvodom na nahlásenie.</li>
 
         <li>Zneužitie tejto funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
 
@@ -1217,7 +1221,10 @@ sk:
         <li>Skripty budú odstránené iba pri porušení %{rules_link:pravidiel %{site_name}}.
         Ak je skript nefunkčný, %{feedback_link:zanechajte spätnú odozvu.}</li>
 
-        <li>Moderátor skontroluje vašu správu a bude podľa nej konať.</li>
+        <li>Moderátor skontroluje vašu sťažnosť a bude podľa nej konať.</li>
+
+        <li>Všetko, čo do svojej sťažnosti zahrniete, bude verejne viditeľné, avšak
+        len moderátori budú vedieť, že ste to práve vy, kto ju odoslal.</li>
 
         <li>Zneužívanie funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
 
@@ -1230,7 +1237,22 @@ sk:
 
         <li>Moderátor posúdi vašu sťažnosť a podľa toho bude konať.</li>
 
-        <li>Nesúhlas s obsahom alebo jeho pravdivosťou nie je dôvod pre jeho nahlásenie.</li>
+        <li>Všetko, čo do svojej sťažnosti zahrniete, bude verejne viditeľné, avšak
+        len moderátori budú vedieť, že ste to práve vy, kto ju odoslal.</li>
+
+        <li>Zneužitie tejto funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
+
+        </ul>
+    new_message_notes_html: >
+        <p>Pred nahlásením si uvedomte:</p> <ul>
+
+        <li>Všetko, čo do svojej sťažnosti zahrniete, bude verejne viditeľné, avšak
+        len moderátori budú vedieť, že ste to práve vy, kto ju odoslal aj jej obsah.</li>
+
+        <li>Moderátor posúdi vašu sťažnosť a podľa toho bude konať.</li>
+
+        <li>Nesúhlas s obsahom alebo presvedčenie, že je nepravdivý, nie je platným
+        dôvodom na nahlásenie.</li>
 
         <li>Zneužitie tejto funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
 
@@ -1471,6 +1493,9 @@ sk:
     update_message_submit: Aktualizovať správu
     moderator_notice: Ak chcete nahlásiť porušenie pravidiel %{site_name}, použite odkaz Nahlásiť na daný skript, používateľa alebo komentár. Moderátori nemôžu odstrániť obsah na základe hlásenia cez súkromné správy.
     rate_limited: Dosiahli ste limit počtu konverzácií, ktoré môžete začať. Skúste to neskôr.
+  attachments:
+    requirements: "Maximálny celkový počet príloh: %{number}, každá menšia ako %{size}. Povolené sú obrázky PNG, GIF, JPEG a WebP a textové súbory .txt, .log a validné súbory .json."
+    invalid_text_attachment: "musí ísť o textový súbor s príponou .txt alebo .log, prípadne o validný súbor s príponou .json."
   screenshots:
     requirements: "Maximálne %{number} PNG, GIF, JPEG, alebo WebP obrázkov, každý menší ako %{size}."
   moderator_actions:

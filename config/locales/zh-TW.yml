@@ -1001,32 +1001,6 @@ zh-TW:
       comment: "檢舉%{user}的留言"
       message: "檢舉%{user}的訊息"
       script: "檢舉%{script}"
-    new_report_notes_html: >
-        <p>檢舉之前請注意：</p>
-
-        <ul><li>管理員將審核你的檢舉並進行相應處理</li>
-
-        <li>反對內容或認為內容不真實不能作為檢舉的合理理由</li>
-
-        <li>濫用檢舉功能可能會導致<i>你</i>被封禁帳戶</li></ul>
-    new_script_report_notes_html: >
-        <p>檢舉之前，請注意：</p> <ul>
-
-        <li>只有違反了 %{rules_link:%{site_name} 規則} 的腳本會被移除。如果腳本只是失效或不相容，請 %{feedback_link:在反饋處留言}</li>
-
-        <li>管理員將審核你提交的檢舉並處理</li>
-
-        <li>濫用檢舉功能可能會導致<i>你的帳戶</i>被封禁</li>
-
-        </ul>
-    new_user_report_notes_html: >
-        <p>檢舉前請注意：</p>
-
-        <ul><li>如果是檢舉某個腳本或回覆，請到對應的的腳本或回覆處</li>
-
-        <li>管理員将審核你的檢舉並進行相應處理</li>
-
-        <li>滥用檢舉功能可能會導致<i>你</i>被封禁帳戶</li></ul>
     reason:
       non_functional: "腳本失效或無法使用"
       paid_benefits: "已支付了功能費用，但沒有收到購買的內容"

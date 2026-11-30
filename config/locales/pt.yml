@@ -1050,24 +1050,6 @@ pt:
       comment: "Denunciar um comentário de %{user}"
       message: "Denunciar uma mensagem de %{user}"
       script: "Denunciar %{script}"
-    new_report_notes_html: >
-        <p>Antes de denunciar, tenha em conta:</p> <ul> <li>Um moderador irá rever
-        a sua denúncia e agir em conformidade.</li> <li>Discordar do conteúdo ou acreditar
-        que ele é falso não é um motivo válido para denunciar.</li> <li>O abuso desta
-        funcionalidade de denúncia pode levar a que <i>seja</i> banido.</li> </ul>
-    new_script_report_notes_html: >
-        <p>Antes de denunciar, tenha em conta:</p> <ul> <li>Os scripts só serão removidos
-        se violarem %{rules_link:as regras do %{site_name}}. Se o script estiver avariado
-        ou não funcionar, %{feedback_link:deixe feedback no próprio script}.</li>
-        <li>Um moderador irá rever a sua denúncia e agir em conformidade.</li> <li>O
-        abuso desta funcionalidade de denúncia pode levar a que <i>seja</i> banido.</li>
-        </ul>
-    new_user_report_notes_html: >
-        <p>Antes de denunciar, tenha em conta:</p> <ul> <li>Se está a denunciar com
-        base no conteúdo de um script ou comentário, denuncie antes esse script ou
-        comentário específico.</li> <li>Um moderador irá rever a sua denúncia e agir
-        em conformidade.</li> <li>O abuso desta funcionalidade de denúncia pode levar
-        a que <i>seja</i> banido.</li> </ul>
     reason:
       non_functional: "O script não funciona"
       paid_benefits: "Pagou por funcionalidades mas não recebeu o que foi comprado"
