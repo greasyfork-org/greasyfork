@@ -3,7 +3,7 @@ class PerformanceLogging
     start = Time.current
     rv = yield
     duration = Time.current - start
-    Rails.root.join("log/#{topic}.log").write("#{DateTime.now},#{context},#{duration},#{data}\n", mode: 'a+')
+    Rails.root.join("log/#{topic}.log").write("#{DateTime.now},#{context},#{duration},#{data}\n", mode: 'ab')
     rv
   end
 
