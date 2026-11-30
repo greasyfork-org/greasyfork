@@ -108,7 +108,9 @@
         <% elsif !@user.confirmed? %>
           <%= link_to 'Mark email as confirmed', mark_email_as_confirmed_user_path(@user), data: { turbo: true, turbo_method: :PATCH } %><br>
         <% end %>
-        <%= link_to 'Users with the same IP', users_path(same_ip: @user.id) %>
+        <% if @user.current_sign_in_ip %>
+          Users with the same IP: <%= link_to 'Users with the same IP', users_path(same_ip: @user.id) %><br>
+        <% end %>
       </p>
     </section>
   </section>
