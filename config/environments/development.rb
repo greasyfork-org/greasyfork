@@ -29,6 +29,7 @@ Rails.application.configure do
   end
 
   config.active_storage.service = :aws
+  config.action_mailbox.storage_service = :inbound_email
 
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false

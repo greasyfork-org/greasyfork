@@ -1,0 +1,9 @@
+#!/bin/sh
+cd /www/greasyfork/current || exit 75
+export PATH="/home/deploy/.rbenv/shims:/home/deploy/.rbenv/bin:/usr/local/bin:/usr/bin:/bin"
+export RAILS_ENV=production
+if bin/rails runner 'InboundEmailReceiver.receive(STDIN.binmode.read)'; then
+  exit 0
+else
+  exit 75
+fi

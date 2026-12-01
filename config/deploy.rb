@@ -18,7 +18,7 @@ set :bundle_version, 4
 
 append :linked_files, 'config/database.yml', 'config/credentials/production.key', 'bin/git', 'config/application.yml'
 
-append :linked_dirs, '.bundle', 'log', 'tmp', 'public/cached_pages', 'public/cached_code'
+append :linked_dirs, '.bundle', 'log', 'tmp', 'storage/inbound_email', 'public/cached_pages', 'public/cached_code'
 
 namespace :deploy do
   after :published, 'transifex_update_meta'
