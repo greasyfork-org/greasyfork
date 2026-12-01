@@ -45,4 +45,38 @@ class InboundEmailMailerTest < ActiveSupport::TestCase
     assert_raises(Net::SMTPServerBusy) { inbound.route }
     assert inbound.reload.failed?
   end
+
+  test 'does not forward delivery failure notices' do
+    source = <<~EML
+      Return-Path: <MAILER-DAEMON>
+      From: Mail Delivery System <MAILER-DAEMON@greasyfork.org>
+      To: noreply@greasyfork.org
+      Subject: Undelivered Mail Returned to Sender
+      Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+      --b
+      Content-Type: text/plain
+
+      Could not be delivered.
+      --b
+      Content-Type: message/delivery-status
+
+      Final-Recipient: rfc822; someone@example.com
+      Action: failed
+      Status: 5.1.1
+      --b--
+    EML
+
+    inbound = receive_inbound_email_from_source(source)
+
+    assert inbound.delivered?
+    assert_empty ActionMailer::Base.deliveries
+  end
+
+  test 'does not forward null-sender mail' do
+    inbound = receive_inbound_email_from_source("Return-Path: <>\nFrom: a@example.com\nTo: noreply@greasyfork.org\nSubject: Auto\n\nHi\n")
+
+    assert inbound.delivered?
+    assert_empty ActionMailer::Base.deliveries
+  end
 end
