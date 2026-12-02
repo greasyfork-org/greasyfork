@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_225921) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_175000) do
   create_table "action_mailbox_inbound_emails", charset: "utf8mb4", collation: "utf8mb4_uca1400_ai_ci", force: :cascade do |t|
     t.integer "status", default: 0, null: false
     t.string "message_id", null: false
@@ -643,6 +643,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_225921) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "expires_at", null: false
+    t.text "description"
     t.index ["script_id"], name: "index_stat_bans_on_script_id"
   end
 

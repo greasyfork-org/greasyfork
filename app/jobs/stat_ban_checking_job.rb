@@ -10,22 +10,34 @@ class StatBanCheckingJob
   sidekiq_options queue: 'background', lock: :until_executed, on_conflict: :log, lock_ttl: 1.hour.to_i
 
   def perform
-    script_ids = nil
+    discrepancies = nil
+    date = nil
     DAYS_AGO_TO_CHECK.each do |days_ago|
-      script_ids = self.class.find_discrepancies(days_ago.days.ago.to_date, limit_to_script_ids: script_ids)
+      date = days_ago.days.ago.to_date
+      discrepancies = self.class.find_discrepancy_data(date, limit_to_script_ids: discrepancies&.map(&:first))
     end
+    script_ids = discrepancies.map(&:first)
     Rails.logger.info("Found discrepancies for #{script_ids}")
 
     already_actively_banned_script_ids = StatBan.active.where(script_id: script_ids).pluck(:script_id)
     Rails.logger.info("Already banned script IDs: #{already_actively_banned_script_ids}")
     script_ids -= already_actively_banned_script_ids
 
-    script_ids.each { |script_id| StatBan.add_next_ban!(script_id) }
+    discrepancies.each do |script_id, gf_installs, ga_installs, ratio|
+      next unless script_ids.include?(script_id)
+
+      description = "#{date}: GF #{gf_installs} vs. GA #{ga_installs} installs (#{ratio}x)"
+      StatBan.add_next_ban!(script_id, description:)
+    end
   end
 
   def self.find_discrepancies(date, limit_to_script_ids: nil, min_discrepancy_multiplier: MIN_DISCREPANCY_MULTIPLIER, min_install_count: MIN_INSTALL_COUNT)
+    find_discrepancy_data(date, limit_to_script_ids:, min_discrepancy_multiplier:, min_install_count:).map(&:first)
+  end
+
+  def self.find_discrepancy_data(date, limit_to_script_ids: nil, min_discrepancy_multiplier: MIN_DISCREPANCY_MULTIPLIER, min_install_count: MIN_INSTALL_COUNT)
     install_data = combined_install_data(date, limit_to_script_ids:, min_install_count:)
-    install_data.select { |_script_id, _gf_installs, _ga_installs, ratio| ratio && ratio > min_discrepancy_multiplier }.map(&:first)
+    install_data.select { |_script_id, _gf_installs, _ga_installs, ratio| ratio && ratio > min_discrepancy_multiplier }
   end
 
   def self.combined_install_data(date, limit_to_script_ids: nil, min_install_count: MIN_INSTALL_COUNT)
