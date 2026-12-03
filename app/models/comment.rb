@@ -57,7 +57,7 @@ class Comment < ApplicationRecord
   end
 
   after_commit do
-    discussion.update_stats! unless discussion.destroyed? || discussion.soft_deleted?
+    discussion.update_stats! if discussion && !discussion.destroyed? && !discussion.soft_deleted?
   end
 
   after_destroy do
