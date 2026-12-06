@@ -21,4 +21,13 @@ class StatBanCheckingJobTest < ActiveSupport::TestCase
     stat_ban = StatBan.find_by!(script_id:)
     assert_includes stat_ban.description, 'GF 500 vs. GA 100 installs (5x)'
   end
+
+  test 'finds discrepancies when the ratio is fractional above the threshold' do
+    script_id = scripts(:one).id
+    date = Date.current
+    Script.connection.execute("INSERT INTO install_counts (script_id, install_date, installs) VALUES (#{script_id}, '#{date}', 350)")
+    StatBanCheckingJob.expects(:ga_install_data).with(date).returns(script_id => 100)
+
+    assert_equal [script_id], StatBanCheckingJob.find_discrepancies(date)
+  end
 end

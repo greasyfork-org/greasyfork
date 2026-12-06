@@ -50,7 +50,7 @@ class StatBanCheckingJob
 
     ga_stats = ga_install_data(date)
 
-    gf_install_data.map { |script_id, installs| [script_id, installs, ga_stats[script_id], ga_stats[script_id] ? installs / ga_stats[script_id] : nil] }
+    gf_install_data.map { |script_id, installs| [script_id, installs, ga_stats[script_id], ga_stats[script_id] ? installs.fdiv(ga_stats[script_id]) : nil] }
   end
 
   def self.ga_install_data(date)
