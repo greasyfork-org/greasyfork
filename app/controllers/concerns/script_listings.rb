@@ -36,7 +36,7 @@ module ScriptListings
     end
 
     # To avoid performance issues, don't allow searches longer than the limit.
-    if params[:q] && params.expect(:q).length > MAX_SEARCH_QUERY_LENGTH
+    if params[:q].present? && params.expect(:q).length > MAX_SEARCH_QUERY_LENGTH
       render status: :unprocessable_content, plain: 'Search query too long'
       return
     end
