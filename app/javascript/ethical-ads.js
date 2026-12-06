@@ -2,10 +2,6 @@ import onload from '~/onload'
 import { allAdsenseUnfilled } from '~/adsense'
 
 function setupEthicalAdsFallback() {
-  if (typeof window.ethicalads === "undefined") {
-    setTimeout(setupEthicalAdsFallback, 100)
-    return
-  }
   window.ethicalads.wait.then((placements) => {
     if (typeof gtag !== 'undefined') {
       gtag('event', 'EthicalAds placement', {
@@ -59,7 +55,11 @@ const fallbackAdsenseToEa = async () => {
   console.log("All AdSense ads were unfilled; falling back to EthicalAds.")
   let script = document.createElement('script')
   script.onload = function () {
+    setupEthicalAdsFallback()
     ethicalads.load()
+  }
+  script.onerror = function () {
+    console.error("Failed to load EthicalAds fallback.")
   }
   script.src = 'https://media.ethicalads.io/media/client/ethicalads.min.js'
   document.head.appendChild(script)
@@ -74,5 +74,15 @@ const fallbackAdsenseToEaIfAvailable = () => {
   }
 }
 
-onload(setupEthicalAdsFallback)
+onload(() => {
+  const script = document.getElementById('ethicalads-script')
+  if (!script) {
+    return
+  }
+  if (typeof window.ethicalads !== "undefined") {
+    setupEthicalAdsFallback()
+  } else {
+    script.addEventListener('load', setupEthicalAdsFallback, { once: true })
+  }
+})
 onload(fallbackAdsenseToEaIfAvailable)
