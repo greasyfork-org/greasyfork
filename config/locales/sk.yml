@@ -572,6 +572,11 @@ sk:
         ste skript inštalovali a zanechajte nejakú spätnú odozvu pre autora používateľského
         skriptu.</p>
   users:
+    inbound_confirmation:
+      title: "Potvrďte svoju e-mailovú adresu zaslaním správy"
+      link_html: "Neprišiel vám potvrdzovací e-mail? Namiesto toho môžete <em>poslať</em> e-mail."
+      instructions_html: "Z adresy %{email} pošlite e-mail na adresu %{address} s nasledujúcim tokenom v predmete. Telo správy nechajte prázdne:"
+      note: "Platnosť tokenu vyprší po 24 hodinách; v prípade potreby sa vráťte na túto stránku a vyžiadajte si nový token. Váš poskytovateľ e-mailových služieb musí podporovať overovanie DMARC. Následne skontrolujte svoj profil, či sa potvrdenie podarilo."
     sign_in_title: "Prihlásiť sa na %{site_name}"
     sign_in_description: "Prihlásiť sa na %{site_name} vám umožní pridávať skripty a zanechať spätnú väzbu na ďalšie skripty. Nie je potrebné byť prihlásený na prehliadanie a inštalovanie skriptov."
     sign_in_external: "Prihlásiť sa cez externú službu"
