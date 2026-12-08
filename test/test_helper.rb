@@ -10,7 +10,8 @@ module ActiveSupport
   class TestCase
     ActiveRecord::Migration.check_all_pending!
 
-    parallelize(workers: :number_of_processors)
+    # Override with PARALLEL_WORKERS when more or fewer workers are needed.
+    parallelize(workers: 2)
 
     parallelize_setup do |i|
       ActiveStorage::Blob.service.root = "#{ActiveStorage::Blob.service.root}-#{i}"
