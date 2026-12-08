@@ -59,6 +59,7 @@ Rails.application.routes.draw do
     get '/users/webhook-info', to: 'users#webhook_info', as: 'user_webhook_info'
     post 'users/webhook-info', to: 'users#webhook_info'
     get '/users/edit_sign_in' => 'users#edit_sign_in', :as => 'user_edit_sign_in'
+    get '/users/email_confirmation' => 'users#email_confirmation', as: 'user_email_confirmation'
     delete '/users/identities' => 'users#delete_identity', :as => 'user_delete_identity'
     put '/users/identities' => 'users#update_identity', :as => 'user_update_identity'
     put '/users/remove_password' => 'users#remove_password', :as => 'user_remove_password'

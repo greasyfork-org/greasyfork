@@ -1,0 +1,6 @@
+<% title t('users.inbound_confirmation.title') %>
+
+<h2><%= t('users.inbound_confirmation.title') %></h2>
+<p><%= t('users.inbound_confirmation.instructions_html', email: @confirmation_email, address: mail_to(ConfirmationMailbox::ADDRESS, ConfirmationMailbox::ADDRESS, subject: @confirmation_token)) %></p>
+<p><code><%= @confirmation_token %></code></p>
+<p><%= t('users.inbound_confirmation.note') %></p>

@@ -32,6 +32,9 @@
   <% end %>
 
   <% if @same_user %>
+    <% if ConfirmationMailbox.enabled? && @user.awaiting_email_confirmation? %>
+      <p><%= link_to t('users.inbound_confirmation.link_html'), user_email_confirmation_path %></p>
+    <% end %>
     <section id="control-panel">
       <header>
         <h3><%= t('users.control_panel') %></h3>

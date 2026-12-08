@@ -23,6 +23,9 @@
 
   <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
     <div><%= t('.currently_waiting_confirmation_for_email', email: resource.unconfirmed_email) %></div>
+    <% if ConfirmationMailbox.enabled? && resource.awaiting_email_confirmation? %>
+      <p><%= link_to t('users.inbound_confirmation.link_html'), user_email_confirmation_path %></p>
+    <% end %>
   <% end %>
 
   <% if UserRestrictionService.new(current_user).allow_posting_profile? %>

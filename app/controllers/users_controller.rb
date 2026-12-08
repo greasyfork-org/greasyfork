@@ -14,7 +14,7 @@ class UsersController < ApplicationController
   before_action :authenticate_user!, except: [:show, :webhook, :index]
   before_action :authorize_for_moderators_only, only: [:ban, :do_ban, :unban, :do_unban, :mark_email_as_confirmed, :ban_with_ip]
   before_action :check_read_only_mode, except: [:index, :show]
-  before_action :disable_browser_caching!, only: [:edit_sign_in]
+  before_action :disable_browser_caching!, only: [:edit_sign_in, :email_confirmation]
   before_action :handle_api_request, only: [:index, :show]
 
   def index
@@ -367,6 +367,13 @@ class UsersController < ApplicationController
     current_user.send_confirmation_instructions
     flash[:notice] = t('devise.confirmations.send_instructions')
     redirect_to user_path(current_user)
+  end
+
+  def email_confirmation
+    return head :not_found unless ConfirmationMailbox.enabled? && current_user.awaiting_email_confirmation?
+
+    @confirmation_email = current_user.pending_reconfirmation? ? current_user.unconfirmed_email : current_user.email
+    @confirmation_token = current_user.generate_token_for(:inbound_email_confirmation)
   end
 
   def mark_email_as_confirmed

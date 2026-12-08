@@ -3,6 +3,70 @@ require 'test_helper'
 class UsersControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'sending the usual confirmation email offers the alternate instructions' do
+    ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
+    user = users(:consumer)
+    sign_in user
+
+    get user_path(user, locale: :en)
+    csrf_token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post '/en/users/send_confirmation_email', params: { authenticity_token: csrf_token }
+    assert_response :redirect
+    follow_redirect!
+    assert_select "a[href='#{user_email_confirmation_path(locale: :en)}']", text: /Didn't receive/
+  end
+
+  test 'offers alternate instructions when an email change awaits confirmation' do
+    ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
+    user = users(:one)
+    user.update_columns(unconfirmed_email: 'new@example.com', confirmation_token: 'changed-token', confirmation_sent_at: Time.current)
+    sign_in user
+
+    get edit_user_registration_path(locale: :en)
+    assert_select "a[href='#{user_email_confirmation_path(locale: :en)}']", text: /Didn't receive/
+    get user_email_confirmation_path(locale: :en)
+    assert_includes response.body, 'new@example.com'
+  end
+
+  test 'shows alternate confirmation instructions only to the signed-in user' do
+    ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
+    user = users(:consumer)
+    user.update_columns(confirmation_token: 'devise-confirmation-token', confirmation_sent_at: Time.current)
+    sign_in user
+
+    get user_email_confirmation_path(locale: :en)
+    assert_response :ok
+    assert_includes response.body, user.email
+    link = response.parsed_body.at_css('a[href^="mailto:confirm@greasyfork.org?"]')
+    assert link
+    assert_equal 'confirm@greasyfork.org', link.text
+    token = response.parsed_body.at_css('code').text
+    assert_equal token, Rack::Utils.parse_query(link['href'].split('?', 2).last)['subject']
+    assert_equal user, User.find_by_token_for(:inbound_email_confirmation, token)
+    assert_includes response.body, 'Leave the body blank'
+    assert_not_includes response.body, user.confirmation_token
+    assert_includes response.headers['Cache-Control'], 'no-store'
+
+    get user_path(user, locale: :en)
+    assert_select "a[href='#{user_email_confirmation_path(locale: :en)}']", text: /Didn't receive/
+
+    sign_out user
+    get user_email_confirmation_path(locale: :en)
+    assert_response :redirect
+  end
+
+  test 'does not offer alternate confirmation when disabled or not pending' do
+    user = users(:one)
+    sign_in user
+    ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(false)
+    get user_email_confirmation_path(locale: :en)
+    assert_response :not_found
+
+    ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
+    get user_email_confirmation_path(locale: :en)
+    assert_response :not_found
+  end
+
   test 'render user as json' do
     get user_url(users(:consumer), locale: :en, format: :json, host: 'api.greasyfork.local')
     assert_response :ok

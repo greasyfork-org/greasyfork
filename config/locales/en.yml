@@ -764,6 +764,11 @@ en:
     installing_step3_description_html: >
       <p>Go to the site the user script affects. It should automatically do its thing. After trying out the user script for a while, go back to where you installed the user script and leave some feedback for the user script's author.</p>
   users:
+    inbound_confirmation:
+      title: "Confirm your email by sending a message"
+      link_html: "Didn't receive the confirmation email? Confirm by <em>sending</em> an email instead."
+      instructions_html: "From %{email}, send an email to %{address} with the following token as the subject. Leave the body blank:"
+      note: "The token expires after 24 hours; return to this page for a new token if needed. Your email provider must support DMARC authentication. Check your profile afterwards to see if confirmation succeeded."
     # html title for the sign in page
     sign_in_title: "Sign in to %{site_name}"
     # what signing in lets people od

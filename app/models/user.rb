@@ -48,6 +48,15 @@ class User < ApplicationRecord
 
   generates_token_for(:one_click_unsubscribe)
 
+  generates_token_for(:inbound_email_confirmation, expires_in: 1.day) do
+    # Token payloads are readable, so do not embed the Devise confirmation token.
+    Digest::SHA256.hexdigest([confirmation_token, email, unconfirmed_email, confirmed_at].to_json)
+  end
+
+  def awaiting_email_confirmation?
+    confirmation_token.present? && (!confirmed? || pending_reconfirmation?)
+  end
+
   before_destroy(prepend: true) do
     conversations.find_each(&:destroy!)
 
