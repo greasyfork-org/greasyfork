@@ -1,5 +1,5 @@
 import onload from '~/onload'
-import { allAdsenseUnfilled } from '~/adsense'
+import { prepareAdsenseFallback } from '~/adsense'
 
 function setupEthicalAdsFallback() {
   window.ethicalads.wait.then((placements) => {
@@ -45,32 +45,32 @@ const switchToEaFallback = function() {
 }
 window.switchToEaFallback = switchToEaFallback
 
-const fallbackAdsenseToEa = async () => {
-  let unfilled = await allAdsenseUnfilled()
-  if (!unfilled) {
-    console.log("At least one AdSense ad was filled; not falling back to EthicalAds.")
-    return
-  }
-
-  console.log("All AdSense ads were unfilled; falling back to EthicalAds.")
-  let script = document.createElement('script')
-  script.onload = function () {
-    setupEthicalAdsFallback()
-    ethicalads.load()
-  }
-  script.onerror = function () {
-    console.error("Failed to load EthicalAds fallback.")
+const loadEthicalAds = () => new Promise((resolve) => {
+  const script = document.createElement('script')
+  script.onload = () => resolve(true)
+  script.onerror = () => {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'EthicalAds placement', { 'ea_campaign_type': '(error)' })
+    }
+    resolve(false)
   }
   script.src = 'https://media.ethicalads.io/media/client/ethicalads.min.js'
   document.head.appendChild(script)
+})
 
-  document.querySelector('[data-ea-manual="true"]').closest('.ad-ea').style.display = "block"
-  document.querySelectorAll('.adsbygoogle').forEach((adSenseAd) => { adSenseAd.remove() })
+const fallbackAdsenseToEa = async (placement) => {
+  if (!await prepareAdsenseFallback(loadEthicalAds)) {
+    return
+  }
+  placement.closest('.ad-ea').style.display = "block"
+  setupEthicalAdsFallback()
+  ethicalads.load()
 }
 
 const fallbackAdsenseToEaIfAvailable = () => {
-  if (document.querySelector('[data-ea-manual="true"]')) {
-    fallbackAdsenseToEa()
+  const placement = document.querySelector('[data-ea-manual="true"]')
+  if (placement) {
+    fallbackAdsenseToEa(placement)
   }
 }
 
