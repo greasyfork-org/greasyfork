@@ -307,7 +307,7 @@ class UsersController < ApplicationController
     users_to_ban.each do |user|
       next if user.banned?
 
-      user.ban!(moderator: current_user, reason: full_reason)
+      user.ban!(moderator: current_user, reason: full_reason, delete_scripts: true)
       user.delete_all_comments!(by_user: current_user, spam: true)
     end
 

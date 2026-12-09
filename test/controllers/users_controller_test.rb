@@ -84,6 +84,30 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  test 'banning users with the same IP soft-deletes their scripts' do
+    moderator = users(:mod)
+    user = users(:one)
+    other_user = users(:geoff)
+    ip = '198.51.100.10'
+    user.update_columns(current_sign_in_ip: ip)
+    other_user.update_columns(current_sign_in_ip: ip)
+    script = scripts(:one)
+    other_script = scripts(:two)
+    other_script.authors.where(user: user).delete_all
+    User.expects(:search).with('*', where: { ip:, banned: false }).returns(User.where(id: [user.id, other_user.id]))
+    sign_in moderator
+
+    get user_path(moderator, locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post ban_with_ip_users_path(locale: :en, same_ip: user.id), params: { authenticity_token: token }
+
+    assert_response :redirect
+    assert script.reload.deleted?
+    assert other_script.reload.deleted?
+    assert_not_nil script.deleted_at
+    assert_not_nil other_script.deleted_at
+  end
+
   test 'does not show forum options or confirmation summary to users without comments' do
     user = users(:junior)
     assert_not user.comments.exists?
