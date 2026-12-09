@@ -207,6 +207,7 @@ Rails.application.routes.draw do
       end
       collection do
         post 'ban_with_ip', to: 'users#ban_with_ip', as: 'ban_with_ip'
+        post 'ban_with_email_domain', to: 'users#ban_with_email_domain', as: 'ban_with_email_domain'
       end
     end
 

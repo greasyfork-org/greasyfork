@@ -4,6 +4,7 @@ require 'securerandom'
 
 class UsersController < ApplicationController
   MAX_LIST_ENTRIES = 1000
+  MAX_EMAIL_DOMAIN_BAN_USERS = 100
 
   include Webhooks
   include BrowserCaching
@@ -12,7 +13,7 @@ class UsersController < ApplicationController
   skip_before_action :handle_non_api_requests, only: [:webhook]
 
   before_action :authenticate_user!, except: [:show, :webhook, :index]
-  before_action :authorize_for_moderators_only, only: [:ban, :do_ban, :unban, :do_unban, :mark_email_as_confirmed, :ban_with_ip]
+  before_action :authorize_for_moderators_only, only: [:ban, :do_ban, :unban, :do_unban, :mark_email_as_confirmed, :ban_with_ip, :ban_with_email_domain]
   before_action :check_read_only_mode, except: [:index, :show]
   before_action :disable_browser_caching!, only: [:edit_sign_in, :email_confirmation]
   before_action :handle_api_request, only: [:index, :show]
@@ -20,7 +21,10 @@ class UsersController < ApplicationController
   def index
     with = {}
 
-    with[:email_domain] = params[:email_domain] if current_user&.moderator? && params[:email_domain].present?
+    if current_user&.moderator? && params[:email_domain].present?
+      with[:email_domain] = params[:email_domain]
+      @email_domain_too_large_to_ban = email_domain_users(params[:email_domain]).count > MAX_EMAIL_DOMAIN_BAN_USERS
+    end
 
     case params[:banned]
     when '1'
@@ -299,20 +303,28 @@ class UsersController < ApplicationController
     other_user = User.find(params.expect(:same_ip))
     ip = other_user.current_sign_in_ip
 
-    reason = Report::REASON_SPAM
-    full_reason = t("reports.reason.#{reason}", locale: 'en')
     users_to_ban = PerformanceLogging.log_elasticsearch('User ban search', data: request.url) do
       User.search('*', where: { ip:, banned: false }).load
     end
-    users_to_ban.each do |user|
-      next if user.banned?
-
-      user.ban!(moderator: current_user, reason: full_reason, delete_scripts: true)
-      user.delete_all_comments!(by_user: current_user, spam: true)
-    end
+    ban_users_as_spammers(users_to_ban)
 
     # rubocop:disable-next Rails/I18nLocaleTexts
     redirect_to users_path(same_ip: params[:same_ip]), notice: 'Users with this IP have been banned.'
+  end
+
+  def ban_with_email_domain
+    email_domain = params.expect(:email_domain)
+    users = email_domain_users(email_domain).to_a
+    if users.size > MAX_EMAIL_DOMAIN_BAN_USERS
+      # rubocop:disable-next Rails/I18nLocaleTexts
+      redirect_to users_path(email_domain:), alert: 'Cannot ban an email domain with more than 100 users.'
+      return
+    end
+
+    ban_users_as_spammers(users)
+
+    # rubocop:disable-next Rails/I18nLocaleTexts
+    redirect_to users_path(email_domain:), notice: 'Users with this email domain have been banned.'
   end
 
   def delete_info
@@ -473,5 +485,21 @@ class UsersController < ApplicationController
     current_user.save!
     flash[:notice] = t('users.2fa_enabled')
     redirect_to clean_redirect_param(:return_to) || user_edit_sign_in_path
+  end
+
+  private
+
+  def email_domain_users(email_domain)
+    User.where(email_domain:).limit(MAX_EMAIL_DOMAIN_BAN_USERS + 1)
+  end
+
+  def ban_users_as_spammers(users)
+    full_reason = t("reports.reason.#{Report::REASON_SPAM}", locale: 'en')
+    users.each do |user|
+      next if user.banned?
+
+      user.ban!(moderator: current_user, reason: full_reason, delete_scripts: true)
+      user.delete_all_comments!(by_user: current_user, spam: true)
+    end
   end
 end

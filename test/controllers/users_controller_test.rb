@@ -108,6 +108,106 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil other_script.deleted_at
   end
 
+  test 'banning an email domain bans matching users and deletes their scripts and comments' do
+    moderator = users(:mod)
+    user = users(:one)
+    other_user = users(:geoff)
+    already_banned = users(:banned)
+    domain = 'spam.example'
+    [user, other_user, already_banned].each { |u| u.update_columns(email_domain: domain) }
+    users(:consumer).update_columns(email_domain: "other.#{domain}")
+    script = scripts(:one)
+    other_script = scripts(:two)
+    other_script.authors.where(user:).delete_all
+    comment = comments(:non_script_comment)
+    original_banned_at = already_banned.banned_at
+    sign_in moderator
+
+    get user_path(moderator, locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post ban_with_email_domain_users_path(locale: :en, email_domain: domain), params: { authenticity_token: token }
+
+    assert_redirected_to users_path(locale: :en, email_domain: domain)
+    assert user.reload.banned?
+    assert other_user.reload.banned?
+    assert_not users(:consumer).reload.banned?
+    assert_equal original_banned_at, already_banned.reload.banned_at
+    assert script.reload.deleted?
+    assert other_script.reload.deleted?
+    assert_not_nil comment.reload.deleted_at
+    assert comment.spam_deleted?
+    [user, other_user].each do |banned_user|
+      action = ModeratorAction.find_by!(user: banned_user, action_taken: :ban)
+      assert_equal moderator, action.moderator
+      assert_equal I18n.t('reports.reason.spam', locale: :en), action.reason
+    end
+  end
+
+  test 'email domain bulk ban requires a moderator and a nonblank domain' do
+    user = users(:one)
+    user.update_columns(email_domain: 'spam.example')
+    sign_in user
+    get user_path(user, locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post ban_with_email_domain_users_path(locale: :en, email_domain: 'spam.example'), params: { authenticity_token: token }
+    assert_response :forbidden
+    assert_not user.reload.banned?
+
+    sign_out user
+    moderator = users(:mod)
+    sign_in moderator
+    get user_path(moderator, locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    assert_raises(ActionController::ParameterMissing) do
+      post ban_with_email_domain_users_path(locale: :en), params: { authenticity_token: token, email_domain: '' }
+    end
+    assert_not user.reload.banned?
+  end
+
+  test 'only moderators see the email domain bulk ban link on a domain-filtered user list' do
+    stub_es(User)
+    moderator = users(:mod)
+    sign_in moderator
+    get users_path(locale: :en, email_domain: 'spam.example')
+    assert_select "a[href='#{ban_with_email_domain_users_path(locale: :en, email_domain: 'spam.example')}'][data-turbo-method='POST'][data-turbo-confirm]"
+
+    get users_path(locale: :en)
+    assert_select 'a[data-turbo-method="POST"]', text: /email domain/, count: 0
+
+    sign_out moderator
+    get users_path(locale: :en, email_domain: 'spam.example')
+    assert_select 'a[data-turbo-method="POST"]', text: /email domain/, count: 0
+  end
+
+  test 'email domain bulk ban allows 100 users but rejects 101 including already banned users' do
+    domain = 'limit.example'
+    user = users(:one)
+    user.update_columns(email_domain: domain)
+    User.insert_all!((1..100).map do |i|
+      email = "limit#{i}@#{domain}"
+      { name: "Limit user #{i}", email:, canonical_email: email, email_domain: domain, banned_at: Time.current }
+    end)
+    stub_es(User)
+    sign_in users(:mod)
+
+    get users_path(locale: :en, email_domain: domain)
+    assert_select 'a[data-turbo-method="POST"]', text: /email domain/, count: 0
+    assert_includes response.body, 'Cannot ban an email domain with more than 100 users.'
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post ban_with_email_domain_users_path(locale: :en, email_domain: domain), params: { authenticity_token: token }
+    assert_redirected_to users_path(locale: :en, email_domain: domain)
+    assert_equal 'Cannot ban an email domain with more than 100 users.', flash[:alert]
+    assert_not user.reload.banned?
+
+    User.find_by!(email: "limit100@#{domain}").delete
+    get users_path(locale: :en, email_domain: domain)
+    assert_select "a[href='#{ban_with_email_domain_users_path(locale: :en, email_domain: domain)}'][data-turbo-method='POST']"
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post ban_with_email_domain_users_path(locale: :en, email_domain: domain), params: { authenticity_token: token }
+    assert_redirected_to users_path(locale: :en, email_domain: domain)
+    assert user.reload.banned?
+  end
+
   test 'does not show forum options or confirmation summary to users without comments' do
     user = users(:junior)
     assert_not user.comments.exists?

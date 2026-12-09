@@ -20,6 +20,13 @@
       <% if current_user&.moderator? && params[:same_ip] %>
         <%= link_to 'Ban all users with this IP as spammers', ban_with_ip_users_path(same_ip: params[:same_ip]), data: { turbo: true, turbo_method: :POST, turbo_confirm: "Ban all users with this IP as spammers, deleting all scripts and comments? Only do this if it's blatant and you're very sure." } %>
       <% end %>
+      <% if current_user&.moderator? && params[:email_domain].present? %>
+        <% if @email_domain_too_large_to_ban %>
+          <p>Cannot ban an email domain with more than 100 users.</p>
+        <% else %>
+          <%= link_to 'Ban all users with this email domain as spammers', ban_with_email_domain_users_path(email_domain: params[:email_domain]), data: { turbo: true, turbo_method: :POST, turbo_confirm: "Ban all users with this email domain as spammers, deleting all scripts and comments? Only do this if it's blatant and you're very sure." } %>
+        <% end %>
+      <% end %>
     <% end %>
 
     <%= render_pagination %>
