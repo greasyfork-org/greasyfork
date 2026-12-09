@@ -56,10 +56,12 @@ class ScriptAdminTest < ApplicationSystemTestCase
   end
 
   test 'previewing synced additional info preserves UTF-8' do
+    # Avoid depending on an external site; return raw bytes as an HTTP fetch would.
+    PublicHttpFetcher.expects(:get).with('https://example.com/unicode-sample.html').returns("\u{F900} \u{F901} \u{F902} \u{F903} \u{F904} \u{F905} \u{F906}".b).at_least_once
     script = Script.find(1)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
-    fill_in 'additional_info_sync[0][sync_identifier]', with: 'https://www.cogsci.ed.ac.uk/~richard/unicode-sample.html'
+    fill_in 'additional_info_sync[0][sync_identifier]', with: 'https://example.com/unicode-sample.html'
     click_button 'preview-sync-additional-info-0'
 
     assert_selector '#preview-sync-additional-info-results-0', text: '豈 更 車 賈 滑 串 句'
