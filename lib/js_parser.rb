@@ -183,7 +183,8 @@ class JsParser
             end
             # "example.com."
           elsif uri.host.ends_with?('.')
-            applies_to_names << { text: MatchUri.get_tld_plus_1(uri.host[0, uri.host.length - 1]), domain: true, tld_extra: false }
+            text = MatchUri.get_tld_plus_1(uri.host[0, uri.host.length - 1])
+            applies_to_names << { text: text.presence || original_pattern, domain: text.present?, tld_extra: false }
           else
             applies_to_names << { text: MatchUri.get_tld_plus_1(uri.host), domain: true, tld_extra: false }
           end

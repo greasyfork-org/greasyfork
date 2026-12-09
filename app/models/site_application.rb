@@ -3,6 +3,9 @@ class SiteApplication < ApplicationRecord
   has_many :script_applies_tos, dependent: :destroy
   has_many :scripts, through: :script_applies_tos
 
+  validates :text, presence: true
+  validates :domain_text, presence: true, allow_nil: true
+
   scope :domain, -> { where.not(domain_text: nil) }
 
   def domain?

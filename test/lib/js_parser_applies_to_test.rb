@@ -113,6 +113,10 @@ class JsParserAppliesToTest < ActiveSupport::TestCase
     assert_equal [{ text: 'example.com', domain: true, tld_extra: false }], get_applies_to(['*http://example.com.'])
   end
 
+  test 'URL with only a trailing dot is not treated as a domain' do
+    assert_equal [{ text: 'http://.', domain: false, tld_extra: false }], get_applies_to(['http://.'])
+  end
+
   test 'multiple wildcards in host' do
     assert_equal [{ text: 'http://s*.*.example.*/*', domain: false, tld_extra: false }], get_applies_to(['http://s*.*.example.*/*'])
   end
