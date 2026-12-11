@@ -149,6 +149,10 @@ class User < ApplicationRecord
   validates :locale, presence: { message: :invalid }, if: -> { locale_id.present? }
 
   validate do
+    errors.add(:locale, :invalid) if locale && !locale.ui_available?
+  end
+
+  validate do
     errors.add(:email) if new_record? && identities.none? && !EmailAddress.valid?(email)
   end
 
@@ -239,14 +243,6 @@ class User < ApplicationRecord
       h.delete('listable_scripts')
     end
     return h
-  end
-
-  # Returns the user's preferred locale code, if we have that locale available, otherwise nil.
-  def available_locale_code
-    return nil if locale.nil?
-    return nil unless locale.ui_available?
-
-    return locale.code
   end
 
   def non_locked_scripts
@@ -514,7 +510,7 @@ class User < ApplicationRecord
   # For use from console for people who can't receive emails.
   def generate_password_reset_link
     token = set_reset_password_token
-    Rails.application.routes.url_helpers.edit_user_password_url(reset_password_token: token, locale: available_locale_code)
+    Rails.application.routes.url_helpers.edit_user_password_url(reset_password_token: token, locale: locale&.code)
   end
 
   def uses_secure_login?

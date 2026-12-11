@@ -35,7 +35,7 @@ class Conversation < ApplicationRecord
     pages = ((messages.count - 1) / 50) + 1
     last_message_id = messages.order(:id).last.id
     locale = locale.code if locale.is_a?(Locale)
-    Rails.application.routes.url_helpers.user_conversation_url(user, self, locale: locale || user.available_locale_code, page: (pages > 1) ? pages : nil, anchor: "message-#{last_message_id}")
+    Rails.application.routes.url_helpers.user_conversation_url(user, self, locale: locale || user.locale&.code, page: (pages > 1) ? pages : nil, anchor: "message-#{last_message_id}")
   end
 
   def latest_path(user, locale: nil)
@@ -47,6 +47,6 @@ class Conversation < ApplicationRecord
     earlier_message_ids = message_ids.select { |message_id| message_id < message.id }
     pages = (earlier_message_ids.count / 50) + 1
     locale = locale.code if locale.is_a?(Locale)
-    Rails.application.routes.url_helpers.user_conversation_path(user, self, locale: locale || user.available_locale_code, page: (pages > 1) ? pages : nil, anchor: "message-#{message.id}")
+    Rails.application.routes.url_helpers.user_conversation_path(user, self, locale: locale || user.locale&.code, page: (pages > 1) ? pages : nil, anchor: "message-#{message.id}")
   end
 end

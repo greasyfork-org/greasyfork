@@ -129,6 +129,26 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal({ 'locale_id' => '1' }, request.env['omniauth.params'])
   end
 
+  test 'github sign-in uses the saved locale' do
+    OmniAuth.config.stubs(:allowed_hosts).returns(['www.example.com'])
+    user = users(:consumer)
+    user.update_columns(encrypted_password: nil, locale_id: locales(:french).id)
+    Identity.create!(user:, provider: 'github', uid: '123', syncing: false)
+    OmniAuth::Strategies::GitHub.any_instance.stubs(:fetch_access_token).returns(Object.new)
+    OmniAuth::Strategies::GitHub.any_instance.stubs(:auth_hash).returns(
+      OmniAuth::AuthHash.new(provider: 'github', uid: '123', info: { nickname: user.name, email: user.email })
+    )
+
+    get new_user_session_path(locale: :en), params: { return_to: '/en/scripts' }
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post '/auth/github', params: { authenticity_token: token }
+    state = Rack::Utils.parse_query(URI.parse(response.location).query)['state']
+
+    get '/auth/github/callback', params: { state:, code: 'test' }
+    assert_redirected_to '/en/scripts'
+    assert_equal :fr, I18n.locale
+  end
+
   test 'omniauth failure rejects protocol-relative redirect origin' do
     get '/en/auth/github/callback',
         params: { failure: '1', origin: 'http:////evil.example/path' }

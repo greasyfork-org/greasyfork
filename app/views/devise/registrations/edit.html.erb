@@ -44,10 +44,6 @@
       <% Locale.ui_available.each do |locale| %>
         <option value="<%= locale.id %>" <% if @user.locale_id == locale.id %> selected<% end %>><%= locale.display_text(in_locale: request_locale) %></option>
       <% end %>
-      <option disabled>---</option>
-      <% Locale.all.each do |locale| %>
-        <option value="<%= locale.id %>"<% if @user.locale_id == locale.id %> selected<% end %>><%= locale.display_text(in_locale: request_locale) %></option>
-      <% end %>
     </select>
   </div>
 

@@ -22,6 +22,20 @@ class LocalizedRequestTest < ActionDispatch::IntegrationTest
     assert_equal 'zu', preferred.code
   end
 
+  test 'preferred user locale takes precedence over accept-language' do
+    user = users(:one)
+    user.locale = locales(:french)
+
+    top, preferred = detect_locale(user, 'pt')
+    assert_equal 'fr', top.code
+    assert_nil preferred
+
+    user.locale = nil
+    top, preferred = detect_locale(user, 'pt')
+    assert_equal 'pt', top.code
+    assert_nil preferred
+  end
+
   test 'traditional Chinese locales' do
     top, _preferred = detect_locale(nil, 'zh-MO, fr-FR;q=0.8, fr;q=0.7')
     assert_equal 'zh-TW', top.code

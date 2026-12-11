@@ -3,6 +3,26 @@ require 'test_helper'
 class UsersControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'preferred locale chooser only offers supported locales' do
+    sign_in users(:one)
+    get edit_user_registration_path(locale: :en)
+
+    assert_response :success
+    assert_select "select[name='user[locale_id]'] option[value='#{locales(:portuguese).id}']", count: 1
+    assert_select "select[name='user[locale_id]'] option[value='#{locales(:zulu).id}']", count: 0
+  end
+
+  test 'updating the preferred locale redirects to the selected locale' do
+    user = users(:one)
+    sign_in user
+
+    get edit_user_registration_path(locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    patch user_registration_path(locale: :en), params: { authenticity_token: token, user: { locale_id: locales(:french).id } }
+    assert_redirected_to user_path(user, locale: :fr)
+    assert_equal locales(:french).id, user.reload.locale_id
+  end
+
   test 'sending the usual confirmation email offers the alternate instructions' do
     ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
     user = users(:consumer)

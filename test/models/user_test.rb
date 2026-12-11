@@ -7,6 +7,26 @@ class UserTest < ActiveSupport::TestCase
     EmailAddress.stubs(:valid?).returns(true)
   end
 
+  test 'preferred locale must be available in the site UI' do
+    user = users(:one)
+    user.locale = locales(:zulu)
+    assert_not user.valid?
+    assert_includes user.errors, :locale
+
+    user.locale = locales(:portuguese)
+    assert user.valid?, user.errors.full_messages.inspect
+    user.locale = nil
+    assert user.valid?, user.errors.full_messages.inspect
+  end
+
+  test 'an unchanged unsupported locale is invalid' do
+    user = users(:one)
+    user.update_columns(locale_id: locales(:zulu).id)
+    user.reload
+    assert_not user.valid?
+    assert_includes user.errors, :locale
+  end
+
   test 'deleting scripts where they are the sole author' do
     user = User.find(1)
     assert_equal user, Script.find(1).users.first

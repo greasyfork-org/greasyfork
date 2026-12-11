@@ -30,7 +30,7 @@ class RegistrationsController < Devise::RegistrationsController
       # Sign in the user bypassing validation in case their password changed
       bypass_sign_in(@user)
       # Show the message in their new locale
-      set_flash_message :notice, :updated, { locale: @user.available_locale_code }
+      set_flash_message :notice, :updated, { locale: @user.locale&.code }
       redirect_to after_update_path_for(@user)
     else
       render 'edit'
@@ -41,7 +41,7 @@ class RegistrationsController < Devise::RegistrationsController
 
   def after_update_path_for(resource)
     # Use the user's locale after update
-    stored_location_for(resource) || user_path(resource, (resource.available_locale_code.nil? ? {} : { locale: resource.available_locale_code }))
+    stored_location_for(resource) || user_path(resource, (resource.locale.nil? ? {} : { locale: resource.locale.code }))
   end
 
   def after_sign_in_path_for(resource)

@@ -36,8 +36,8 @@ module LocalizedRequest
     # timed-out user can generate a Devise message before this method continues.
     Pagy::I18n.locale = I18n.locale = params[:locale] if I18n.locale_available?(params[:locale])
 
-    # Redirect a logged-in user to their preferred locale, if it's available
-    if current_user&.locale_id && current_user.locale.ui_available? && params[:locale] != current_user.locale.code && (!overriding_locale? || params[:locale].nil?)
+    # Redirect a logged-in user to their preferred locale
+    if current_user&.locale && params[:locale] != current_user.locale.code && (!overriding_locale? || params[:locale].nil?)
       redirect_to current_path_with_params(locale: current_user.locale.code, locale_override: nil), status: :found
       return
     end
@@ -87,10 +87,10 @@ module LocalizedRequest
   #   The top locale we can display.
   #   A locale the user would prefer more, but we don't support (can be nil)
   def detect_locale(current_user, accept_language)
-    return [current_user.locale, nil] if current_user&.locale&.ui_available?
+    return [current_user.locale, nil] if current_user&.locale
 
     top_displayable_locale = nil
-    top_undisplayable_locale = current_user&.locale
+    top_undisplayable_locale = nil
 
     parse_accept_language(accept_language).each do |locale_code|
       locales = Locale.matching_locales(locale_code)
