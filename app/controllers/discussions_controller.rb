@@ -39,8 +39,8 @@ class DiscussionsController < ApplicationController
                 with[:poster_id] = current_user.id
               when 'script'
                 with[:script_id] = current_user.script_ids
-              when 'awaiting_reply'
-                with[:discussion_id] = Discussion.awaiting_reply_from(current_user).pluck(:id)
+              when 'last_by_others'
+                with[:discussion_id] = Discussion.last_comment_by_others(current_user).pluck(:id)
               when 'subscribed'
                 with[:discussion_id] = current_user.discussion_subscriptions.pluck(:discussion_id)
               else
@@ -333,8 +333,8 @@ class DiscussionsController < ApplicationController
         discussions = discussions.with_comment_by(current_user)
       when 'script'
         discussions = discussions.where(script_id: current_user.script_ids)
-      when 'awaiting_reply'
-        discussions = discussions.awaiting_reply_from(current_user)
+      when 'last_by_others'
+        discussions = discussions.last_comment_by_others(current_user)
       when 'subscribed'
         discussions = discussions.where(id: current_user.discussion_subscriptions.pluck(:discussion_id))
       else

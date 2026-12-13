@@ -4,22 +4,36 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include ActiveJob::TestHelper
 
-  test 'awaiting my reply lists discussions on my scripts where someone else replied last' do
+  test 'last comment by someone else lists discussions on my scripts and discussions I commented on' do
     author = users(:one)
-    waiting = discussions(:script_discussion)
-    waiting.update_columns(stat_last_replier_id: users(:geoff).id)
-    answered = waiting.dup
-    answered.stat_last_replier = author
-    answered.save!
+    asker = users(:geoff)
+    on_my_script = discussions(:script_discussion)
+    commented_on = discussions(:non_script_discussion)
+    commented_on.update_columns(stat_last_replier_id: users(:consumer).id)
+
+    # The author of the script replied last to a question: the asker sees it, the author doesn't.
+    on_my_script.update_columns(stat_last_replier_id: author.id)
 
     sign_in author
-    get discussions_path(locale: :en, me: 'awaiting_reply')
+    get discussions_path(locale: :en, me: 'last_by_others')
     assert_response :ok
+    assert_not_includes listed_discussion_ids, on_my_script.id
+    assert_includes listed_discussion_ids, commented_on.id
 
-    ids = response.parsed_body.css('a[href*="/discussions/"]').filter_map { |a| a['href'][%r{/discussions/(\d+)}, 1]&.to_i }
-    assert_includes ids, waiting.id
-    assert_not_includes ids, answered.id
-    assert_not_includes ids, discussions(:non_script_discussion).id
+    sign_out author
+    sign_in asker
+    get discussions_path(locale: :en, me: 'last_by_others')
+    assert_response :ok
+    assert_includes listed_discussion_ids, on_my_script.id
+    assert_not_includes listed_discussion_ids, commented_on.id
+
+    # Someone else replied last on the author's script.
+    on_my_script.update_columns(stat_last_replier_id: asker.id)
+    sign_out asker
+    sign_in author
+    get discussions_path(locale: :en, me: 'last_by_others')
+    assert_response :ok
+    assert_includes listed_discussion_ids, on_my_script.id
   end
 
   test 'does not queue a check for a new user rating after three discussions' do
@@ -41,5 +55,11 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
       }
     end
     assert_response :redirect
+  end
+
+  private
+
+  def listed_discussion_ids
+    response.parsed_body.css('a[href*="/discussions/"]').filter_map { |a| a['href'][%r{/discussions/(?:[\w-]+/)?(\d+)}, 1]&.to_i }
   end
 end
