@@ -24,4 +24,24 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_response :redirect
   end
+
+  test 'mark all read only marks the discussions in the current filter' do
+    author = users(:one)
+    on_my_script = discussions(:script_discussion)
+    elsewhere = discussions(:non_script_discussion)
+    sign_in author
+
+    get discussions_path(locale: :en, me: 'script')
+    assert_response :ok
+    link = response.parsed_body.at_css('.discussion-actions a')
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+
+    assert_no_changes -> { author.reload.discussions_read_since } do
+      post link['href'], params: { authenticity_token: token }
+    end
+    assert_response :redirect
+
+    assert DiscussionRead.exists?(user_id: author.id, discussion_id: on_my_script.id)
+    assert_not DiscussionRead.exists?(user_id: author.id, discussion_id: elsewhere.id)
+  end
 end
