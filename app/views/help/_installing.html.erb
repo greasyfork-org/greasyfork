@@ -1,13 +1,13 @@
-<%# locals: ()  %>
+<%# locals: (heading_tag: :h3)  %>
 
 <section>
-  <h3><%= t('home.explain_user_scripts_heading') %></h3>
+  <%= content_tag(heading_tag, t('home.explain_user_scripts_heading')) %>
 
   <p><%= t('home.explain_user_scripts_html', site_name: site_name) %></p>
 </section>
 
 <section id="home-step-1">
-  <h3><%= t('home.installing_step1_header') %></h3>
+  <%= content_tag(heading_tag, t('home.installing_step1_header')) %>
 
   <figure>
     <%= vite_image_tag('images/tampermonkey-manage.webp', width: 300, height: 177) %>
@@ -56,7 +56,7 @@
 </section>
 
 <section id="home-step-2">
-  <h3><%= t('home.installing_step2_header') %></h3>
+  <%= content_tag(heading_tag, t('home.installing_step2_header')) %>
 
   <figure>
     <%= vite_image_tag('images/install-button-example.webp', width: 300, height: 213) %>
@@ -75,7 +75,7 @@
 </section>
 
 <section id="home-step-3">
-  <h3><%= t('home.installing_step3_header') %></h3>
+  <%= content_tag(heading_tag, t('home.installing_step3_header')) %>
 
   <%= t('home.installing_step3_description_html') %>
 </section>
