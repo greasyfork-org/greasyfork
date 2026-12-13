@@ -26,6 +26,7 @@ class Discussion < ApplicationRecord
 
   scope :with_actual_rating, -> { where(rating: [RATING_BAD, RATING_OK, RATING_GOOD]) }
   scope :with_comment_by, ->(user) { where(id: Comment.where(poster: user).select(:discussion_id)) }
+  scope :awaiting_reply_from, ->(user) { where(script_id: user.script_ids).where.not(stat_last_replier_id: user.id) }
   scope :not_script_deleted, -> { left_joins(:script).where(scripts: { delete_type: nil }) }
   scope :visible, -> { where(publicly_visible: true) }
   scope :permissive_visible, lambda { |user|

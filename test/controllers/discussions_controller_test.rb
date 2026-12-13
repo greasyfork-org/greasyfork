@@ -4,6 +4,24 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include ActiveJob::TestHelper
 
+  test 'awaiting my reply lists discussions on my scripts where someone else replied last' do
+    author = users(:one)
+    waiting = discussions(:script_discussion)
+    waiting.update_columns(stat_last_replier_id: users(:geoff).id)
+    answered = waiting.dup
+    answered.stat_last_replier = author
+    answered.save!
+
+    sign_in author
+    get discussions_path(locale: :en, me: 'awaiting_reply')
+    assert_response :ok
+
+    ids = response.parsed_body.css('a[href*="/discussions/"]').filter_map { |a| a['href'][%r{/discussions/(\d+)}, 1]&.to_i }
+    assert_includes ids, waiting.id
+    assert_not_includes ids, answered.id
+    assert_not_includes ids, discussions(:non_script_discussion).id
+  end
+
   test 'does not queue a check for a new user rating after three discussions' do
     user = users(:consumer)
     user.update!(created_at: 1.day.ago)
