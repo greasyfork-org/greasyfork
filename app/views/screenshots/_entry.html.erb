@@ -12,10 +12,10 @@
 </div>
 <% if current_attachments.any? %>
   <div class="remove-attachments">
-    <% current_attachments.each do |attachment| %>
+    <% current_attachments.each.with_index(1) do |attachment, number| %>
       <div class="remove-attachment">
         <% if HasAttachments::ALLOWED_CONTENT_TYPES.include?(attachment.blob.content_type) %>
-          <%= render partial: 'screenshots/attachment', locals: { attachment: } %>
+          <%= render partial: 'screenshots/attachment', locals: { attachment:, number: } %>
         <% else %>
           <%= link_to attachment.filename.to_s, rails_storage_proxy_path(attachment.blob, disposition: :attachment, only_path: true, locale: nil, locale_override: nil) %>
         <% end %>

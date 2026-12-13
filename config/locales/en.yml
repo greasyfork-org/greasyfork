@@ -1706,6 +1706,8 @@ en:
     invalid_text_attachment: "must be a .txt or .log text file, or valid .json file."
   screenshots:
     requirements: "Maximum of %{number} PNG, GIF, JPEG, or WebP images, smaller than %{size} each."
+    # alternative text of a screenshot thumbnail, which links to the full-size image
+    thumbnail_alt: "Screenshot %{number}"
   moderator_actions:
     action_taken:
       ban: 'Ban'

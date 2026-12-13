@@ -28,6 +28,18 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
     assert_equal 'Code', container['aria-label']
   end
 
+  test 'screenshot thumbnails are numbered' do
+    script_version = scripts(:one).newest_saved_script_version
+    %w[first.png second.png].each do |filename|
+      script_version.attachments.attach(io: Rails.root.join('test/fixtures/files/blacklogo16.png').open, filename:, content_type: 'image/png')
+    end
+
+    get script_path(scripts(:one), locale: :en)
+    assert_response :ok
+
+    assert_equal ['Screenshot 1', 'Screenshot 2'], response.parsed_body.css('.user-screenshots img').pluck('alt')
+  end
+
   test 'the version comparison radios have names' do
     script = scripts(:one)
     previous_version = script.newest_saved_script_version
