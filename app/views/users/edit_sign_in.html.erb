@@ -4,7 +4,7 @@
   <%= t('users.secure_login_explanation_html') %>
 <% end %>
 
-<h2><%= t('users.edit_sign_in_password') %></h2>
+<h2 class="heading-size-3"><%= t('users.edit_sign_in_password') %></h2>
 
 <% if !current_user.errors.empty? %>
   <%= t('common.error_preamble') %>
@@ -79,7 +79,7 @@
   <% end %>
 <% end %>
 
-<h2><%= t('users.edit_sign_in_external') %></h2>
+<h2 class="heading-size-3"><%= t('users.edit_sign_in_external') %></h2>
 
 <% if current_user.identities.empty? %>
   <p><%= t('users.external_sign_in_info_no_sign_ins', site_name: site_name) %></p>

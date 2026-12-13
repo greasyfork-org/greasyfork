@@ -3,6 +3,17 @@ require 'test_helper'
 class HeadingOrderTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'the most visited pages do not skip heading levels' do
+    stub_es(Script)
+    [
+      script_path(scripts(:one), locale: :en),
+      scripts_path(locale: :en),
+      user_path(users(:one), locale: :en),
+    ].each do |path|
+      assert_heading_order(path)
+    end
+  end
+
   test 'public pages do not skip heading levels' do
     [
       root_path(locale: :en),

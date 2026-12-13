@@ -31,6 +31,16 @@ a:visited {
   color: var(--link-visited-color);
 }
 
+/* Headings moved up a level so pages don't skip levels, keeping the size and spacing they had before */
+.heading-size-3 {
+  font-size: 1.17em;
+  margin-block: 1em;
+}
+.heading-size-4 {
+  font-size: 1em;
+  margin-block: 1.33em;
+}
+
 input[type="checkbox"], input[type="radio"] {
   vertical-align: middle;
 }
