@@ -4,7 +4,7 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include ActiveJob::TestHelper
 
-  test 'last comment by someone else lists discussions on my scripts and discussions I commented on' do
+  test 'others replied last lists discussions on my scripts and discussions I commented on' do
     author = users(:one)
     asker = users(:geoff)
     on_my_script = discussions(:script_discussion)
