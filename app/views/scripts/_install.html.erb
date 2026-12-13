@@ -33,7 +33,7 @@
       </h3>
       <button class="modal__close modal__cancel" aria-label="Close modal"></button>
     </header>
-    <main class="modal__content" id="preinstall-modal-content">
+    <div class="modal__content" id="preinstall-modal-content">
       <p>
         <%= t('scripts.antifeatures.intro', site_name: site_name) %>
       </p>
@@ -46,7 +46,7 @@
           <% end %>
         </p>
       <% end %>
-    </main>
+    </div>
     <footer class="modal__footer">
       <button class="modal__btn modal__cancel"><%= t('scripts.antifeatures.cancel_install') %></button>
       <button class="modal__btn modal__accept"><%= t('scripts.install') %></button>
@@ -61,7 +61,7 @@
     </h3>
     <button class="modal__close modal__cancel" aria-label="Close modal"></button>
   </header>
-  <main class="modal__content" id="installation-instructions-modal-content">
+  <div class="modal__content" id="installation-instructions-modal-content">
     <p class="installation-instructions-modal-content-firefox">
       <%= it('scripts.install_help_dialog.js.firefox',
               tampermonkey_link: It.link('https://addons.mozilla.org/firefox/addon/tampermonkey/', target: 'tampermonkey'),
@@ -98,7 +98,7 @@
     <p class="installation-instructions-modal-content-bypass">
       <%= link_to t('scripts.install_help_dialog.js.bypass'), '#' %>
     </p>
-  </main>
+  </div>
   <footer class="modal__footer">
     <button class="modal__btn modal__cancel">
       <%= t('scripts.install_help_dialog.close_dialog') %>
@@ -113,7 +113,7 @@
     </h3>
     <button class="modal__close modal__cancel" aria-label="Close modal"></button>
   </header>
-  <main class="modal__content" id="installation-instructions-modal-content">
+  <div class="modal__content" id="installation-instructions-modal-content">
     <p class="installation-instructions-modal-content-firefox">
       <%= it('scripts.install_help_dialog.css.firefox',
               stylus_link: It.link('https://addons.mozilla.org/firefox/addon/styl-us/', target: 'stylus'))
@@ -141,7 +141,7 @@
     <p class="installation-instructions-modal-content-bypass">
       <%= link_to t('scripts.install_help_dialog.css.bypass'), '#' %>
     </p>
-  </main>
+  </div>
   <footer class="modal__footer">
     <button class="modal__btn modal__cancel">
       <%= t('scripts.install_help_dialog.close_dialog') %>

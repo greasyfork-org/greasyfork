@@ -72,7 +72,7 @@
   <header id="main-header">
     <div class="width-constraint">
       <div id="site-name">
-        <%= link_to_unless_current(vite_image_tag('images/blacklogo96.png', alt: '', width: 96, height: 96), root_path) %>
+        <%= link_to_unless_current(vite_image_tag('images/blacklogo96.png', alt: '', width: 96, height: 96), root_path, 'aria-label': site_name) %>
         <div id="site-name-text">
           <h1><%= link_to_unless_current site_name, root_path %></h1>
         </div>
@@ -98,7 +98,7 @@
               <% user_with_locale = !current_user.nil? && !current_user.locale.nil?
               locale_with_override_param = user_with_locale ? '1' : nil
               switch_url_without_locale = current_path_with_params(locale: 'XX', locale_override: locale_with_override_param).delete_prefix('/XX') if valid_request_for_locale_switch %>
-              <select class="language-selector-locale" name="locale" data-translate-url="<%= Rails.configuration.help_translate_url %>">
+              <select class="language-selector-locale" name="locale" aria-label="<%= t('discussions.locale_filter.label') %>" data-translate-url="<%= Rails.configuration.help_translate_url %>">
                 <% site_locales(in_locale: request_locale).each do |code, name|
                   if valid_request_for_locale_switch %>
                     <option data-language-url="/<%= code %><%= switch_url_without_locale %>" value="<%= code %>"<% if params[:locale] == code %> selected<% end %>>
@@ -174,7 +174,7 @@
     </div>
   </header>
 
-  <div class="width-constraint">
+  <main class="width-constraint">
     <% if @announcement %>
       <div class="announcement">
         <%= @announcement.content.is_a?(String) ? @announcement.content : instance_exec(&@announcement.content) %>
@@ -193,7 +193,7 @@
     <% end %>
 
     <%= content_for?(:content) ? yield(:content) : yield %>
-  </div>
+  </main>
 
   <% unless general_ads_setting&.no_ads? %>
     <script>

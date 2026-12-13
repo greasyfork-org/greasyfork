@@ -1,0 +1,49 @@
+require 'test_helper'
+
+class AccessibleMarkupTest < ActionDispatch::IntegrationTest
+  test 'pages have one main landmark and named header controls' do
+    get script_path(scripts(:one), locale: :en)
+    assert_response :ok
+    page = response.parsed_body
+
+    assert_equal 1, page.css('main').count
+    assert_equal 'Greasy Fork', page.at_css('#site-name a')['aria-label']
+    assert_equal 'Language', page.at_css('select.language-selector-locale')['aria-label']
+  end
+
+  test 'the forum language filter has a name' do
+    get discussions_path(locale: :en)
+    assert_response :ok
+
+    assert_equal 'Language', response.parsed_body.at_css('#discussion-locale')['aria-label']
+  end
+
+  test 'the code view can be reached and scrolled with the keyboard' do
+    get show_code_script_path(scripts(:one), locale: :en)
+    assert_response :ok
+    container = response.parsed_body.at_css('.code-container')
+
+    assert_equal '0', container['tabindex']
+    assert_equal 'region', container['role']
+    assert_equal 'Code', container['aria-label']
+  end
+
+  test 'the version comparison radios have names' do
+    script = scripts(:one)
+    previous_version = script.newest_saved_script_version
+    newest_version = previous_version.dup
+    newest_version.version = '2'
+    newest_version.code = "#{previous_version.code}\nfoo();"
+    newest_version.rewritten_code = "#{previous_version.rewritten_code}\nfoo();"
+    script.apply_from_script_version(newest_version)
+    newest_version.save!(validate: false)
+    script.save!
+
+    get script_script_versions_path(script, locale: :en)
+    assert_response :ok
+    page = response.parsed_body
+
+    assert_equal ['Old: v2', 'Old: v1'], page.css('input[name="v1"]').pluck('aria-label')
+    assert_equal ['New: v2', 'New: v1'], page.css('input[name="v2"]').pluck('aria-label')
+  end
+end
