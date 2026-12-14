@@ -83,4 +83,21 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
     assert_equal ["Compare v1 (#{newest_date})", "Compare v1 (#{previous_date})"], page.css('input[name="v1"]').pluck('aria-label')
     assert_equal ["Compare with v1 (#{newest_date})", "Compare with v1 (#{previous_date})"], page.css('input[name="v2"]').pluck('aria-label')
   end
+
+  test 'the version history still works when a version has no date' do
+    script = scripts(:one)
+    previous_version = script.newest_saved_script_version
+    newest_version = previous_version.dup
+    newest_version.code = "#{previous_version.code}\nfoo();"
+    newest_version.rewritten_code = "#{previous_version.rewritten_code}\nfoo();"
+    script.apply_from_script_version(newest_version)
+    newest_version.save!(validate: false)
+    script.save!
+    previous_version.update_columns(created_at: nil)
+
+    get script_script_versions_path(script, locale: :en)
+    assert_response :ok
+
+    assert_equal 'Compare v1 (?)', response.parsed_body.css('input[name="v1"]').last['aria-label']
+  end
 end
