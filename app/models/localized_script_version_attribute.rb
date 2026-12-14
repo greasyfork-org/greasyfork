@@ -9,4 +9,5 @@ class LocalizedScriptVersionAttribute < ApplicationRecord
   strip_attributes only: [:attribute_key, :attribute_value]
 
   validates :attribute_key, :attribute_value, :value_markup, presence: true
+  validates :value_markup, inclusion: { in: %w[html markdown text] }
 end

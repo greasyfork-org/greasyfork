@@ -1,6 +1,28 @@
 require 'test_helper'
 
 class ScriptLocalizationTest < ActiveSupport::TestCase
+  test 'localized attributes validate markup' do
+    attributes = [
+      localized_script_attributes(:script_1_additional_info),
+      localized_script_version_attributes(:url_sync_script_version_additional_info),
+    ]
+    valid_markups = %w[html markdown text]
+    invalid_markups = ['invalid', '', nil]
+
+    attributes.each do |attribute|
+      valid_markups.each do |markup|
+        attribute.value_markup = markup
+        assert attribute.valid?, attribute.errors.full_messages.inspect
+      end
+
+      invalid_markups.each do |markup|
+        attribute.value_markup = markup
+        assert_not attribute.valid?
+        assert_includes attribute.errors, :value_markup
+      end
+    end
+  end
+
   test 'simple localization' do
     script = valid_script
     sv = ScriptVersion.new
