@@ -1,6 +1,8 @@
 require 'test_helper'
 
 class AccessibleMarkupTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   test 'pages have one main landmark and named header controls' do
     get script_path(scripts(:one), locale: :en)
     assert_response :ok
@@ -40,7 +42,22 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
     assert_equal ['Screenshot 1', 'Screenshot 2'], response.parsed_body.css('.user-screenshots img').pluck('alt')
   end
 
-  test 'the version comparison radios have names' do
+  test 'text attachments do not change the screenshot numbers in the edit form' do
+    comment = comments(:non_script_comment)
+    comment.update_columns(created_at: Time.current)
+    comment.attachments.attach(io: StringIO.new('plain text'), filename: 'notes.txt', content_type: 'text/plain')
+    comment.attachments.attach(io: Rails.root.join('test/fixtures/files/blacklogo16.png').open, filename: 'image.png', content_type: 'image/png')
+
+    sign_in comment.poster
+    get comment.discussion.path(locale: :en)
+    assert_response :ok
+    page = response.parsed_body
+
+    assert_equal ['Screenshot 1'], page.css('.user-screenshots img').pluck('alt')
+    assert_equal ['Screenshot 1'], page.css('.remove-attachments img').pluck('alt')
+  end
+
+  test 'the version comparison radios have names that do not assume an order' do
     script = scripts(:one)
     previous_version = script.newest_saved_script_version
     newest_version = previous_version.dup
@@ -55,7 +72,7 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
     assert_response :ok
     page = response.parsed_body
 
-    assert_equal ['Old: v2', 'Old: v1'], page.css('input[name="v1"]').pluck('aria-label')
-    assert_equal ['New: v2', 'New: v1'], page.css('input[name="v2"]').pluck('aria-label')
+    assert_equal ['Compare v2', 'Compare v1'], page.css('input[name="v1"]').pluck('aria-label')
+    assert_equal ['Compare with v2', 'Compare with v1'], page.css('input[name="v2"]').pluck('aria-label')
   end
 end
