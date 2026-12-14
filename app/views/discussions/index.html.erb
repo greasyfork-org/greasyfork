@@ -117,7 +117,7 @@
           <% else %>
             <li class="list-option">
           <% end %>
-            <select id="discussion-locale">
+            <select id="discussion-locale" aria-label="<%= t('discussions.locale_filter.label') %>">
               <option></option>
               <% alternate_url_without_locale = current_path_with_params(show_locale: 'XXUNIQUESTRINGXX', page: nil) %>
               <% @possible_locales.each do |l| %>

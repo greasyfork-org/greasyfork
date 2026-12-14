@@ -5,8 +5,8 @@
 <% text_attachments = attachments - image_attachments %>
 <% if image_attachments.any? %>
   <div class="user-screenshots">
-    <% image_attachments.each do |attachment| %>
-      <%= render partial: 'screenshots/attachment', locals: { attachment: } %>
+    <% image_attachments.each.with_index(1) do |attachment, number| %>
+      <%= render partial: 'screenshots/attachment', locals: { attachment:, number: } %>
     <% end %>
   </div>
 <% end %>

@@ -12,7 +12,7 @@
 <div>
   <input type="checkbox" id="wrap-lines" checked value="1"><label for="wrap-lines" class="checkbox-label"><%= t('scripts.wrap_lines') %></label>
 </div>
-<div class="code-container">
+<div class="code-container" tabindex="0" role="region" aria-label="<%= t('scripts.code_page') %>">
   <%= tag.pre(class: if @code.length <= Rails.configuration.syntax_highlighting_limit
   ['prettyprint', 'linenums', 'wrap', @script.css? ? 'lang-css' : 'lang-js']
 else

@@ -433,6 +433,10 @@ en:
     diff_old_version: "Old:"
     # label for newer version being diffed
     diff_new_version: "New:"
+    # accessible name of the first radio button on each row of the version history, where you pick the two versions to compare; %{date} is when that version was posted, so versions with the same number can be told apart
+    diff_compare_version: "Compare %{version} (%{date})"
+    # accessible name of the second radio button on each row of the version history, where you pick the two versions to compare; %{date} is when that version was posted
+    diff_compare_with_version: "Compare with %{version} (%{date})"
     # label for input for lines to show around each change when doing a diff
     diff_lines_of_context: "Lines of context:"
     # label for checkbox on whether to ignore whitespace changes
@@ -1707,6 +1711,8 @@ en:
     invalid_text_attachment: "must be a .txt or .log text file, or valid .json file."
   screenshots:
     requirements: "Maximum of %{number} PNG, GIF, JPEG, or WebP images, smaller than %{size} each."
+    # alternative text of a screenshot thumbnail, which links to the full-size image
+    thumbnail_alt: "Screenshot %{number}"
   moderator_actions:
     action_taken:
       ban: 'Ban'
