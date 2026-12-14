@@ -293,19 +293,17 @@ label.subselection-radio-title {
 .good-rating-count {
   background-color: rgba(51, 155, 51, 0.1);
   border-color: rgba(51, 155, 51, 0.3);
-  color: #1E971E;
-  color: rgba(51, 155, 51, 1);
+  color: var(--good-rating-count-color);
 }
 .ok-rating-count {
   background-color: rgba(155, 155, 0, 0.1);
   border-color: rgba(155, 155, 0, 0.3);
-  color: #a80;
-  color: rgba(155, 155, 0, 1);
+  color: var(--ok-rating-count-color);
 }
 .bad-rating-count {
   background-color: rgba(155, 51, 51, 0.1);
   border-color: rgba(155, 51, 51, 0.3);
-  color: rgba(155, 51, 51, 1);
+  color: var(--bad-rating-count-color);
 }
 
 

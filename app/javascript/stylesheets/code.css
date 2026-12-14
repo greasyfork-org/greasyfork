@@ -41,6 +41,13 @@ li.L5, li.L6, li.L7, li.L8, li.L9 {
   list-style-type: decimal !important;
 }
 
+/* The default prettify skin's strings are below 4.5:1 on the striped lines. */
+@media (prefers-color-scheme: light) {
+  .prettyprint .str, .prettyprint .atv {
+    color: var(--prettyprint-string-color);
+  }
+}
+
 @media screen and (max-width: 440px) {
   /* show more code */
   #code-container {
