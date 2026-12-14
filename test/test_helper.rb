@@ -28,6 +28,13 @@ module ActiveSupport
     # -- they do not yet inherit this setting
     fixtures :all
 
+    # Requests and mailers change the locale of the current thread and leave it changed, so run each test in the
+    # default locale rather than in the one an earlier test left behind.
+    def run
+      Pagy::I18n.locale = I18n.default_locale
+      I18n.with_locale(I18n.default_locale) { super }
+    end
+
     # Add more helper methods to be used by all tests here...
     def valid_script
       script = Script.new
