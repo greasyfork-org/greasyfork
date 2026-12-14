@@ -64,22 +64,23 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
     assert_equal ['Screenshot 1', 'Screenshot 2'], page.css('.remove-attachments img').pluck('alt')
   end
 
-  test 'the version comparison radios have names that do not assume an order' do
+  test 'the version comparison radios have names that tell versions with the same number apart' do
     script = scripts(:one)
     previous_version = script.newest_saved_script_version
     newest_version = previous_version.dup
-    newest_version.version = '2'
     newest_version.code = "#{previous_version.code}\nfoo();"
     newest_version.rewritten_code = "#{previous_version.rewritten_code}\nfoo();"
     script.apply_from_script_version(newest_version)
     newest_version.save!(validate: false)
     script.save!
+    newest_version.update_columns(created_at: previous_version.created_at + 1.day)
+    newest_date, previous_date = [newest_version, previous_version].map { |version| I18n.l(version.reload.created_at, format: :long) }
 
     get script_script_versions_path(script, locale: :en)
     assert_response :ok
     page = response.parsed_body
 
-    assert_equal ['Compare v2', 'Compare v1'], page.css('input[name="v1"]').pluck('aria-label')
-    assert_equal ['Compare with v2', 'Compare with v1'], page.css('input[name="v2"]').pluck('aria-label')
+    assert_equal ["Compare v1 (#{newest_date})", "Compare v1 (#{previous_date})"], page.css('input[name="v1"]').pluck('aria-label')
+    assert_equal ["Compare with v1 (#{newest_date})", "Compare with v1 (#{previous_date})"], page.css('input[name="v2"]').pluck('aria-label')
   end
 end

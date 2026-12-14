@@ -23,7 +23,8 @@ end %>
         <% if show_diff %>
           <span class="diff-controls">
             <% version_label = t('scripts.version_abbreviation', number: sv.version) %>
-            <input required type="radio" name="v1" value="<%= sv.id %>" aria-label="<%= t('scripts.diff_compare_version', version: version_label) %>"<% if i == 0 %> checked<% end %>><input required type="radio" name="v2" value="<%= sv.id %>" aria-label="<%= t('scripts.diff_compare_with_version', version: version_label) %>"<% if i == 1 %> checked<% end %>>
+            <% version_date = l(sv.created_at, format: :long) %>
+            <input required type="radio" name="v1" value="<%= sv.id %>" aria-label="<%= t('scripts.diff_compare_version', version: version_label, date: version_date) %>"<% if i == 0 %> checked<% end %>><input required type="radio" name="v2" value="<%= sv.id %>" aria-label="<%= t('scripts.diff_compare_with_version', version: version_label, date: version_date) %>"<% if i == 1 %> checked<% end %>>
           </span>
         <% end %>
         <span class="version-number">
