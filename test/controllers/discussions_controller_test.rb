@@ -4,7 +4,7 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include ActiveJob::TestHelper
 
-  test 'others replied last lists discussions on my scripts and discussions I commented on' do
+  test 'others commented last lists discussions on my scripts and discussions I commented on' do
     author = users(:one)
     asker = users(:geoff)
     on_my_script = discussions(:script_discussion)
@@ -34,6 +34,23 @@ class DiscussionsControllerTest < ActionDispatch::IntegrationTest
     get discussions_path(locale: :en, me: 'last_by_others')
     assert_response :ok
     assert_includes listed_discussion_ids, on_my_script.id
+  end
+
+  test 'others commented last limits a search to the same discussions' do
+    author = users(:one)
+    discussions(:script_discussion).update_columns(stat_last_replier_id: users(:geoff).id)
+    discussions(:non_script_discussion).update_columns(stat_last_replier_id: users(:consumer).id)
+    expected_ids = Discussion.last_comment_by_others(author).pluck(:id)
+    assert_includes expected_ids, discussions(:script_discussion).id
+    assert_includes expected_ids, discussions(:non_script_discussion).id
+
+    stub_es(Comment)
+    search_results = Comment.search
+    Comment.expects(:search).with { |_query, options| Array(options[:where][:discussion_id]).sort == expected_ids.sort }.returns(search_results)
+
+    sign_in author
+    get discussions_path(locale: :en, me: 'last_by_others', q: 'example')
+    assert_response :ok
   end
 
   test 'does not queue a check for a new user rating after three discussions' do
