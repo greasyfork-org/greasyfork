@@ -45,16 +45,23 @@ class AccessibleMarkupTest < ActionDispatch::IntegrationTest
   test 'text attachments do not change the screenshot numbers in the edit form' do
     comment = comments(:non_script_comment)
     comment.update_columns(created_at: Time.current)
-    comment.attachments.attach(io: StringIO.new('plain text'), filename: 'notes.txt', content_type: 'text/plain')
-    comment.attachments.attach(io: Rails.root.join('test/fixtures/files/blacklogo16.png').open, filename: 'image.png', content_type: 'image/png')
+    %w[first.txt first.png second.txt second.png].each do |filename|
+      if filename.end_with?('.txt')
+        comment.attachments.attach(io: StringIO.new('plain text'), filename:, content_type: 'text/plain')
+      else
+        comment.attachments.attach(io: Rails.root.join('test/fixtures/files/blacklogo16.png').open, filename:, content_type: 'image/png')
+      end
+    end
 
     sign_in comment.poster
     get comment.discussion.path(locale: :en)
     assert_response :ok
     page = response.parsed_body
 
-    assert_equal ['Screenshot 1'], page.css('.user-screenshots img').pluck('alt')
-    assert_equal ['Screenshot 1'], page.css('.remove-attachments img').pluck('alt')
+    attachment_kinds = page.css('.remove-attachment').map { |entry| entry.at_css('img') ? 'image' : 'text' }
+    assert_equal %w[text image text image], attachment_kinds
+    assert_equal ['Screenshot 1', 'Screenshot 2'], page.css('.user-screenshots img').pluck('alt')
+    assert_equal ['Screenshot 1', 'Screenshot 2'], page.css('.remove-attachments img').pluck('alt')
   end
 
   test 'the version comparison radios have names that do not assume an order' do
