@@ -68,7 +68,9 @@ class HeadingOrderTest < ActionDispatch::IntegrationTest
   end
 
   def assert_no_skipped_heading_levels(page_name)
-    levels = response.parsed_body.css('h1, h2, h3, h4, h5, h6').map { |heading| heading.name[1].to_i }
+    # The install dialogs are closed, so their headings aren't part of what the page shows.
+    headings = response.parsed_body.css('h1, h2, h3, h4, h5, h6').reject { |heading| heading.ancestors('dialog').any? }
+    levels = headings.map { |heading| heading.name[1].to_i }
 
     assert_equal 1, levels.first, "#{page_name} should start with h1"
     levels.each_cons(2) do |previous, current|
