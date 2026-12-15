@@ -31,6 +31,16 @@ a:visited {
   color: var(--link-visited-color);
 }
 
+/* h2 and h3 use the browser's h3 and h4 sizes and margins, because the site name is the h1 */
+h2 {
+  font-size: 1.17em;
+  margin-block: 1em;
+}
+h3 {
+  font-size: 1em;
+  margin-block: 1.33em;
+}
+
 input[type="checkbox"], input[type="radio"] {
   vertical-align: middle;
 }

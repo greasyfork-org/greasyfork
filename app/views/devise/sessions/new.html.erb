@@ -8,7 +8,7 @@
 <% end %>
 
 <div class="centered-sections">
-  <h3><%= t('users.sign_in_external') %></h3>
+  <h2><%= t('users.sign_in_external') %></h2>
 
   <div>
     <% if available_auths.empty? %>
@@ -38,7 +38,7 @@
     <% end %>
   </div>
 
-  <h3><%= t('users.sign_in_password') %></h3>
+  <h2><%= t('users.sign_in_password') %></h2>
 
   <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
     <div class="field">

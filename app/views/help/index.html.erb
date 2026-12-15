@@ -1,6 +1,6 @@
 <%- title t('layouts.application.help') %>
 
-<h3><%= t('help.sections.usage') %></h3>
+<h2><%= t('help.sections.usage') %></h2>
 <ul>
   <li><%= link_to t('help.installing_user_scripts.title'), help_installing_user_scripts_path %></li>
   <li><%= link_to t('help.installing_user_styles.title'), help_installing_user_styles_path %></li>
@@ -9,7 +9,7 @@
   <li><%= link_to t('help.help_with_violentmonkey'), 'https://violentmonkey.github.io/guide/creating-a-userscript/' %></li>
 </ul>
 
-<h3><%= t('help.sections.development') %></h3>
+<h2><%= t('help.sections.development') %></h2>
 <ul>
   <li><%= link_to t('help.writing_user_scripts.title'), help_writing_user_scripts_path %></li>
   <li><%= link_to t('help.meta_keys.title', site_name: site_name), help_meta_keys_path %></li>
@@ -20,7 +20,7 @@
   <li><%= link_to t('help.user_css_to_user_js.title'), help_user_js_conversions_path %></li>
 </ul>
 
-<h3><%= t('help.sections.miscellaneous') %></h3>
+<h2><%= t('help.sections.miscellaneous') %></h2>
 <ul>
   <li><%= link_to "#{site_name} API", help_api_path %></li>
   <li><%= link_to t('help.site_feedback_link', site_name: site_name), 'https://github.com/greasyfork-org/greasyfork/issues' %></li>

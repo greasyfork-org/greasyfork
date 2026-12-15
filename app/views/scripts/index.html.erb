@@ -8,12 +8,12 @@
     </div>
 
     <% if defined?(@set) and !@set.nil? %>
-      <h3>
+      <h2>
         <%= @set.display_name %> by <%= link_to @set.user.name, @set.user %>
         <% if user_signed_in? and current_user == @set.user %>
           <%= link_to('Edit', edit_user_script_set_path(current_user, @set)) %>
         <% end %>
-      </h3>
+      </h2>
       <% if !@set.favorite %>
         <p class="script-list-description"><%= @set.description %></p>
       <% end %>
