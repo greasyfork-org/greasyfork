@@ -279,6 +279,8 @@ sk:
     version_diff_title: "%{script} – Rozdiel medzi verziami"
     diff_old_version: "Stará:"
     diff_new_version: "Nová:"
+    diff_compare_version: "Porovnať %{version} (%{date})"
+    diff_compare_with_version: "Porovnať s %{version} (%{date})"
     diff_lines_of_context: "Riadky kontextu:"
     diff_ignore_whitespace: "Ignorovať zmeny medzier"
     common_snippets_none: "Nenašli sa žiadne bežné útržky."
@@ -1407,6 +1409,7 @@ sk:
       discussion_by_me: "Moje diskusie"
       comment_by_me: "Moje komentáre"
       on_my_scripts: "K mojim skriptom"
+      others_commented_last: "Ostatní komentovali naposledy"
       subscribed: "Prihlásené na odber"
     other_user_filter:
       all: "Všetky diskusie"
@@ -1503,6 +1506,7 @@ sk:
     invalid_text_attachment: "musí ísť o textový súbor s príponou .txt alebo .log, prípadne o validný súbor s príponou .json."
   screenshots:
     requirements: "Maximálne %{number} PNG, GIF, JPEG, alebo WebP obrázkov, každý menší ako %{size}."
+    thumbnail_alt: "Snímka obrazovky %{number}"
   moderator_actions:
     action_taken:
       ban: 'Zablokovať'

@@ -10,6 +10,7 @@ nl:
       user_list: "Gebruikerslijst"
       libraries: "Bibliotheken"
       moderator_log: "Moderatorlogboek"
+      privacy: "Privacybeleid"
   scripts:
     created_date: "Gemaakt op"
     updated_date: "Bijgewerkt op"
@@ -39,6 +40,7 @@ nl:
     reinstall: "Versie %{version} opnieuw installeren"
     old_version_warning: "Dit is niet de nieuwste versie van dit script. Als je deze versie installeert, zal hij nooit worden bijgewerkt naar een nieuwere versie. Weet je het zeker?"
     post_install:
+      info_html: "‘%{script}’ zou nu geïnstalleerd moeten zijn. Als je problemen ervaart tijdens het installeren, %{help_link:bekijk dan onze documentatie}. Feedback is belangrijk om de kwaliteit van scripts op %{site_name} hoog te houden. Als je ‘%{script}’ hebt uitgeprobeerd, overweeg dan %{feedback_link:een recensie achter te laten}."
       promoted_script_intro: "Wellicht ben je ook geïnteresseerd in…"
       similar_script_html: "%{name} - %{description}"
     library_instructions_html: "Dit script moet niet direct worden geïnstalleerd - het is een bibliotheek voor andere scripts om op te nemen met de meta-richtlijn %{code}"
@@ -60,6 +62,7 @@ nl:
     history_page: "Geschiedenis"
     feedback_page: "Feedback (%{count})"
     stats_page: "Statistieken"
+    diff_page: "Verschillen"
     update_page: "Bijwerken"
     delete_page: "Verwijderen"
     delete_explanation: "Door je script te verwijderen, maak je het onbeschikbaar voor iedereen, behalve voor jou en de Greasy Fork-moderators. Je kunt je script te allen tijde weer beschikbaar maken."
@@ -137,10 +140,13 @@ nl:
       all: Gehele periode
     stats_library_usages_intro_html: "Deze scripts maken gebruik van de bibliotheek-url %{site_name} in een <code>@require</code>:"
     stats_library_usages_script_column: Script
+    diff_title: "%{script} — Verschillen"
+    derivatives_heading: "Afgeleiden"
     derivatives_intro: "Deze scripts kunnen gebaseerd zijn op die van jou (of die van jou gebaseerd op anderen). Als je onbevoegd gebruik van je code tegenkomt, dan kun je dit melden via het tabblad ‘Feedback’ van het desbetreffende script."
     derivatives_exact_copies_heading: "Een-op-eenkopieën"
     derivatives_exact_copies_list_intro: "De volgende scripts hebben precies dezelfde code als die van jou:"
     derivatives_exact_copies_item_html: "%{script_link} van %{author_links} - Versies: %{version_list}"
+    derivatives_exact_copes_none: "Er zijn geen scripts op %{site_name} die precies dezelfde code hebben als die van jou."
     derivatives_similar_heading: "Vergelijkbare scripts"
     similarity_score:
       high: Zeer vergelijkbaar

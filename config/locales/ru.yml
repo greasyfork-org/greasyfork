@@ -280,6 +280,8 @@ ru:
     version_diff_title: "%{script} – различия версий"
     diff_old_version: "Старая:"
     diff_new_version: "Новая:"
+    diff_compare_version: "Сравнить %{version} (%{date})"
+    diff_compare_with_version: "Сравнить с %{version} (%{date})"
     diff_lines_of_context: "Строки из контекста:"
     diff_ignore_whitespace: "Игнорировать пробелы и табуляции"
     common_snippets_none: "Общих фрагментов кода не найдено."
@@ -806,7 +808,7 @@ ru:
       unsubscribe_email: Отписаться от всех почтовых уведомлений
       unsubscribe_email_success: Вы отписаны от всех почтовых уведомлений.
       new_conversation: "%{user} начинает с вами разговор: %{text}"
-      new_message: "%{user} отправляет вам сообщение: %{text}"
+      new_message: "%{user} прислал вам сообщение: %{text}"
       new_comment: "%{user} оставляет комментарий в: %{discussion}"
       new_comment_script: "%{user} начинает обсуждение вашего скрипта: %{script}"
       mention: "%{user} упоминает вас в: %{discussion}"
@@ -1412,6 +1414,7 @@ ru:
       discussion_by_me: "Созданные мною"
       comment_by_me: "С моими комментариями"
       on_my_scripts: "Обсуждения моих скриптов"
+      others_commented_last: "С чужими ответами в конце"
       subscribed: "Подписаны"
     other_user_filter:
       all: "Все обсуждения"
@@ -1508,6 +1511,7 @@ ru:
     invalid_text_attachment: "должен быть текстовый файл .txt или .log, или допустимый файл .json."
   screenshots:
     requirements: "Не более %{number} изображений PNG, GIF, JPEG, or WebP, размер каждого меньше %{size}."
+    thumbnail_alt: "Скриншот %{number}"
   moderator_actions:
     action_taken:
       ban: 'Блокировка'
@@ -1737,7 +1741,7 @@ ru:
       intro: "Пользователь %{commenter_link:%{commenter_name}} добавил комментарий с упоминаем вас к обсуждению %{discussion_link:«%{discussion_title}»} на %{site_name}:"
       outro: "%{comment_link:Просмотреть и ответить на этот комментарий.} Вы получили это уведомление, потому что в настройках включены уведомления при упоминании вас в обсуждениях. %{notification_preferences_link:Настройка уведомлений.}"
     new_message:
-      subject: "%{user} на %{site_name} присылает вам сообщение"
+      subject: "%{user} на %{site_name} прислал вам сообщение"
       intro: "Пользователь %{user_link:%{user_name}} сайта %{site_name} прислал вам сообщение."
       outro: "%{conversation_link:Просмотреть и ответить на это сообщение.} Вы получили это уведомление, потому что подписаны на этот разговор. %{notification_preferences_link:Настройка уведомлений.}"
     script_lock_appeal:
