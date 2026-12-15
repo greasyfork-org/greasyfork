@@ -31,12 +31,12 @@ a:visited {
   color: var(--link-visited-color);
 }
 
-/* Headings moved up a level so pages don't skip levels, keeping the size and spacing they had before */
-.heading-size-3 {
+/* h2 and h3 use the browser's h3 and h4 sizes and margins, because the site name is the h1 */
+h2 {
   font-size: 1.17em;
   margin-block: 1em;
 }
-.heading-size-4 {
+h3 {
   font-size: 1em;
   margin-block: 1.33em;
 }

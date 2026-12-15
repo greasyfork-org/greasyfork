@@ -8,7 +8,7 @@
     </div>
 
     <% if defined?(@set) and !@set.nil? %>
-      <h2 class="heading-size-3">
+      <h2>
         <%= @set.display_name %> by <%= link_to @set.user.name, @set.user %>
         <% if user_signed_in? and current_user == @set.user %>
           <%= link_to('Edit', edit_user_script_set_path(current_user, @set)) %>

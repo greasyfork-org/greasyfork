@@ -4,17 +4,17 @@
 
 <% otp_url = current_user.otp_provisioning_uri(current_user.email, issuer: site_name, otp_secret: @new_otp_secret) %>
 
-<h2 class="heading-size-3"><%= t('users.enable_2fa.qr_heading') %></h2>
+<h2><%= t('users.enable_2fa.qr_heading') %></h2>
 
 <%= image_tag(qr_path(url: otp_url, format: :svg), class: 'qr-code') %>
 
-<h2 class="heading-size-3"><%= t('users.enable_2fa.url_heading') %></h2>
+<h2><%= t('users.enable_2fa.url_heading') %></h2>
 
 <p>
   <%= it('users.enable_2fa.url_info', auth_link: otp_url) %>
 </p>
 
-<h2 class="heading-size-3"><%= t('users.enable_2fa.manual_heading') %></h2>
+<h2><%= t('users.enable_2fa.manual_heading') %></h2>
 
 <p>
   <%= t('users.enable_2fa.manual_entry_code_name', code_name: site_name) %><br>
@@ -22,7 +22,7 @@
   <%= t('users.enable_2fa.manual_entry_type_of_key') %>
 </p>
 
-<h2 class="heading-size-3"><%= t('users.enable_2fa.code_entry_heading') %></h2>
+<h2><%= t('users.enable_2fa.code_entry_heading') %></h2>
 
 <p>
   <%= t('users.enable_2fa.code_entry', site_name:) %>
