@@ -3,6 +3,7 @@ require File.expand_path('../config/environment', __dir__)
 require 'rails/test_help'
 require 'minitest/autorun'
 require 'mocha/minitest'
+require 'minitest/around/unit'
 require 'application_system_test_case'
 Sidekiq.testing!(:fake)
 
@@ -27,6 +28,13 @@ module ActiveSupport
     # Note: You'll currently still have to declare fixtures explicitly in integration tests
     # -- they do not yet inherit this setting
     fixtures :all
+
+    # Requests and mailers change the locale and leave it changed, so run each test in the default locale rather than
+    # in the one an earlier test left behind.
+    def around(&)
+      Pagy::I18n.locale = I18n.default_locale
+      I18n.with_locale(I18n.default_locale, &)
+    end
 
     # Add more helper methods to be used by all tests here...
     def valid_script
