@@ -144,6 +144,44 @@ class UserTextHelperTest < ActionView::TestCase
     assert_equal("<p><a href=\"https://example.com/its_my_url\" rel=\"nofollow\">https://example.com/its_my_url</a></p>\n", format_user_text(text, 'markdown'))
   end
 
+  test 'commonmarker preserves existing extensions without enabling task lists or autolinks' do
+    text = "- [x] done\n- [ ] todo\n\nwww.example.com\n\n~~deleted~~"
+    rendered = format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+    assert_includes rendered, '<li>[x] done</li>'
+    assert_includes rendered, '<li>[ ] todo</li>'
+    assert_includes rendered, '<p>www.example.com</p>'
+    assert_includes rendered, '<del>deleted</del>'
+    assert_not_includes rendered, '<input'
+  end
+
+  test 'commonmarker output uses the existing sanitizer and link policy' do
+    text = '<b>safe</b> <script>alert(1)</script> [link](https://example.com)'
+    rendered = format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+    assert_includes rendered, '<b>safe</b>'
+    assert_not_includes rendered, '<script'
+    assert_not_includes rendered, 'alert(1)'
+    assert_includes rendered, '<a href="https://example.com" rel="nofollow">link</a>'
+  end
+
+  test 'commonmarker supports unambiguous no-space headings' do
+    text = "#heading#\n\n##another heading\n"
+    rendered = format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+    assert_includes rendered, '<h1>heading</h1>'
+    assert_includes rendered, '<h2>another heading</h2>'
+  end
+
+  test 'commonmarker does not rewrite possible headings in code, HTML, or list continuations' do
+    ["```\n#heading\n```", "~~~\n#heading\n~~~"].each do |text|
+      assert_equal "<pre><code>#heading\n</code></pre>\n", format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+    end
+    assert_includes format_user_text("<div>\n\n#heading\n\n</div>", 'markdown', markdown_renderer: :commonmarker), '<p>#heading</p>'
+    assert_includes format_user_text("- item\n#heading", 'markdown', markdown_renderer: :commonmarker), "<li>item\n#heading</li>"
+  end
+
+  test 'mailer views use the default Markdown renderer' do
+    assert_equal "<p>~old~</p>\n", ForumMailer.new.view_context.format_user_text('~old~', 'markdown')
+  end
+
   def request_locale
     locales(:english)
   end

@@ -1,5 +1,6 @@
 require 'sanitize'
 require 'redcarpet'
+require 'commonmarker'
 require 'memo_wise'
 
 module UserTextHelper
@@ -27,14 +28,14 @@ module UserTextHelper
     previewable_text_field_form(markup_name: "#{form.object_name}[#{markup_name}]", markup_choice_html:, &)
   end
 
-  def format_user_text(text, markup_type, mentions: [], relative_url_base: nil)
+  def format_user_text(text, markup_type, mentions: [], relative_url_base: nil, markdown_renderer: nil)
     return '' if text.nil?
     return text if markup_type == 'text'
 
     sanitize_config = sanitize_config_for_display(markup_type, mentions:)
 
     if markup_type == 'markdown'
-      text = markdown.render(text)
+      text = render_markdown(text, markdown_renderer || markdown_renderer_for_request)
       # This is done on import for HTML, but here for Markdown. This is because we don't have a function to adjust
       # Markdown.
       text = ScriptImporter::BaseScriptImporter.absolutize_references(text, relative_url_base) if relative_url_base
@@ -90,7 +91,7 @@ module UserTextHelper
     Sanitize.fragment(format_user_text(text, markup_type), Sanitize::Config::RESTRICTED).html_safe
   end
 
-  def detect_possible_mentions(text, markup_type)
+  def detect_possible_mentions(text, markup_type, markdown_renderer: :redcarpet)
     return [] unless %w[html markdown].include?(markup_type)
     return [] if text.blank?
 
@@ -98,7 +99,7 @@ module UserTextHelper
     sanitize_config = (markup_type == 'html') ? html_sanitize_config : markdown_sanitize_config
     add_detect_mention_transformer(sanitize_config, mentions)
 
-    text = markdown.render(text) if markup_type == 'markdown'
+    text = render_markdown(text, markdown_renderer) if markup_type == 'markdown'
     Sanitize.clean(text, sanitize_config).html_safe
 
     mentions
@@ -356,6 +357,43 @@ module UserTextHelper
 
   def markdown
     @markdown ||= Redcarpet::Markdown.new(Redcarpet::Render::HTML.new({ link_attributes: { rel: 'nofollow' } }), fenced_code_blocks: true, lax_spacing: true, tables: true, strikethrough: true, no_intra_emphasis: true)
+  end
+
+  def render_markdown(text, renderer)
+    case renderer
+    when :redcarpet
+      markdown.render(text)
+    when :commonmarker
+      Commonmarker.to_html(normalize_legacy_markdown_headings(text), options: {
+                             extension: { table: true, strikethrough: true, autolink: false, tasklist: false },
+                             render: { unsafe: true },
+                           })
+    else
+      raise ArgumentError, "Unknown Markdown renderer: #{renderer.inspect}"
+    end
+  end
+
+  def normalize_legacy_markdown_headings(text)
+    # Avoid rewriting content inside fences or HTML, where Markdown's block rules differ.
+    return text if text.match?(/`{3,}|~{3,}|</)
+
+    lines = text.lines
+    lines.map.with_index do |line, index|
+      next line unless index.zero? || lines[index - 1].strip.empty?
+      next line unless line.match?(/\A\#{1,6}[^\s#]/)
+      next line if line.match?(/\\\#+[ \t]*(?:\r?\n)?\z/)
+
+      line = line.sub(/\A(\#{1,6})(?=\S)/, '\1 ')
+      line.sub(/(?<=[^\s\\])(?=\#+[ \t]*(?:\r?\n)?\z)/, ' ')
+    end.join
+  end
+
+  def markdown_renderer_for_request
+    request_controller = is_a?(ActionController::Base) ? self : (controller if respond_to?(:controller))
+    return :redcarpet unless request_controller.is_a?(ActionController::Base) && request_controller.request && request_controller.params[:commonmarker] == '1'
+    return :redcarpet unless request_controller.current_user&.moderator?
+
+    :commonmarker
   end
 
   def previewable_text_field_form(markup_name:, markup_choice_html:)
