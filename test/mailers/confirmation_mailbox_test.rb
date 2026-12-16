@@ -8,7 +8,7 @@ class ConfirmationMailboxTest < ActiveSupport::TestCase
     ApplicationSettings.stubs(:[]).with('inbound_confirmation_enabled').returns(true)
     @user = users(:consumer)
     @user.update_columns(confirmation_token: 'devise-confirmation-token', confirmation_sent_at: Time.current)
-    @token = @user.generate_token_for(:inbound_email_confirmation)
+    @token = InboundEmailConfirmationToken.generate(@user)
   end
 
   test 'confirms a matching sender with a valid token addressed by envelope' do
@@ -21,7 +21,7 @@ class ConfirmationMailboxTest < ActiveSupport::TestCase
   test 'confirms a pending email change rather than the old address' do
     @user = users(:one)
     @user.update_columns(unconfirmed_email: 'new@example.com', confirmation_token: 'changed-token', confirmation_sent_at: Time.current)
-    @token = @user.generate_token_for(:inbound_email_confirmation)
+    @token = InboundEmailConfirmationToken.generate(@user)
 
     receive_confirmation(from: 'new@example.com')
 
@@ -43,7 +43,7 @@ class ConfirmationMailboxTest < ActiveSupport::TestCase
     receive_confirmation(subject: 'invalid')
     assert_not @user.reload.confirmed?
 
-    travel 25.hours do
+    travel 24.hours do
       receive_confirmation
       assert_not @user.reload.confirmed?
     end
@@ -51,6 +51,45 @@ class ConfirmationMailboxTest < ActiveSupport::TestCase
     @user.update_columns(confirmation_token: 'replacement-token')
     receive_confirmation
     assert_not @user.reload.confirmed?
+  end
+
+  test 'rejects a tampered compact token' do
+    parts = @token.split('.')
+    parts[0] = users(:geoff).id.to_s(36)
+    receive_confirmation(subject: parts.join('.'), from: users(:geoff).email)
+    assert_not users(:geoff).reload.confirmed?
+
+    parts = @token.split('.')
+    parts[1] = (parts[1].to_i(36) + 60).to_s(36)
+    receive_confirmation(subject: parts.join('.'))
+    assert_not @user.reload.confirmed?
+
+    parts = @token.split('.')
+    parts[2][0] = (parts[2][0] == 'A') ? 'B' : 'A'
+    receive_confirmation(subject: parts.join('.'))
+    assert_not @user.reload.confirmed?
+  end
+
+  test 'accepts existing Rails confirmation tokens until expiry' do
+    @token = @user.generate_token_for(:inbound_email_confirmation)
+    travel 25.hours do
+      receive_confirmation
+      assert_not @user.reload.confirmed?
+    end
+
+    receive_confirmation
+    assert @user.reload.confirmed?
+  end
+
+  test 'compact tokens fit a recommended subject line length' do
+    user = User.new(id: InboundEmailConfirmationToken::MAX_USER_ID, email: 'test@example.com', confirmation_token: 'existing')
+    travel_to Time.utc(2200, 1, 1) do
+      token = InboundEmailConfirmationToken.generate(user)
+      message = Mail.new(subject: token)
+
+      assert_operator "Subject: #{token}".bytesize, :<=, 78
+      assert_equal token, Mail.read_from_string(message.encoded).subject
+    end
   end
 
   test 'does not accept the normal confirmation token as an alternate token' do
@@ -75,7 +114,7 @@ class ConfirmationMailboxTest < ActiveSupport::TestCase
   test 'the old address cannot confirm a pending email change' do
     @user = users(:one)
     @user.update_columns(unconfirmed_email: 'new@example.com', confirmation_token: 'changed-token', confirmation_sent_at: Time.current)
-    @token = @user.generate_token_for(:inbound_email_confirmation)
+    @token = InboundEmailConfirmationToken.generate(@user)
 
     receive_confirmation
 

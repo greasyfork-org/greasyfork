@@ -62,7 +62,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_equal 'confirm@greasyfork.org', link.text
     token = response.parsed_body.at_css('code').text
     assert_equal token, Rack::Utils.parse_query(link['href'].split('?', 2).last)['subject']
-    assert_equal user, User.find_by_token_for(:inbound_email_confirmation, token)
+    assert_equal user, InboundEmailConfirmationToken.find(token)
     assert_includes response.body, 'Leave the body blank'
     assert_not_includes response.body, user.confirmation_token
     assert_includes response.headers['Cache-Control'], 'no-store'

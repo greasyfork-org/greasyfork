@@ -385,7 +385,7 @@ class UsersController < ApplicationController
     return head :not_found unless ConfirmationMailbox.enabled? && current_user.awaiting_email_confirmation?
 
     @confirmation_email = current_user.pending_reconfirmation? ? current_user.unconfirmed_email : current_user.email
-    @confirmation_token = current_user.generate_token_for(:inbound_email_confirmation)
+    @confirmation_token = InboundEmailConfirmationToken.generate(current_user)
   end
 
   def mark_email_as_confirmed

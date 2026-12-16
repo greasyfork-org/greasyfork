@@ -20,7 +20,7 @@ class ConfirmationMailbox < ApplicationMailbox
     end
 
     token = mail.subject.to_s.strip
-    user = User.find_by_token_for(:inbound_email_confirmation, token) if token.length <= 2048
+    user = InboundEmailConfirmationToken.find(token)
     unless user
       Rails.logger.warn('Inbound email confirmation rejected: invalid or expired token')
       return
@@ -28,7 +28,7 @@ class ConfirmationMailbox < ApplicationMailbox
 
     user.with_lock do
       target_email = user.pending_reconfirmation? ? user.unconfirmed_email : user.email
-      valid_token = User.where(id: user.id).find_by_token_for(:inbound_email_confirmation, token)
+      valid_token = InboundEmailConfirmationToken.find(token)
       unless valid_token && user.awaiting_email_confirmation? && target_email.present? && target_email.casecmp?(mail.from.first)
         Rails.logger.warn('Inbound email confirmation rejected: token or sender does not match pending confirmation')
         next
