@@ -365,7 +365,7 @@ module UserTextHelper
       markdown.render(text)
     when :commonmarker
       Commonmarker.to_html(normalize_legacy_markdown_headings(text), options: {
-                             extension: { table: true, strikethrough: true, autolink: false, tasklist: false },
+                             extension: { table: true, strikethrough: true, autolink: false, tasklist: false, cjk_friendly_emphasis: true },
                              render: { unsafe: true },
                            })
     else

@@ -163,6 +163,12 @@ class UserTextHelperTest < ActionView::TestCase
     assert_includes rendered, '<a href="https://example.com" rel="nofollow">link</a>'
   end
 
+  test 'commonmarker renders emphasis around CJK punctuation' do
+    text = "中文**「粗体」**中文\n\n日本語*「強調」*です"
+    expected = "<p>中文<strong>「粗体」</strong>中文</p>\n<p>日本語<em>「強調」</em>です</p>\n"
+    assert_equal expected, format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+  end
+
   test 'commonmarker supports unambiguous no-space headings' do
     text = "#heading#\n\n##another heading\n"
     rendered = format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
