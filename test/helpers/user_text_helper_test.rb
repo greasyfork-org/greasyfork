@@ -170,6 +170,24 @@ class UserTextHelperTest < ActionView::TestCase
     assert_includes rendered, '<h2>another heading</h2>'
   end
 
+  test 'commonmarker supports unambiguous no-space headings in blockquotes' do
+    ['> #heading', '>#heading#', ' > > ##heading##', "before\n\n> #heading\r\n"].each do |text|
+      redcarpet = Nokogiri::HTML.fragment(format_user_text(text, 'markdown', markdown_renderer: :redcarpet))
+      commonmarker = Nokogiri::HTML.fragment(format_user_text(text, 'markdown', markdown_renderer: :commonmarker))
+      assert_equal redcarpet.css('blockquote h1, blockquote h2').map(&:to_html), commonmarker.css('blockquote h1, blockquote h2').map(&:to_html), text
+      assert_equal 1, commonmarker.css('blockquote h1, blockquote h2').length, text
+    end
+  end
+
+  test 'commonmarker does not rewrite ambiguous quoted headings' do
+    ['>  #heading', '    > #heading', "> - item\n> #heading", "- item\n> #heading", "> ```\n> #heading\n> ```", "<div>\n\n> #heading\n\n</div>"].each do |text|
+      redcarpet = Nokogiri::HTML.fragment(format_user_text(text, 'markdown', markdown_renderer: :redcarpet))
+      commonmarker = Nokogiri::HTML.fragment(format_user_text(text, 'markdown', markdown_renderer: :commonmarker))
+      assert_empty redcarpet.css('h1'), text
+      assert_empty commonmarker.css('h1'), text
+    end
+  end
+
   test 'commonmarker does not rewrite possible headings in code, HTML, or list continuations' do
     ["```\n#heading\n```", "~~~\n#heading\n~~~"].each do |text|
       assert_equal "<pre><code>#heading\n</code></pre>\n", format_user_text(text, 'markdown', markdown_renderer: :commonmarker)

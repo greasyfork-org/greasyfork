@@ -380,10 +380,12 @@ module UserTextHelper
     lines = text.lines
     lines.map.with_index do |line, index|
       next line unless index.zero? || lines[index - 1].strip.empty?
-      next line unless line.match?(/\A\#{1,6}[^\s#]/)
+
+      heading = line.match(/\A(?: {0,3}(?:> {0,3})*> ?)?\#{1,6}(?=[^\s#])/)
+      next line unless heading
       next line if line.match?(/\\\#+[ \t]*(?:\r?\n)?\z/)
 
-      line = line.sub(/\A(\#{1,6})(?=\S)/, '\1 ')
+      line = line.dup.insert(heading.end(0), ' ')
       line.sub(/(?<=[^\s\\])(?=\#+[ \t]*(?:\r?\n)?\z)/, ' ')
     end.join
   end
