@@ -12,7 +12,7 @@ module ScriptImporter
       importer = ScriptSyncer.choose_importer
       # pass the description in so we retain it if it's missing
       begin
-        status, new_script, message = importer.generate_script(script.sync_identifier, script.description, script.users.first, 'manual', script.localized_attributes_for('additional_info'), script.locale, do_not_recheck_if_equal_to: script.current_code, expected_language: script.language, expected_script_type: script.script_type, existing_script_id: script.id)
+        status, new_script, message, review_results = importer.generate_script(script.sync_identifier, script.description, script.users.first, 'manual', script.localized_attributes_for('additional_info'), script.locale, do_not_recheck_if_equal_to: script.current_code, expected_language: script.language, expected_script_type: script.script_type, existing_script_id: script.id)
       rescue StandardError => e
         status = :failure
         message = e.to_s
@@ -45,11 +45,14 @@ module ScriptImporter
         sv.calculate_all(script.description)
         script.apply_from_script_version(sv)
         if script.valid? & sv.valid?
-          script.script_versions << sv
-          script.last_attempted_sync_date = DateTime.now
-          script.last_successful_sync_date = script.last_attempted_sync_date
-          script.sync_error = nil
-          script.save!
+          Script.transaction do
+            script.script_versions << sv
+            script.last_attempted_sync_date = DateTime.now
+            script.last_successful_sync_date = script.last_attempted_sync_date
+            script.sync_error = nil
+            script.save!
+            ScriptCheckingService.report_reviews!(script, review_results)
+          end
           return :success
         end
         handle_failed_sync(script, "#{(sv.errors.full_messages.empty? ? script.errors.full_messages : sv.errors.full_messages).join('. ')}.")

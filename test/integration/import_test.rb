@@ -89,6 +89,22 @@ class ImportIntegrationTest < ActionDispatch::IntegrationTest
     assert_nil script.marked_adult_by_user
   end
 
+  test 'import reports a script requiring review only when saved' do
+    host! 'greasyfork.local'
+    blocked_script_codes(:reviewable).update!(category: :spam)
+    ScriptImporter::TestImporter.stubs(:download).returns("#{SCRIPT_CODE}\nthis.is.a.review = true")
+
+    assert_difference 'Report.count', 1 do
+      import_urls('https://example.com/script')
+    end
+    script = @user.scripts.find_by!(sync_identifier: 'https://example.com/script')
+    assert_equal Report::REASON_SPAM, script.reports.find_by!(auto_reporter: ScriptCheckingService::AUTO_REPORTER).reason
+
+    assert_no_difference 'Report.count' do
+      import_urls('https://example.com/script')
+    end
+  end
+
   private
 
   def import_urls(*urls)

@@ -44,11 +44,6 @@ module ScriptAndVersions
       return true
     end
 
-    if script.review_required?
-      render_review_required(script)
-      return true
-    end
-
     return false
   end
 
@@ -131,18 +126,6 @@ module ScriptAndVersions
   end
 
   def render_pending_report(script)
-    respond_to do |format|
-      format.html do
-        @text = t('scripts.reported_notice', script_name: script.name(request_locale))
-        render 'home/error', status: :not_found, layout: 'application'
-      end
-      format.all do
-        head :not_found
-      end
-    end
-  end
-
-  def render_review_required(script)
     respond_to do |format|
       format.html do
         @text = t('scripts.reported_notice', script_name: script.name(request_locale))

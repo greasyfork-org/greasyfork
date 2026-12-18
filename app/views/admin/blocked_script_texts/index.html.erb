@@ -1,6 +1,6 @@
 <h1>Blocked Script Text</h1>
 
-<p>If a script contains any of this text, the script will be marked for moderator review.</p>
+<p>If a script contains any of this text, it will be reported for moderator review or its author will be banned.</p>
 
 <% if current_user.administrator? %>
   <p><%= link_to 'Add new', new_admin_blocked_script_text_path %></p>
@@ -33,17 +33,3 @@
     <% end %>
   </tbody>
 </table>
-
-<h2 id="to-review">Scripts to Review</h2>
-
-<ul>
-  <% Script.not_deleted.where(review_state: :required).each do |script| %>
-    <li>
-      <%= render_script(script) %> - <%= script.users.map { |u| render_user(u, u.id) }.join(', ').html_safe %>
-      <%= form_with(url: approve_script_path(script), method: :PATCH) do |f| %>
-        <%= hidden_field_tag :return_to, admin_blocked_script_texts_path(anchor: 'to-review') %>
-        <%= f.submit 'Approve' %>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
