@@ -40,5 +40,16 @@ module Conversations
       choose('Markdown')
       assert_content '1 2 3 4'
     end
+
+    test 'moderator preview keeps the commonmarker parameter' do
+      moderator = users(:mod)
+      moderator.update!(preferred_markup: 'markdown')
+      login_as(moderator, scope: :user)
+
+      visit new_user_conversation_url(moderator, locale: :en, commonmarker: '1')
+      fill_in 'Message', with: '~old~'
+      find('.preview-tab').click
+      assert_selector '.preview-results del', text: 'old'
+    end
   end
 end

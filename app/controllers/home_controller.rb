@@ -24,7 +24,7 @@ class HomeController < ApplicationController
 
     # Just using Comment as a container - it could really be anything.
     comment = Comment.new(text:, text_markup: params[:markup])
-    comment.construct_mentions(detect_possible_mentions(comment.text, comment.text_markup))
+    comment.construct_mentions(detect_possible_mentions(comment.text, comment.text_markup, markdown_renderer: markdown_renderer_for_request))
 
     render html: format_user_text(comment.text, comment.text_markup, mentions: comment.mentions)
   end
