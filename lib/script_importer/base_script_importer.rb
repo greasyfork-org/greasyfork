@@ -18,6 +18,7 @@ module ScriptImporter
     #   - :success
     # - The script
     # - An error message
+    # - Review results, on success
     def self.generate_script(sync_id, provided_description, user, sync_type = 'manual', localized_attribute_syncs = {}, locale = nil, do_not_recheck_if_equal_to: nil, expected_language: nil, expected_script_type: :public, existing_script_id: nil)
       sync_id = fix_sync_id(sync_id)
       begin
@@ -80,15 +81,16 @@ module ScriptImporter
       # prefer script_version error messages, but show script error messages if necessary
       return [:failure, script, (sv.errors.full_messages.empty? ? script.errors.full_messages : sv.errors.full_messages).join(', ')] if !script.valid? | !sv.valid?
 
+      review_results = []
       if do_not_recheck_if_equal_to.nil? || code != do_not_recheck_if_equal_to
         script_check_results, script_check_result_code = ScriptCheckingService.check(sv)
 
         return [:failure, script, script_check_results.first.public_reason] if [ScriptChecking::Result::RESULT_CODE_BAN, ScriptChecking::Result::RESULT_CODE_BLOCK].include?(script_check_result_code)
 
-        script.review_state = 'required' if script_check_result_code == ScriptChecking::Result::RESULT_CODE_REVIEW
+        review_results = script_check_results if script_check_result_code == ScriptChecking::Result::RESULT_CODE_REVIEW
       end
 
-      return [:success, script, nil]
+      return [:success, script, nil, review_results]
     end
 
     def self.download(url)

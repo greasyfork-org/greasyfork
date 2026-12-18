@@ -272,6 +272,8 @@ class Report < ApplicationRecord
   end
 
   def in_grace_period?
+    return false if auto_reporter == ScriptCheckingService::AUTO_REPORTER
+
     GRACE_PERIOD_REASONS.include?(reason) && created_at > GRACE_PERIOD.ago
   end
 

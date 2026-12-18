@@ -5,7 +5,6 @@ class UserScriptStatsTest < ActiveSupport::TestCase
     scripts(:one).update_columns(sensitive: true, daily_installs: 7, total_installs: 42, good_ratings: 3, ok_ratings: 2, bad_ratings: 1)
     scripts(:two).update_columns(daily_installs: 4, total_installs: 20, good_ratings: 1)
     scripts(:three).update_columns(delete_type: Script.delete_types.fetch('keep'))
-    scripts(:script_with_generated_version).update_columns(review_state: 'required')
     Author.create!(user: users(:mod), script: scripts(:unlisted))
     authors = [users(:one), users(:geoff), users(:mod)]
     expected = authors.index_with(&:calculate_stats).transform_keys(&:id)

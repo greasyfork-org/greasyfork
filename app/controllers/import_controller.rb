@@ -26,7 +26,7 @@ class ImportController < ApplicationController
                end
     sync_ids.each do |sync_id|
       provided_description = params["needsdescription-#{sync_id}"]
-      result, script, message = importer.generate_script(sync_id, provided_description, current_user, @sync_type, expected_language: language)
+      result, script, message, review_results = importer.generate_script(sync_id, provided_description, current_user, @sync_type, expected_language: language)
       case result
       when :needsdescription
         @results[:needsdescription] << script
@@ -42,7 +42,13 @@ class ImportController < ApplicationController
             script.adult_content_self_report = true
           end
 
-          if script.save
+          saved = Script.transaction do
+            next false unless script.save
+
+            ScriptCheckingService.report_reviews!(script, review_results)
+            true
+          end
+          if saved
             @results[:new] << script
           else
             @results[:failure] << 'Could not save.'

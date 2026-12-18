@@ -16,6 +16,23 @@ class ScriptSyncerTest < ActiveSupport::TestCase
     assert_equal 2, script.script_versions.length
   end
 
+  test 'sync reports a new version requiring review without duplicating pending reports' do
+    script = scripts(:url_sync_script)
+    script.sync_identifier += "\nthis.is.a.review = true"
+    blocked_script_codes(:reviewable).update!(category: :obfuscation)
+
+    assert_difference 'Report.count', 1 do
+      assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    end
+    report = script.reports.find_by!(auto_reporter: ScriptCheckingService::AUTO_REPORTER)
+    assert_equal Report::REASON_OBFUSCATED, report.reason
+
+    script.sync_identifier += "\n// another change"
+    assert_no_difference 'Report.count' do
+      assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    end
+  end
+
   test 'unchanged' do
     script = Script.find(8)
     assert_equal 1, script.script_versions.length
