@@ -700,6 +700,7 @@ fr:
       with_report: "Votre compte a été banni en réponse à %{report_link:ce rapport}. Vous pouvez %{delete_link:supprimer votre compte}, si vous le souhaitez."
       with_reason: "Votre compte a été banni. Un modérateur a donné la raison suivante: \"%{reason}\". Vous pouvez %{delete_link:supprimer votre compte}, si vous le souhaitez."
     banned_delete:
+      intro: "La suppression de votre compte entraînera également la suppression de tous les scripts que vous avez publiés. Vos conversations, ainsi que les messages qu’elles contiennent, seront supprimés pour tous les participants. Vos contributions sur les forums seront conservées, mais votre nom d’utilisateur sera rendu anonyme. Même après la suppression, vous ne pourrez pas vous réinscrire avec la même adresse e-mail. Connectez-vous ci-dessous pour supprimer votre compte."
       complete: "Votre compte a été supprimé."
     deleted_user_with_id: "(Utilisateur %{id} supprimé)"
     deleted_user_without_id: "(Utilisateur supprimé)"
@@ -1133,6 +1134,20 @@ fr:
       comment: "Signaler un commentaire de %{user}"
       message: "Signaler un message de %{user}"
       script: "Signaler %{script}"
+    new_report_notes_html: >
+        <p>Before reporting, please note:</p> <ul>
+
+        <li>A moderator will review your report and act on it accordingly.</li>
+
+        <li>Anything you include in your report will be publicly visible, but only
+        moderators will be able to see that you are the one who submitted it.</li>
+
+        <li>Disagreeing with the content or believing it to be untrue is not a valid
+        reason for reporting.</li>
+
+        <li>Abuse of this reporting feature may lead to <i>you</i> being banned.</li>
+
+        </ul>
     reason:
       non_functional: "Le script ne fonctionne pas"
       paid_benefits: "Payé pour des fonctionnalités mais n'a pas les avoir reçu"
