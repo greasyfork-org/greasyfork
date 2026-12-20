@@ -22,10 +22,16 @@ class DependenciesTest < ActiveSupport::TestCase
     ignored_vulnerabilities, reported_vulnerabilities = vulnerabilities.partition { |r| r.respond_to?(:advisory) && IGNORED_VULNERABILITIES.include?(r.advisory.id) }
     skip "Ignored advisories: #{vulnerability_string(ignored_vulnerabilities)}" if ignored_vulnerabilities.any? && reported_vulnerabilities.none?
 
-    assert_empty(reported_vulnerabilities, vulnerability_string(reported_vulnerabilities))
+    flunk(vulnerability_string(reported_vulnerabilities)) unless reported_vulnerabilities.empty?
   end
 
   def vulnerability_string(vulnerabilities)
-    vulnerabilities.map { |r| r.is_a?(Bundler::Audit::Results::UnpatchedGem) ? "#{r.gem}, #{r.advisory}" : r.to_s }.join('; ')
+    vulnerabilities.map do |r|
+      if r.is_a?(Bundler::Audit::Results::UnpatchedGem)
+        "#{r.gem.name} #{r.gem.version}: #{r.advisory.id} (#{r.advisory.title})"
+      else
+        r.to_s
+      end
+    end.join("\n")
   end
 end
