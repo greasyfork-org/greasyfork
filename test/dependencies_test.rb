@@ -22,7 +22,7 @@ class DependenciesTest < ActiveSupport::TestCase
     ignored_vulnerabilities, reported_vulnerabilities = vulnerabilities.partition { |r| r.respond_to?(:advisory) && IGNORED_VULNERABILITIES.include?(r.advisory.id) }
     skip "Ignored advisories: #{vulnerability_string(ignored_vulnerabilities)}" if ignored_vulnerabilities.any? && reported_vulnerabilities.none?
 
-    flunk(vulnerability_string(reported_vulnerabilities)) unless reported_vulnerabilities.empty?
+    assert_equal(0, reported_vulnerabilities.size, vulnerability_string(reported_vulnerabilities))
   end
 
   def vulnerability_string(vulnerabilities)
