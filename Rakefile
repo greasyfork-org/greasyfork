@@ -5,6 +5,8 @@ require File.expand_path('config/application', __dir__)
 
 Greasyfork::Application.load_tasks
 
+Rake::Task['test:prepare'].enhance(['vite:build'])
+
 namespace :test do
   task clean_failure_screenshots: :environment do
     screenshots_dir = Rails.root.join('tmp/screenshots')
