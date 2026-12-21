@@ -212,6 +212,19 @@ class ScriptSyncerTest < ActiveSupport::TestCase
     assert_equal 2, script.script_versions.length
   end
 
+  test 'sync library when a public script has the same name' do
+    script = scripts(:library_with_partial_meta)
+    scripts(:one).update_columns(default_name: script.name)
+
+    assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    script.reload
+    latest = script.newest_saved_script_version
+    assert_equal 2, script.script_versions.count
+    assert_equal latest.version, script.version
+    assert_equal latest.code.bytesize, script.code_size
+    assert_equal Time.current.to_date, script.code_updated_at.to_date
+  end
+
   test 'sync failure does not save a partial version' do
     script = Script.find(7)
     original_version_count = script.script_versions.count
