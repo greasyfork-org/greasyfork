@@ -309,9 +309,11 @@ class ScriptVersionsController < ApplicationController
 
     @script.review_state = 'required' if script_check_result_code == ScriptChecking::Result::RESULT_CODE_REVIEW && @script.review_state != 'approved'
 
-    @script.script_versions << @script_version
-    @script_version.save!
-    @script.save!
+    Script.transaction(requires_new: false) do
+      @script.script_versions << @script_version
+      @script_version.save!
+      @script.save!
+    end
 
     if script_check_result_code == ScriptChecking::Result::RESULT_CODE_BAN
       if Rails.env.test?

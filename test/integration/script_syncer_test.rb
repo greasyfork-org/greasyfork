@@ -212,6 +212,20 @@ class ScriptSyncerTest < ActiveSupport::TestCase
     assert_equal 2, script.script_versions.length
   end
 
+  test 'sync failure does not save a partial version' do
+    script = Script.find(7)
+    original_version_count = script.script_versions.count
+    original_save = script.method(:save!)
+    script.define_singleton_method(:save!) { raise ActiveRecord::RecordInvalid, script }
+    begin
+      assert_raises(ActiveRecord::RecordInvalid) { ScriptSyncer.sync(script) }
+    ensure
+      script.define_singleton_method(:save!, original_save)
+    end
+
+    assert_equal original_version_count, script.reload.script_versions.count
+  end
+
   test 'sync style' do
     script = scripts(:style)
     assert_equal 1, script.script_versions.length

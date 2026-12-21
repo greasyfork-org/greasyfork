@@ -45,11 +45,13 @@ module ScriptImporter
         sv.calculate_all(script.description)
         script.apply_from_script_version(sv)
         if script.valid? & sv.valid?
-          script.script_versions << sv
-          script.last_attempted_sync_date = DateTime.now
-          script.last_successful_sync_date = script.last_attempted_sync_date
-          script.sync_error = nil
-          script.save!
+          Script.transaction(requires_new: false) do
+            script.script_versions << sv
+            script.last_attempted_sync_date = DateTime.now
+            script.last_successful_sync_date = script.last_attempted_sync_date
+            script.sync_error = nil
+            script.save!
+          end
           return :success
         end
         handle_failed_sync(script, "#{(sv.errors.full_messages.empty? ? script.errors.full_messages : sv.errors.full_messages).join('. ')}.")
