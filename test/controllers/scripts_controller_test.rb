@@ -121,6 +121,15 @@ class ScriptsControllerTest < ActionDispatch::IntegrationTest
     assert_select '#code-search-elasticsearch[name=elasticsearch][value="1"]', count: 1
   end
 
+  test 'script page has a meta description' do
+    script = scripts(:one)
+
+    get script_path(script, locale: :en)
+
+    assert_response :ok
+    assert_equal script.description, response.parsed_body.at_css('meta[name="description"]')['content']
+  end
+
   test 'render scripts as json' do
     stub_es(Script)
     get scripts_url(locale: :en, format: :json, host: 'api.greasyfork.local')
