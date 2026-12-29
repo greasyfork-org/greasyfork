@@ -91,7 +91,7 @@ class BlockTest < ApplicationSystemTestCase
     end
   end
 
-  test 'banned via disallowed text' do
+  test 'review required for disallowed text' do
     user = User.find(4)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -110,9 +110,9 @@ class BlockTest < ApplicationSystemTestCase
     fill_in 'Code', with: code
     assert_difference -> { Script.count } => 1 do
       click_on 'Post script'
-      assert_content 'This script is unavailable to other users until it is reviewed by a moderator.'
+      assert_on_script_tab('Info')
     end
-    assert_equal 'required', Script.last.review_state
+    assert_equal Report::REASON_OTHER, Script.last.reports.find_by!(auto_reporter: ScriptCheckingService::AUTO_REPORTER).reason
   end
 
   test 'review required for code' do
@@ -136,8 +136,8 @@ class BlockTest < ApplicationSystemTestCase
     fill_in 'Code', with: code
     assert_difference -> { Script.count } => 1 do
       click_on 'Post script'
-      assert_content 'This script is unavailable to other users until it is reviewed by a moderator.'
+      assert_on_script_tab('Info')
     end
-    assert_equal 'required', Script.last.review_state
+    assert_equal Report::REASON_OTHER, Script.last.reports.find_by!(auto_reporter: ScriptCheckingService::AUTO_REPORTER).reason
   end
 end

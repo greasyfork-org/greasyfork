@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_180000) do
   create_table "action_mailbox_inbound_emails", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "status", default: 0, null: false
     t.string "message_id", null: false
@@ -591,7 +591,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_190000) do
     t.string "language", limit: 3, default: "js", null: false
     t.boolean "css_convertible_to_js", default: false, null: false
     t.boolean "not_js_convertible_override", default: false, null: false
-    t.string "review_state", default: "not_required", null: false
     t.datetime "deleted_at", precision: nil
     t.datetime "consecutive_bad_ratings_at", precision: nil
     t.bigint "marked_adult_by_user_id"
@@ -614,7 +613,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_190000) do
     t.index ["locale_id"], name: "fk_rails_8d9ea2abb5"
     t.index ["promoted_script_id"], name: "fk_rails_f98f8b875c"
     t.index ["replaced_by_script_id"], name: "fk_rails_58606610ec"
-    t.index ["review_state"], name: "index_scripts_on_review_state"
   end
 
   create_table "sensitive_sites", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|

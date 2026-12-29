@@ -16,6 +16,23 @@ class ScriptSyncerTest < ActiveSupport::TestCase
     assert_equal 2, script.script_versions.length
   end
 
+  test 'sync reports a new version requiring review without duplicating pending reports' do
+    script = scripts(:url_sync_script)
+    script.sync_identifier += "\nthis.is.a.review = true"
+    blocked_script_codes(:reviewable).update!(category: :obfuscation)
+
+    assert_difference 'Report.count', 1 do
+      assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    end
+    report = script.reports.find_by!(auto_reporter: ScriptCheckingService::AUTO_REPORTER)
+    assert_equal Report::REASON_OBFUSCATED, report.reason
+
+    script.sync_identifier += "\n// another change"
+    assert_no_difference 'Report.count' do
+      assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    end
+  end
+
   test 'unchanged' do
     script = Script.find(8)
     assert_equal 1, script.script_versions.length
@@ -210,6 +227,33 @@ class ScriptSyncerTest < ActiveSupport::TestCase
     assert_equal Time.now.utc.to_date, script.last_successful_sync_date.to_date
     assert_nil script.sync_error
     assert_equal 2, script.script_versions.length
+  end
+
+  test 'sync library when a public script has the same name' do
+    script = scripts(:library_with_partial_meta)
+    scripts(:one).update_columns(default_name: script.name)
+
+    assert_equal :success, ScriptSyncer.sync(script), script.sync_error
+    script.reload
+    latest = script.newest_saved_script_version
+    assert_equal 2, script.script_versions.count
+    assert_equal latest.version, script.version
+    assert_equal latest.code.bytesize, script.code_size
+    assert_equal Time.current.to_date, script.code_updated_at.to_date
+  end
+
+  test 'sync failure does not save a partial version' do
+    script = Script.find(7)
+    original_version_count = script.script_versions.count
+    original_save = script.method(:save!)
+    script.define_singleton_method(:save!) { raise ActiveRecord::RecordInvalid, script }
+    begin
+      assert_raises(ActiveRecord::RecordInvalid) { ScriptSyncer.sync(script) }
+    ensure
+      script.define_singleton_method(:save!, original_save)
+    end
+
+    assert_equal original_version_count, script.reload.script_versions.count
   end
 
   test 'sync style' do

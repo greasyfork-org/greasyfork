@@ -80,7 +80,7 @@ class Script < ApplicationRecord
       raise ArgumentError, "Invalid argument #{script_subset}"
     end
   }
-  scope :listable, ->(script_subset) { active(script_subset).where(script_type: :public).where.not(review_state: 'required') }
+  scope :listable, ->(script_subset) { active(script_subset).where(script_type: :public) }
   scope :libraries, ->(script_subset) { active(script_subset).where(script_type: :library) }
   scope :listable_including_libraries, ->(script_subset) { active(script_subset).where(script_type: [:public, :library]) }
   scope :reported, -> { not_deleted.joins(:reports).where(reports: { result: nil }).distinct }
@@ -103,7 +103,7 @@ class Script < ApplicationRecord
   validate do |script|
     next unless script.library?
 
-    errors.add(:name, :taken) if Script.where.not(id: script.id).where(default_name: script.name).any?
+    errors.add(:name, :taken) if Script.where(script_type: :library).where.not(id: script.id).where(default_name: script.name).any?
   end
 
   RATE_LIMITS = {
@@ -638,10 +638,6 @@ class Script < ApplicationRecord
 
   def pending_report_by_trusted_reporter?
     reports.block_on_pending.any?
-  end
-
-  def review_required?
-    review_state == 'required'
   end
 
   def script_versions_with_identical_code
