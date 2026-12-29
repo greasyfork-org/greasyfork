@@ -15,17 +15,17 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '404 Not Found'
   end
 
-  test 'only moderators can enable commonmarker for markup previews' do
+  test 'any user can enable commonmarker for markup previews with the URL parameter' do
     get help_allowed_markup_path(locale: :en)
     token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
     post preview_markup_path(locale: :en, commonmarker: '1'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
-    assert_includes response.body, '~old~'
+    assert_includes response.body, '<del>old</del>'
 
     sign_in users(:one)
     get help_allowed_markup_path(locale: :en)
     token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
     post preview_markup_path(locale: :en, commonmarker: '1'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
-    assert_includes response.body, '~old~'
+    assert_includes response.body, '<del>old</del>'
 
     sign_out users(:one)
     sign_in users(:mod)
@@ -38,14 +38,17 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '<del>old</del>'
   end
 
-  test 'moderators can enable commonmarker for rendered profiles' do
+  test 'any user can enable commonmarker for rendered profiles with the URL parameter' do
     user = users(:one)
     user.update!(profile: '~old~', profile_markup: 'markdown')
-    sign_in users(:mod)
 
     get user_path(user, locale: :en)
     assert_includes response.body, '~old~'
 
+    get user_path(user, locale: :en, commonmarker: '1')
+    assert_includes response.body, '<del>old</del>'
+
+    sign_in users(:consumer)
     get user_path(user, locale: :en, commonmarker: '1')
     assert_includes response.body, '<del>old</del>'
   end

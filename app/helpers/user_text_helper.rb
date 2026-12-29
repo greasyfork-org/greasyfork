@@ -393,7 +393,6 @@ module UserTextHelper
   def markdown_renderer_for_request
     request_controller = is_a?(ActionController::Base) ? self : (controller if respond_to?(:controller))
     return :redcarpet unless request_controller.is_a?(ActionController::Base) && request_controller.request && request_controller.params[:commonmarker] == '1'
-    return :redcarpet unless request_controller.current_user&.moderator?
 
     :commonmarker
   end
