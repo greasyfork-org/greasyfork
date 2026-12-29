@@ -200,16 +200,19 @@ module Webhooks
           last_saved_sv&.attachments&.each { |a| sv.attachments << a.dup }
 
           script.apply_from_script_version(sv)
-          script.script_versions << sv unless same_code
           if incoming_revision.present?
             script.webhook_repository = repo_url
             script.webhook_ref = info.ref
             script.webhook_previous_revision = info.previous_revision
             script.webhook_revision = incoming_revision
           end
-          if script.save
+          begin
+            Script.transaction(requires_new: false) do
+              script.script_versions << sv unless same_code
+              script.save!
+            end
             updated_scripts << script
-          else
+          rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved
             update_failed_scripts << script
           end
         end

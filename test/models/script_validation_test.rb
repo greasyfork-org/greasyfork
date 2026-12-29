@@ -10,6 +10,23 @@ class ScriptValidationTest < ActiveSupport::TestCase
     script
   end
 
+  test 'library name may match a non-library script' do
+    library = scripts(:library)
+    scripts(:one).update_columns(default_name: library.name)
+    scripts(:unlisted).update_columns(default_name: library.name)
+
+    assert library.valid?, library.errors.full_messages
+  end
+
+  test 'library name cannot match another library' do
+    library = valid_script
+    library.script_type = :library
+    library.default_localized_attribute_for('name').attribute_value = scripts(:library).name
+
+    assert_not library.valid?
+    assert library.errors.added?(:name, :taken)
+  end
+
   test 'name length' do
     script = get_script_with_code(<<~JS)
       // ==UserScript==

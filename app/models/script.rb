@@ -103,7 +103,7 @@ class Script < ApplicationRecord
   validate do |script|
     next unless script.library?
 
-    errors.add(:name, :taken) if Script.where.not(id: script.id).where(default_name: script.name).any?
+    errors.add(:name, :taken) if Script.where(script_type: :library).where.not(id: script.id).where(default_name: script.name).any?
   end
 
   RATE_LIMITS = {

@@ -307,7 +307,7 @@ class ScriptVersionsController < ApplicationController
       return
     end
 
-    Script.transaction do
+    Script.transaction(requires_new: false) do
       @script.script_versions << @script_version
       @script_version.save!
       @script.save!
