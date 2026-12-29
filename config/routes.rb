@@ -129,8 +129,6 @@ Rails.application.routes.draw do
         post 'undelete', to: 'scripts#do_undelete', as: 'do_undelete'
         post 'request_permanent_deletion'
         post 'unrequest_permanent_deletion'
-        patch 'approve'
-
         patch 'sync_update'
         patch 'update_promoted'
         patch 'update_locale'

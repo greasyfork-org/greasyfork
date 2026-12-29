@@ -15,7 +15,7 @@ class ScriptsController < ApplicationController
 
   MEMBER_AUTHOR_ACTIONS = [:sync_update, :update_promoted, :request_permanent_deletion, :unrequest_permanent_deletion, :update_promoted, :invite, :remove_author].freeze
   MEMBER_AUTHOR_OR_MODERATOR_ACTIONS = [:delete, :do_delete, :undelete, :do_undelete, :derivatives, :admin, :update_locale].freeze
-  MEMBER_MODERATOR_ACTIONS = [:mark, :do_mark, :approve].freeze
+  MEMBER_MODERATOR_ACTIONS = [:mark, :do_mark].freeze
   MEMBER_PUBLIC_ACTIONS = [:diff, :report, :accept_invitation, :post_install].freeze
   MEMBER_PUBLIC_ACTIONS_WITH_SPECIAL_LOADING = [:show, :show_code, :user_js, :meta_js, :user_css, :meta_css, :feedback, :install_ping, :stats, :sync_additional_info_form].freeze
 
@@ -819,12 +819,6 @@ class ScriptsController < ApplicationController
     @script.authors.find_by!(user:).destroy!
     flash[:notice] = t('.success', user_name: user.name)
     redirect_to script_path(@script)
-  end
-
-  def approve
-    @script.update!(review_state: 'approved')
-    flash[:notice] = 'Marked as approved.' # rubocop:disable Rails/I18nLocaleTexts
-    redirect_to clean_redirect_param(:return_to) || script_path(@script)
   end
 
   # Returns IP and script ID. They will be nil if not valid.
