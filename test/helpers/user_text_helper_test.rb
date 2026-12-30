@@ -163,6 +163,33 @@ class UserTextHelperTest < ActionView::TestCase
     assert_includes rendered, '<a href="https://example.com" rel="nofollow">link</a>'
   end
 
+  test 'markdown table alignment survives sanitization with both renderers' do
+    text = "| Left | Center | Right |\n| :--- | :---: | ---: |\n| a | b | c |"
+    cases = {
+      redcarpet: ['style', ['text-align: left', 'text-align: center', 'text-align: right']],
+      commonmarker: ['align', %w[left center right]],
+    }
+    cases.each do |renderer, (attribute, expected)|
+      fragment = Nokogiri::HTML.fragment(format_user_text(text, 'markdown', markdown_renderer: renderer))
+      assert_equal expected * 2, fragment.css('th, td').map { |cell| cell[attribute] }, renderer.to_s
+    end
+  end
+
+  test 'commonmarker ordered lists retain their starting number' do
+    fragment = Nokogiri::HTML.fragment(format_user_text("3. three\n4. four", 'markdown', markdown_renderer: :commonmarker))
+    assert_equal '3', fragment.at_css('ol')['start']
+    assert_equal %w[three four], fragment.css('ol > li').map(&:text)
+  end
+
+  test 'html preserves list and table formatting while removing unsafe attributes' do
+    text = '<ol start="3" onclick="alert(1)"><li>three</li></ol><table><tr><th align="center">heading</th><td style="text-align: right" onclick="alert(1)">cell</td></tr></table>'
+    fragment = Nokogiri::HTML.fragment(format_user_text(text, 'html'))
+    assert_equal '3', fragment.at_css('ol')['start']
+    assert_equal 'center', fragment.at_css('th')['align']
+    assert_equal 'text-align: right', fragment.at_css('td')['style']
+    assert_empty fragment.css('[onclick]')
+  end
+
   test 'commonmarker renders emphasis around CJK punctuation' do
     text = "中文**「粗体」**中文\n\n日本語*「強調」*です"
     expected = "<p>中文<strong>「粗体」</strong>中文</p>\n<p>日本語<em>「強調」</em>です</p>\n"
