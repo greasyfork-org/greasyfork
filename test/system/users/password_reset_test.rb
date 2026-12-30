@@ -9,7 +9,7 @@ module Users
       assert_empty user.scripts
       user.update!(otp_required_for_login: false)
       reset_password(user)
-      click_link 'Sign out'
+      click_button 'Sign out'
       assert_content 'Signed out successfully.'
       click_link 'Sign in'
       fill_in 'Email', with: user.email
@@ -22,7 +22,7 @@ module Users
       user = users(:one)
       user.update!(otp_required_for_login: true)
       reset_password(user)
-      assert_link 'Sign out'
+      assert_button 'Sign out'
       # It's still required, but we're signed in.
       assert user.reload.otp_required_for_login
     end

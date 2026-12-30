@@ -38,7 +38,8 @@ class ScriptVersionDeletionTest < ActionDispatch::IntegrationTest
 
   def delete_confirmation_token(script, version)
     get script_script_version_delete_path(script_id: script.id, script_version_id: version.id, locale: :en)
-    response.parsed_body.at_css('input[name="authenticity_token"]')['value']
+    form = response.parsed_body.at_css('textarea[name="reason"]').ancestors('form').first
+    form.at_css('input[name="authenticity_token"]')['value']
   end
 
   def add_newest_version_with_changed_code(script)

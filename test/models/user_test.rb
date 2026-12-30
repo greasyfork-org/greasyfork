@@ -166,4 +166,27 @@ class UserTest < ActiveSupport::TestCase
     assert_includes serialized.keys, 'name'
     assert_not_includes serialized.keys, 'email'
   end
+
+  test 'invalidating all sessions persists a new token, even on an invalid record' do
+    user = users(:one)
+    user.update_columns(locale_id: locales(:zulu).id)
+    old_salt = user.authenticatable_salt
+
+    user.invalidate_all_sessions!
+
+    assert_not_equal old_salt, user.authenticatable_salt
+    assert_equal user.authenticatable_salt, User.find(user.id).authenticatable_salt
+    assert_not user.changed?
+  end
+
+  test 'invalidating all sessions does nothing for new or destroyed users' do
+    new_user = User.new
+    new_user.invalidate_all_sessions!
+    assert_nil new_user.session_token
+
+    user = users(:consumer)
+    user.destroy!
+    user.invalidate_all_sessions!
+    assert_nil user.session_token
+  end
 end

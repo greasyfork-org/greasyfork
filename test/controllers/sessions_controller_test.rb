@@ -5,6 +5,31 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     OmniAuth.config.stubs(:logger).returns(Rails.logger)
   end
 
+  test 'signing out rejects previously issued session and remember cookies' do
+    user = users(:one)
+    get new_user_session_path(locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    post user_session_path(locale: :en), params: { authenticity_token: token, user: { email: user.email, password: 'password', remember_me: '1' } }
+    old_cookies = %w[_greasyfork_session remember_user_token].index_with { |name| cookies[name] }
+    assert old_cookies.values.all?(&:present?), old_cookies.inspect
+
+    replay = lambda do |name|
+      client = open_session
+      client.cookies[name] = old_cookies[name]
+      client.get new_user_session_path(locale: :en)
+      client.response.status
+    end
+    # A signed in visitor is redirected away from the sign in page.
+    old_cookies.each_key { |name| assert_equal 302, replay.call(name), name }
+
+    get root_path(locale: :en)
+    token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+    delete destroy_user_session_path(locale: :en), params: { authenticity_token: token }
+    assert_response :redirect
+
+    old_cookies.each_key { |name| assert_equal 200, replay.call(name), name }
+  end
+
   test 'return locations are limited by bytes and oversized locations clear an older location' do
     valid_location = "/#{'a' * 511}"
     get new_user_session_path(locale: :en), params: { return_to: valid_location }

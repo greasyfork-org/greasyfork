@@ -66,7 +66,7 @@ class ImportIntegrationTest < ActionDispatch::IntegrationTest
     import_urls(url)
     assert_response :success
     assert_not @user.scripts.exists?(sync_identifier: url)
-    token = response.parsed_body.at_css('input[name="authenticity_token"]')['value']
+    token = import_form_token
     post import_add_path(locale: :en), params: { sync_ids: [url], "needsdescription-#{url}" => 'Unit test.', authenticity_token: token }
 
     assert_response :success
@@ -109,7 +109,12 @@ class ImportIntegrationTest < ActionDispatch::IntegrationTest
 
   def import_urls(*urls)
     get import_start_path(locale: :en)
-    token = response.parsed_body.at_css('input[name="authenticity_token"]')['value']
+    token = import_form_token
     post import_add_path(locale: :en), params: { sync_urls: urls.join("\n"), authenticity_token: token }
+  end
+
+  def import_form_token
+    form = response.parsed_body.at_css("form[action='#{import_add_path(locale: :en)}']")
+    form.at_css('input[name="authenticity_token"]')['value']
   end
 end

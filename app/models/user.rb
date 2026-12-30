@@ -137,7 +137,10 @@ class User < ApplicationRecord
   end
 
   def invalidate_all_sessions!
-    self.session_token = SecureRandom.hex
+    return if !persisted? || frozen?
+
+    # update_column so that an otherwise invalid record can't keep its old sessions alive.
+    update_column(:session_token, SecureRandom.hex)
   end
 
   validates :name, :profile_markup, :preferred_markup, presence: true

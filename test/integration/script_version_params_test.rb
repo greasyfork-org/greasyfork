@@ -10,7 +10,7 @@ class ScriptVersionParamsTest < ActionDispatch::IntegrationTest
   test 'rejecting missing or malformed script parameters on creation' do
     sign_in users(:one)
     get new_script_version_path(locale: :en)
-    token = response.parsed_body.at_css('form input[name="authenticity_token"]')['value']
+    token = script_version_form_token
 
     [nil, 'invalid', { adult_content_self_report: '0' }, { script_type: ['1'] }].each do |script_params|
       assert_no_difference -> { Script.count } do
@@ -29,7 +29,7 @@ class ScriptVersionParamsTest < ActionDispatch::IntegrationTest
     script = scripts(:one)
     sign_in script.users.first
     get new_script_script_version_path(script_id: script.id, locale: :en)
-    token = response.parsed_body.at_css('form input[name="authenticity_token"]')['value']
+    token = script_version_form_token
     original_type = script.script_type
 
     assert_no_difference -> { script.script_versions.count } do
@@ -48,7 +48,7 @@ class ScriptVersionParamsTest < ActionDispatch::IntegrationTest
     original_type = script.script_type
     sign_in script.users.first
     get new_script_script_version_path(script_id: script.id, locale: :en)
-    token = response.parsed_body.at_css('form input[name="authenticity_token"]')['value']
+    token = script_version_form_token
 
     assert_no_difference -> { script.script_versions.count } do
       post script_script_versions_path(script_id: script, locale: :en), params: {
@@ -62,5 +62,12 @@ class ScriptVersionParamsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'input[name="script[script_type]"][value="2"][checked]'
     assert_equal original_type, script.reload.script_type
+  end
+
+  private
+
+  def script_version_form_token
+    form = response.parsed_body.at_css('textarea[name="script_version[code]"]').ancestors('form').first
+    form.at_css('input[name="authenticity_token"]')['value']
   end
 end

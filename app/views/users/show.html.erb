@@ -57,7 +57,7 @@
         </li>
         <li><%= link_to t('users.edit_notifications'), notification_settings_user_path(@user) %></li>
         <li><%= link_to t('users.delete_link'), user_delete_info_path %></li>
-        <li><%= link_to t('users.sign_out'), destroy_user_session_path, method: :delete %></li>
+        <li><%= button_to t('users.sign_out'), destroy_user_session_path, method: :delete, form_class: 'inline-form', class: 'sign-out-button' %></li>
       </ul>
     </section>
   <% end %>
