@@ -86,8 +86,6 @@ Rails.application.routes.draw do
       end
     end
     devise_scope :user do
-      # a GET path for logging out for use with the forum
-      get '/users/sign_out' => 'sessions#destroy'
       get '/auth/:provider/callback', to: 'sessions#omniauth_callback', as: 'omniauth_callback'
       # BrowserID POSTs
       post '/auth/:provider/callback', to: 'sessions#omniauth_callback'
