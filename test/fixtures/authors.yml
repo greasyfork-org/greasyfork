@@ -64,8 +64,17 @@ derivative_with_same_name:
 copy_origin:
   script: copy_origin
   user: one
+antifeatures:
+  script: antifeatures
+  user: one
 style:
   script: style
+  user: one
+style_antifeatures:
+  script: style_antifeatures
+  user: one
+example_com_application:
+  script: example_com_application
   user: one
 library_with_partial_meta:
   script: library_with_partial_meta

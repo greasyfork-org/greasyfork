@@ -10,6 +10,16 @@ class ScriptValidationTest < ActiveSupport::TestCase
     script
   end
 
+  test 'script fixtures have valid required children' do
+    Script.find_each do |script|
+      assert script.valid?, "#{script.default_name}: #{script.errors.full_messages.join(', ')}"
+      assert script.authors.exists?, "#{script.default_name} has no author"
+      assert script.script_versions.exists?, "#{script.default_name} has no script version"
+      assert script.localized_names.exists?, "#{script.default_name} has no localized name"
+      assert script.localized_descriptions.exists?, "#{script.default_name} has no localized description"
+    end
+  end
+
   test 'library name may match a non-library script' do
     library = scripts(:library)
     scripts(:one).update_columns(default_name: library.name)
