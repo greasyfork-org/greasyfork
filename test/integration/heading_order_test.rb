@@ -28,6 +28,7 @@ class HeadingOrderTest < ActionDispatch::IntegrationTest
       help_code_rules_path(locale: :en),
       help_external_scripts_path(locale: :en),
       help_installing_user_scripts_path(locale: :en),
+      help_rules_path(locale: :en),
       help_user_js_conversions_path(locale: :en),
     ].each do |path|
       assert_heading_order(path)
