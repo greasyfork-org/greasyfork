@@ -24,3 +24,32 @@
     <% end %>
   </tbody>
 </table>
+
+<h2>Suggested sites</h2>
+
+<p>Domains where at least <%= number_to_percentage(SensitiveSite::SUGGESTION_MIN_SENSITIVE_RATIO * 100, precision: 0) %> of scripts, and no fewer than <%= SensitiveSite::SUGGESTION_MIN_SENSITIVE_SCRIPTS %>, are marked as adult content.</p>
+
+<% if @suggestions.empty? %>
+  <p>No suggestions.</p>
+<% else %>
+  <table id="suggested-sites">
+    <thead>
+      <tr>
+        <th>Domain</th>
+        <th>Adult scripts</th>
+        <th>All scripts</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @suggestions.each do |suggestion| %>
+        <tr>
+          <td><%= link_to suggestion.domain, "https://#{suggestion.domain}", target: '_blank', rel: 'noopener noreferrer' %></td>
+          <td style="text-align: right"><%= suggestion.sensitive_count %></td>
+          <td style="text-align: right"><%= suggestion.total_count %></td>
+          <td><%= button_to 'Add', admin_sensitive_sites_path, params: { sensitive_site: { domain: suggestion.domain } }, form: { 'aria-label': "Add #{suggestion.domain}" } %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

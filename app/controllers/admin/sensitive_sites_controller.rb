@@ -5,6 +5,7 @@ module Admin
     def index
       @sensitive_sites = SensitiveSite.order(:domain)
       @unmarked_counts = SensitiveSite.unmarked_script_counts
+      @suggestions = SensitiveSite.suggestions
     end
 
     def show

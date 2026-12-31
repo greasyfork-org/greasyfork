@@ -57,6 +57,28 @@ class SensitiveSitesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'suggests domains whose scripts are mostly marked as sensitive' do
+    add_script = lambda do |script_name, domain, sensitive: false, tld_extra: false|
+      script = scripts(script_name)
+      script.update_column(:sensitive, sensitive)
+      site_application = SiteApplication.find_or_create_by!(text: domain, domain_text: domain)
+      ScriptAppliesTo.create!(script:, site_application:, tld_extra:)
+    end
+    add_script.call(:one, 'adult.com', sensitive: true)
+    add_script.call(:two, 'adult.com', sensitive: true)
+    add_script.call(:three, 'adult.com')
+    add_script.call(:one, 'general.com', sensitive: true)
+    add_script.call(:two, 'general.com', sensitive: true)
+    [:three, :with_namespace, :url_sync_script].each { |name| add_script.call(name, 'general.com') }
+    add_script.call(:one, 'single.com', sensitive: true)
+    add_script.call(:one, 'adult.net', sensitive: true, tld_extra: true)
+    add_script.call(:two, 'adult.net', sensitive: true, tld_extra: true)
+    add_script.call(:one, 'example.com', sensitive: true)
+    add_script.call(:two, 'example.com', sensitive: true)
+
+    assert_equal [SensitiveSite::Suggestion.new(domain: 'adult.com', sensitive_count: 2, total_count: 3)], SensitiveSite.suggestions
+  end
+
   test 'lists and bulk marks unmarked scripts' do
     other_script = scripts(:one)
     sign_in users(:admin)

@@ -1,4 +1,10 @@
 class SensitiveSite < ApplicationRecord
+  SUGGESTION_MIN_SENSITIVE_SCRIPTS = 2
+  # Keeps out general purpose sites that only happen to have a few adult scripts.
+  SUGGESTION_MIN_SENSITIVE_RATIO = 0.5
+
+  Suggestion = Data.define(:domain, :sensitive_count, :total_count)
+
   normalizes :domain, with: ->(domain) { domain.strip.downcase }
 
   validates :domain, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 150 }
@@ -15,6 +21,26 @@ class SensitiveSite < ApplicationRecord
   # Hash of domain to count. Domains without any unmarked scripts are omitted.
   def self.unmarked_script_counts
     unmarked_scripts_for(select(:domain)).group('site_applications.domain_text').distinct.count(:id)
+  end
+
+  # Domains that aren't sensitive sites yet, but whose scripts are mostly marked as sensitive.
+  def self.suggestions(limit: 50)
+    sensitive_count = 'COUNT(DISTINCT CASE WHEN scripts.sensitive THEN scripts.id END)'
+    total_count = 'COUNT(DISTINCT scripts.id)'
+
+    # tld_extra domains are generated from wildcards like example.* and mostly aren't real sites.
+    applies_tos = ScriptAppliesTo.joins(:script).merge(Script.not_deleted).where(tld_extra: false)
+
+    applies_tos
+      .joins(:site_application)
+      .merge(SiteApplication.domain.where.not(domain_text: select(:domain)))
+      .where(site_application_id: applies_tos.where(scripts: { sensitive: true }).select(:site_application_id))
+      .group('site_applications.domain_text')
+      .having("#{sensitive_count} >= ? AND #{sensitive_count} >= #{total_count} * ?", SUGGESTION_MIN_SENSITIVE_SCRIPTS, SUGGESTION_MIN_SENSITIVE_RATIO)
+      .order(Arel.sql("#{sensitive_count} DESC, #{total_count}, site_applications.domain_text"))
+      .limit(limit)
+      .pluck('site_applications.domain_text', Arel.sql(sensitive_count), Arel.sql(total_count))
+      .map { |domain, sensitive, total| Suggestion.new(domain:, sensitive_count: sensitive, total_count: total) }
   end
 
   def unmarked_scripts
