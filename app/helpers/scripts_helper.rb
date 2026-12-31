@@ -5,6 +5,23 @@ module ScriptsHelper
 
   BY_SITE_PARAM_PATTERN = /[a-z0-9\-.*]+/i
   BY_SITE_PARAM_FULL_STRING_PATTERN = /\A#{BY_SITE_PARAM_PATTERN}\z/
+  AI_EXPLANATION_PROMPT = <<~PROMPT.squish.freeze
+    Explain the functionality of this script, including what it changes on websites and any significant data access or network requests.
+    First analyze the raw source code at %<source_url>s. If that URL is inaccessible or the source appears cut off, use the HTML code page at %<html_code_url>s.
+    The script's show page is %<show_url>s; use it only as supplementary context to help explain the code, not as an authoritative source.
+    Its description and metadata may be inaccurate or incomplete, so verify claims against the source code.
+    Respond in %<response_language>s. If you cannot access the code from either source, ask me to paste it.
+  PROMPT
+
+  def script_ai_explanation_link(script, script_version)
+    site_host = script.sensitive ? 'sleazyfork.org' : 'greasyfork.org'
+    source_url = script.code_url(sleazy: script.sensitive, version_id: script_version.id, force_production: true, short: true)
+    html_code_url = "https://#{site_host}/scripts/#{script.id}/code"
+    show_url = "https://#{site_host}/scripts/#{script.id}"
+    response_language = request_locale.best_name(in_locale: :en)
+    prompt = format(AI_EXPLANATION_PROMPT, source_url:, html_code_url:, show_url:, response_language:)
+    link_to(t('scripts.explain_with_claude'), "https://claude.ai/new?q=#{ERB::Util.url_encode(prompt)}", class: 'ai-explanation-link', target: '_blank', rel: 'noopener noreferrer')
+  end
 
   def script_tab_link(path, label, additional_current_check: false)
     label = "<span>#{h label}</span>".html_safe

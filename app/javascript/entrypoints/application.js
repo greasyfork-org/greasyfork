@@ -8,6 +8,7 @@ import '../stylesheets/application.css'
 import '../lightbox'
 
 import "../install"
+import "../ai-explanation"
 import "../versioncheck"
 import "../recaptcha"
 import "../additional-info"

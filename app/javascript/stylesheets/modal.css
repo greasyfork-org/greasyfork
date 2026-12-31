@@ -57,6 +57,7 @@ dialog {
 }
 
 .modal__btn {
+  display: inline-block;
   font-size: .875rem;
   padding-left: 1rem;
   padding-right: 1rem;
@@ -92,6 +93,11 @@ dialog {
 .modal__accept {
   background-color: #005200;
   color: #fff;
+}
+
+a.modal__accept:link, a.modal__accept:visited {
+  color: #fff;
+  text-decoration: none;
 }
 
 .modal__footer {

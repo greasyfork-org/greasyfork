@@ -534,21 +534,22 @@ class Script < ApplicationRecord
     ((sleazy && sensitive) ? { host: 'sleazyfork.org' } : {})
   end
 
-  def update_host(sleazy: false)
-    return Rails.env.production? ? 'update.sleazyfork.org' : 'update.sleazyfork.local:3000' if sleazy && sensitive
+  def update_host(sleazy: false, force_production: false)
+    production = Rails.env.production? || force_production
+    return production ? 'update.sleazyfork.org' : 'update.sleazyfork.local:3000' if sleazy && sensitive
 
-    Rails.env.production? ? 'update.greasyfork.org' : 'update.greasyfork.local:3000'
+    production ? 'update.greasyfork.org' : 'update.greasyfork.local:3000'
   end
 
   def url(locale: nil, sleazy: false)
     url_helpers.script_url(self, locale:, **host_arg(sleazy:))
   end
 
-  def code_url(sleazy: false, format_override: nil, version_id: nil)
-    "https://#{update_host(sleazy:)}#{code_path(format_override:, version_id:)}"
+  def code_url(sleazy: false, format_override: nil, version_id: nil, force_production: false, short: false)
+    "https://#{update_host(sleazy:, force_production:)}#{code_path(format_override:, version_id:, short:)}"
   end
 
-  def code_path(format_override: nil, version_id: nil)
+  def code_path(format_override: nil, version_id: nil, short: false)
     version_id = nil if version_id == 0
 
     extension = if library?
@@ -560,6 +561,8 @@ class Script < ApplicationRecord
                 else
                   '.user.css'
                 end
+
+    return "/scripts/#{id}/#{version_id || newest_saved_script_version.id}#{extension}" if short
 
     # We want a nice filename for two reasons:
     # 1. After installing, the browser console will associate any errors/logs for the script with the filename.

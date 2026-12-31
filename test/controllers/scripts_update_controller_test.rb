@@ -7,6 +7,12 @@ class ScriptsUpdateControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'a normal script renders its code from the short versioned URL' do
+    script = scripts(:one)
+    get script.code_url(version_id: script.newest_saved_script_version.id, short: true)
+    assert_response :success
+  end
+
   test 'a replaced script redirects properly on code URL' do
     original_script = scripts(:one)
     replacement_script = scripts(:two)

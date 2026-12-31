@@ -1,0 +1,14 @@
+<dialog id="ai-explanation-warning" class="modal" closedby="any">
+  <header class="modal__header" aria-labelledby="ai-explanation-warning-title">
+    <h3 class="modal__title" id="ai-explanation-warning-title"><%= t('scripts.ai_warning.title') %></h3>
+    <button class="modal__close modal__cancel" aria-label="Close modal"></button>
+  </header>
+  <div class="modal__content">
+    <p><%= t('scripts.ai_warning.accuracy') %></p>
+    <p><%= t('scripts.ai_warning.account') %></p>
+  </div>
+  <footer class="modal__footer">
+    <button class="modal__btn modal__cancel"><%= t('scripts.ai_warning.cancel') %></button>
+    <a class="modal__btn modal__accept ai-explanation-continue" href="#" target="_blank" rel="noopener noreferrer"><%= t('scripts.ai_warning.continue') %></a>
+  </footer>
+</dialog>

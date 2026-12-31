@@ -130,6 +130,55 @@ class ScriptsControllerTest < ActionDispatch::IntegrationTest
     assert_equal script.description, response.parsed_body.at_css('meta[name="description"]')['content']
   end
 
+  test 'script info and code pages link to AI explanations for the displayed version' do
+    script = scripts(:one)
+    script_version = script.newest_saved_script_version
+    source_url = script.code_url(version_id: script_version.id, force_production: true, short: true)
+    assert_equal 'update.greasyfork.org', URI.parse(source_url).host
+    assert_equal "/scripts/#{script.id}/#{script_version.id}.user.js", URI.parse(source_url).path
+    html_code_url = "https://greasyfork.org/scripts/#{script.id}/code"
+    show_url = "https://greasyfork.org/scripts/#{script.id}"
+    [source_url, html_code_url, show_url].each do |url|
+      assert_equal 443, URI.parse(url).port
+      assert_not_includes url, ':3000'
+      assert_not_includes url, 'version='
+    end
+
+    [script_path(script, locale: :en), show_code_script_path(script, locale: :en)].each do |path|
+      get path
+
+      assert_response :ok
+      links = response.parsed_body.css('a.ai-explanation-link')
+      assert_equal ['✨ Explain code.'], links.map(&:text)
+      assert_select '#script-feedback-suggestion a.ai-explanation-link'
+      assert_select '#ai-explanation-warning'
+      assert_select '#ai-explanation-warning-title', text: 'Before using AI'
+      assert_select '#ai-explanation-warning', text: /AI-generated explanations may be inaccurate or incomplete/
+      assert_select '#ai-explanation-warning', text: /A Claude account is required/
+      assert_select 'a.ai-explanation-continue[target="_blank"][rel="noopener noreferrer"]'
+      assert_select 'button.ai-explanation-continue', count: 0
+      links.each do |link|
+        prompt = URI.decode_www_form(URI.parse(link['href']).query).to_h.fetch('q')
+        assert_includes prompt, source_url
+        assert_includes prompt, html_code_url
+        assert_includes prompt, show_url
+        assert_includes prompt, 'supplementary context'
+        assert_includes prompt, 'may be inaccurate or incomplete'
+        assert_includes prompt, 'Explain the functionality of this script'
+        assert_includes prompt, 'Respond in English'
+      end
+    end
+  end
+
+  test 'script AI explanation prompt requests the page language' do
+    script = scripts(:one)
+    get script_path(script, locale: :fr)
+
+    prompt = response.parsed_body.at_css('a.ai-explanation-link')['href']
+    prompt = URI.decode_www_form(URI.parse(prompt).query).to_h.fetch('q')
+    assert_includes prompt, 'Respond in French'
+  end
+
   test 'render scripts as json' do
     stub_es(Script)
     get scripts_url(locale: :en, format: :json, host: 'api.greasyfork.local')
