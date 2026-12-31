@@ -15,7 +15,8 @@ class JsExecutor
           urls << first_arg if URL_FUNCTIONS.include?(property.join('.'))
         }
 
-        context.eval("#{proxy_code}\n#{code}")
+        context.eval(proxy_code)
+        context.eval_await("(async function () {\n#{code}\n})()")
       rescue MiniRacer::Error
         # puts code
         # puts e.backtrace.select{|bt| bt.start_with?('JavaScript') }

@@ -26,6 +26,13 @@ class JsExecutorTest < ActiveSupport::TestCase
     assert_equal ['http://example.com'], JsExecutor.extract_urls("location.assign('http://example.com')").to_a
   end
 
+  test 'extract URLs after top-level await' do
+    assert_equal ['http://example.com'], JsExecutor.extract_urls(<<~JS).to_a
+      await Promise.resolve();
+      location.assign('http://example.com');
+    JS
+  end
+
   test 'extract URLS via top-level location assignment' do
     assert_equal ['http://example.com'], JsExecutor.extract_urls("location = 'http://example.com'").to_a
   end

@@ -31,4 +31,10 @@ class JsCheckerTest < ActiveSupport::TestCase
     assert jsc.check
     assert_empty jsc.errors
   end
+
+  test 'top-level await' do
+    jsc = ::JsChecker.new('const response = await Promise.resolve("ok");')
+    assert jsc.check, jsc.errors
+    assert_empty jsc.errors
+  end
 end
