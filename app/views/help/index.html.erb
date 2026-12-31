@@ -22,6 +22,7 @@
 
 <h2><%= t('help.sections.miscellaneous') %></h2>
 <ul>
+  <li><%= link_to t('help.rules.title', site_name: site_name), help_rules_path %></li>
   <li><%= link_to "#{site_name} API", help_api_path %></li>
   <li><%= link_to t('help.site_feedback_link', site_name: site_name), 'https://github.com/greasyfork-org/greasyfork/issues' %></li>
   <li><%= link_to t('help.contact.title'), help_contact_path %></li>
