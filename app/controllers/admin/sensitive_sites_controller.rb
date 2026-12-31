@@ -3,8 +3,9 @@ module Admin
     before_action :administrators_only
 
     def index
-      @sensitive_sites = SensitiveSite.order(:domain)
       @unmarked_counts = SensitiveSite.unmarked_script_counts
+      @total_counts = SensitiveSite.script_counts
+      @sensitive_sites = SensitiveSite.all.sort_by { |site| [-@unmarked_counts.fetch(site.domain, 0), site.domain] }
       @suggestions = SensitiveSite.suggestions
     end
 

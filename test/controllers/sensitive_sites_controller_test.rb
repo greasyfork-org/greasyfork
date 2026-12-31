@@ -76,7 +76,25 @@ class SensitiveSitesControllerTest < ActionDispatch::IntegrationTest
     add_script.call(:one, 'example.com', sensitive: true)
     add_script.call(:two, 'example.com', sensitive: true)
 
-    assert_equal [SensitiveSite::Suggestion.new(domain: 'adult.com', sensitive_count: 2, total_count: 3)], SensitiveSite.suggestions
+    add_script.call(:one, 'all-marked.com', sensitive: true)
+    add_script.call(:two, 'all-marked.com', sensitive: true)
+    # Later calls for a script override its flag, so set the unmarked one last.
+    scripts(:three).update_column(:sensitive, false)
+
+    assert_equal [
+      SensitiveSite::Suggestion.new(domain: 'adult.com', unmarked_count: 1, total_count: 3),
+      SensitiveSite::Suggestion.new(domain: 'all-marked.com', unmarked_count: 0, total_count: 2),
+    ], SensitiveSite.suggestions
+  end
+
+  test 'sorts sites by unmarked scripts then domain' do
+    SensitiveSite.create!(domain: 'b.com')
+    SensitiveSite.create!(domain: 'a.com')
+    sign_in users(:admin)
+
+    get admin_sensitive_sites_path(locale: :en)
+
+    assert_equal ['example.com', 'a.com', 'b.com', 'pornonthecob.com'], css_select('td:first-child a').map(&:text)
   end
 
   test 'lists and bulk marks unmarked scripts' do
@@ -84,7 +102,8 @@ class SensitiveSitesControllerTest < ActionDispatch::IntegrationTest
     sign_in users(:admin)
 
     get admin_sensitive_sites_path(locale: :en)
-    assert_select 'td a', text: '1'
+    assert_select 'tr', text: /example\.com\s+1\s+1\s/
+    assert_select 'td a[href=?]', by_site_scripts_path(site: 'example.com', locale: :en), text: '1'
 
     get admin_sensitive_site_path(@sensitive_site, locale: :en)
     assert_select "input[name='script_ids[]'][value='#{@script.id}']"

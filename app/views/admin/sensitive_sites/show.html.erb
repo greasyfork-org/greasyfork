@@ -2,19 +2,21 @@
 
 <p><%= link_to 'All sensitive sites', admin_sensitive_sites_path %></p>
 
+<p><%= link_to 'See all scripts for this site', by_site_scripts_path(site: @sensitive_site.domain) %></p>
+
 <h2>Scripts not marked as adult content</h2>
 
 <% if @scripts.empty? %>
-  <p>All scripts for this site are marked as adult content.</p>
+  <p>There are no unmarked scripts for this site.</p>
 <% else %>
   <%= form_with(url: mark_sensitive_admin_sensitive_site_path(@sensitive_site)) do |f| %>
-    <table class="log-table">
+    <table class="log-table" style="width: auto">
       <thead>
         <tr>
           <th><input type="checkbox" data-select-all="script_ids[]" aria-label="Select all"></th>
           <th>Script</th>
           <th>Authors</th>
-          <th>Daily installs</th>
+          <th class="numeric">Daily installs</th>
         </tr>
       </thead>
       <tbody>
@@ -23,7 +25,7 @@
             <td><%= check_box_tag 'script_ids[]', script.id, false, id: "script_#{script.id}" %></td>
             <td><%= link_to script.name(request_locale), script_path(script) %></td>
             <td><%= safe_join(script.users.map { |user| link_to(user.name, user_path(user)) }, ', ') %></td>
-            <td style="text-align: right"><%= script.daily_installs %></td>
+            <td class="numeric"><%= script.daily_installs %></td>
           </tr>
         <% end %>
       </tbody>
