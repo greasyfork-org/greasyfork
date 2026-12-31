@@ -73,7 +73,7 @@ en:
       promoted_script_intro: "You may also like…"
       similar_script_html: "%{name} - %{description}"
     # instructions on a script library. code will be a <code> element. Don't use punctuation around the code element if possible so that people don't accidentally include that when copying.
-    library_instructions_html: "This script should not be not be installed directly. It is a library for other scripts to include with the meta directive %{code}"
+    library_instructions_html: "This script should not be installed directly. It is a library for other scripts to include with the meta directive %{code}"
     # text displayed for deleted scripts
     deleted_notice: "This script has been deleted."
     deleted_notice_with_reason: "This script has been deleted due to %{report_link:this report}."
@@ -112,7 +112,7 @@ en:
     delete_update_behaviours:
       keep: "They will keep it as it is."
       blanked: "They will be updated to a blank script. This is suitable when the script has a negative effect on the sites it runs on."
-      redirect: "They will be be redirected and updated to the script you specify below."
+      redirect: "They will be redirected and updated to the script you specify below."
     # heading for permanent deletion section
     delete_permanently_heading: "Permanent deletion"
     # explanation of permanent deletion
@@ -351,7 +351,7 @@ en:
     # label for checkbox for the site to automatically handle version numbers
     warning_version_missing_generate_automatically_html: "Generate <code>@version</code> automatically"
     # script warning for when a namespace is not provided
-    warning_namespace_missing_html: "You didn't specify <code>@namespace</code>. <code>@namespace</code> helps prevents collisions if users install another script with the same name. <code>@namespace</code> just needs to be a unique string; often a URL you control is used."
+    warning_namespace_missing_html: "You didn't specify <code>@namespace</code>. <code>@namespace</code> helps prevent collisions if users install another script with the same name. <code>@namespace</code> just needs to be a unique string; often a URL you control is used."
     # label for checkbox for the site to automatically add a namespace
     warning_namespace_missing_generate_automatically_html: "Generate a <code>@namespace</code> automatically"
     # script warning for when a namespace changed on update
@@ -378,7 +378,7 @@ en:
     # text to edit a code syncing URL. field is the text field to enter the url.
     code_syncing_from_url_html: "This script's code is set up to sync from: %{field}"
     # text to add a code syncing URL. field is the text field to enter the url.
-    provide_code_syncing_from_url_html: "%{site_name} can import scripts that already hosted elsewhere, for example in a version control system (like GitHub), your own server, or another user script hosting site. To enable syncing for your script, provide a URL: %{field}"
+    provide_code_syncing_from_url_html: "%{site_name} can import scripts that are already hosted elsewhere, for example in a version control system (like GitHub), your own server, or another user script hosting site. To enable syncing for your script, provide a URL: %{field}"
     code_syncing_from_webhook_html: "This script's code is set up to sync with a webhook. We will match webhook requests to this script based on this URL: %{field}"
     # text before the sync type options
     sync_type_intro: "The script will be synced:"
@@ -618,7 +618,7 @@ en:
       script_notice:
         text_html:
           one: "This script uses an incorrect subresource integrity hash: %{detail}."
-          other: "This script uses a incorrect subresource integrity hashes: %{detail}."
+          other: "This script uses incorrect subresource integrity hashes: %{detail}."
         detail: "<code>%{url}</code> should use the hash <code>%{expected_hash}</code> (last checked %{last_checked_at})"
   script_sets:
     heading: "Script Sets"
@@ -784,9 +784,9 @@ en:
     # heading for signing in with a password
     sign_in_password: "Sign in with a password"
     # when a user attempts to sign in with an external service and a user already exists with the same email, this is the message shown. email: provided e-mail, user_name: existing user's name, provider: what the user tried to sign in with (e.g. GitHub), sign_in_link: a link to the sign in page with text from sign_in_email_used_sign_in_link
-    sign_in_email_used_no_external_services_html: "'%{email}' is already being used by user '%{user_name}'. If this is you and you wish to add additionally sign in with %{provider}, %{sign_in_link} to your account first, then add your %{provider} sign in."
+    sign_in_email_used_no_external_services_html: "'%{email}' is already being used by user '%{user_name}'. If this is you and you wish to additionally sign in with %{provider}, %{sign_in_link} to your account first, then add your %{provider} sign in."
     # same as above, but when the existing user uses other providers. also includes existing_providers, which is a list of the existing user's sign ins, run through to_sentence (http://apidock.com/rails/Array/to_sentence)
-    sign_in_email_used_with_external_services_html: "'%{email}' is already being used by user '%{user_name}', who signs in with %{existing_providers}. If this is you and you wish to add additionally sign in with %{provider}, %{sign_in_link} to your account first, then add your %{provider} sign in."
+    sign_in_email_used_with_external_services_html: "'%{email}' is already being used by user '%{user_name}', who signs in with %{existing_providers}. If this is you and you wish to additionally sign in with %{provider}, %{sign_in_link} to your account first, then add your %{provider} sign in."
     # sign in link for email_used messages
     sign_in_email_used_sign_in_link: "sign in"
     # when a user attempts to create an account with an external service, but an email was not provided by that service
@@ -881,7 +881,7 @@ en:
     disable_syncing: "Turn off syncing"
     # button to remove a sign in provider
     remove_external_sign_in: "Remove"
-    # information text indicating that the list of links below it are for addding an external sign in
+    # information text indicating that the list of links below it are for adding an external sign in
     add_external_sign_in_info: "Add a sign in:"
     2fa_enabled: 2FA has been enabled.
     2fa_enable_code_incorrect: 2FA code is not correct. Please try again.
@@ -1209,7 +1209,7 @@ en:
           <li>Webpack's %{webpack_externals_link:<code>externals</code>} option.</li>
           <li>Performing an update of the script, whether performed automatically or by directing the user to perform an action.</li>
           </ul>
-          <p>While this is a useful feature and most script authors use this for legitimate purposes, it can also be used maliciously. One of the core principles of %{site_name} is that the user must be able to inspect the code in a script. External scripts can bypass this principle in a number of ways: they can change without warning or history, they can serve up different code to different people, and they can be used to hide malicious code in the middle of known libraries. Even if someone were to check an external script and determine it to be legitimate, that would be no guarantee that that script always has been or always will be legitimate.</p>
+          <p>While this is a useful feature and most script authors use this for legitimate purposes, it can also be used maliciously. One of the core principles of %{site_name} is that the user must be able to inspect the code in a script. External scripts can bypass this principle in a number of ways: they can change without warning or history, they can serve up different code to different people, and they can be used to hide malicious code in the middle of known libraries. Even if someone were to check an external script and determine it to be legitimate, that would be no guarantee that the script always has been or always will be legitimate.</p>
       cdns:
         title: Content delivery networks (CDNs)
         content_html: |
@@ -1745,7 +1745,7 @@ en:
     not_found_link_home: "Go home."
     # shown on the first page a user sees if, based on the user's Accept-Language header, we think we have a better locale than what the first page shows. "locale_name" is the name of the locale in that language (matching the name in the locale drop down)
     suggest_locale: "%{site_name} is available in %{locale_name}."
-    # shown on the first page a users sees if the locale they're on is less than a certain amount translated. links to the docs on how to help with localization
+    # shown on the first page a user sees if the locale they're on is less than a certain amount translated. links to the docs on how to help with localization
     incomplete_locale: "%{site_name}'s %{locale_name} translation is only %{percent} complete. You can change that."
     # label on tab allowing for previewing input
     preview_tab: Preview
@@ -1871,7 +1871,7 @@ en:
     attribution: "Copyright the authors of the scripts, see each individual script for licensing"
   importing:
     title: Import scripts
-    intro: "%{site_name} can import scripts that already hosted elsewhere, for example in a version control system (like GitHub), your own server, or another user script hosting site."
+    intro: "%{site_name} can import scripts that are already hosted elsewhere, for example in a version control system (like GitHub), your own server, or another user script hosting site."
     url_entry_label: Provide URLs to import from, separated by newlines. These should be URLs to the raw JS or CSS files.
     language:
       label: What language are the above URLs?
