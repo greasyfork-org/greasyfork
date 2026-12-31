@@ -1,181 +1,161 @@
 one:
-  id: 1
-  script_id: 1
-  script_code_id: 1
-  rewritten_script_code_id: 1
+  script: one
+  script_code: one
+  rewritten_script_code: one
   version: 1
 
 two:
-  id: 2
-  script_id: 2
-  script_code_id: 2
-  rewritten_script_code_id: 2
+  script: two
+  script_code: two
+  rewritten_script_code: two
   version: 1
 
 three:
-  id: 3
-  script_id: 3
-  script_code_id: 3
-  rewritten_script_code_id: 3
+  script: three
+  script_code: three
+  rewritten_script_code: three
   version: 1.1
 
 generated_version:
-  id: 4
-  script_id: 4
-  script_code_id: 2
-  rewritten_script_code_id: 100
+  script: script_with_generated_version
+  script_code: two
+  rewritten_script_code: empty
   version: 0.0.1.20140305183916
 
 explicit_version:
-  id: 5
-  script_id: 5
-  script_code_id: 3
-  rewritten_script_code_id: 100
+  script: script_with_explicit_version
+  script_code: three
+  rewritten_script_code: empty
   version: 1.1
 
 with_namespace:
-  id: 6
-  script_id: 6
-  script_code_id: 4
-  rewritten_script_code_id: 5
+  script: with_namespace
+  script_code: four
+  rewritten_script_code: five
   version: 1.1
 
 url_sync_script:
-  id: 7
-  script_id: 7
-  script_code_id: 6
-  rewritten_script_code_id: 100
+  script: url_sync_script
+  script_code: six
+  rewritten_script_code: empty
   version: 1.1
 
 url_sync_script_unchanged:
-  id: 8
-  script_id: 8
-  script_code_id: 7
-  rewritten_script_code_id: 100
+  script: url_sync_script_unchanged
+  script_code: seven
+  rewritten_script_code: empty
   version: 1.1
 
 url_sync_script_no_description:
-  id: 9
-  script_id: 9
-  script_code_id: 8
-  rewritten_script_code_id: 9
+  script: url_sync_script_new_has_no_description
+  script_code: eight
+  rewritten_script_code: nine
   version: 1.1
 
 url_sync_script_invalid:
-  id: 10
-  script_id: 10
-  script_code_id: 10
-  rewritten_script_code_id: 100
+  script: url_sync_script_invalid
+  script_code: ten
+  rewritten_script_code: empty
   version: 1.1
 
 previous_with_description:
-  id: 11
-  script_id: 11
-  script_code_id: 11
-  rewritten_script_code_id: 12
+  script: previous_with_description
+  script_code: eleven
+  rewritten_script_code: twelve
   version: 1
 
 meta_not_at_top:
-  id: 12
-  script_id: 12
-  script_code_id: 13
-  rewritten_script_code_id: 100
+  script: meta_not_at_top
+  script_code: thirteen
+  rewritten_script_code: empty
   version: 1
 
 previous_with_name_and_description:
-  id: 13
-  script_id: 13
-  script_code_id: 13
-  rewritten_script_code_id: 100
+  script: previous_with_name_and_description
+  script_code: thirteen
+  rewritten_script_code: empty
   version: 1
 
 synced_and_localized:
-  id: 14
-  script_id: 14
-  script_code_id: 14
-  rewritten_script_code_id: 14
+  script: synced_and_localized
+  script_code: fourteen
+  rewritten_script_code: fourteen
   version: 1
 
 http_sync:
-  id: 15
-  script_id: 15
-  script_code_id: 6
-  rewritten_script_code_id: 100
+  script: http_sync
+  script_code: six
+  rewritten_script_code: empty
   version: 1.1
 
 http_ai_sync:
-  id: 16
-  script_id: 16
-  script_code_id: 6
-  rewritten_script_code_id: 100
+  script: http_ai_sync
+  script_code: six
+  rewritten_script_code: empty
   version: 1.1
 
 url_sync_script_with_screenshots:
-  id: 17
-  script_id: 17
-  script_code_id: 6
-  rewritten_script_code_id: 100
+  script: url_sync_script_with_screenshots
+  script_code: six
+  rewritten_script_code: empty
   version: 1.1
 
 webhook_sync:
-  id: 18
-  script_id: 18
-  script_code_id: 18
-  rewritten_script_code_id: 18
+  script: webhook_sync
+  script_code: webhook_sync
+  rewritten_script_code: webhook_sync
   version: 1.0
 
 library:
-  script_id: 19
+  script: library
   script_code: library
   rewritten_script_code: library
   version: 1.0
 
 derivative_with_same_name:
-  script_id: 20
-  script_code_id: 20
-  rewritten_script_code_id: 20
+  script: derivative_with_same_name
+  script_code: copy_origin
+  rewritten_script_code: copy_origin
   version: 1.0
 
 copy_origin:
-  script_id: 21
-  script_code_id: 20
-  rewritten_script_code_id: 20
+  script: copy_origin
+  script_code: copy_origin
+  rewritten_script_code: copy_origin
   version: 1.0
 
 antifeatures:
-  script_id: 22
-  script_code_id: 21
-  rewritten_script_code_id: 21
+  script: antifeatures
+  script_code: antifeatures
+  rewritten_script_code: antifeatures
   version: 1.0
 
 style:
-  script_id: 23
-  script_code_id: 22
-  rewritten_script_code_id: 22
+  script: style
+  script_code: style
+  rewritten_script_code: style
   version: 1.0
 
 style_antifeatures:
-  script_id: 24
-  script_code_id: 23
-  rewritten_script_code_id: 23
+  script: style_antifeatures
+  script_code: style_antifeatures
+  rewritten_script_code: style_antifeatures
   version: 1.0
 
 example_com_application:
-  id: 25
-  script_id: 25
-  script_code_id: 25
-  rewritten_script_code_id: 25
+  script: example_com_application
+  script_code: library_with_partial_meta
+  rewritten_script_code: library_with_partial_meta
   version: 1
 
 library_with_partial_meta:
-  script_id: 26
+  script: library_with_partial_meta
   script_code: library_with_partial_meta
   rewritten_script_code: library_with_partial_meta
   version: 1.0
 
 unlisted:
-  id: 27
-  script_id: 27
-  script_code_id: 27
-  rewritten_script_code_id: 27
+  script: unlisted
+  script_code: unlisted
+  rewritten_script_code: unlisted
   version: 1

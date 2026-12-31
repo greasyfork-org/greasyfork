@@ -311,13 +311,13 @@ class BitbucketWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webook_no_secret_match
-    user = User.find(1)
+    user = users(:one)
     webhook_request(user, secret: 'abc123')
     assert_equal '403', response.code
   end
 
   def test_webhook_unsupported_event
-    user = User.find(1)
+    user = users(:one)
     body = '{"repository":{"full_name":"JasonBarnabe/webhookstest"},"actor":{"nickname":"JasonBarnabe"},"fork":{"full_name":"OtherUser/webhookstest"}}'
     post user_webhook_url(user_id: user.id, secret: user.webhook_secret),
          headers: { 'Content-Type' => 'application/json', 'X-Event-Key' => 'repo:fork', 'User-Agent' => 'Bitbucket-Webhooks/2.0' },
@@ -350,7 +350,7 @@ class BitbucketWebhookTest < ActionDispatch::IntegrationTest
         }
       }
     JSON
-    user = User.find(1)
+    user = users(:one)
     post user_webhook_url(user_id: user.id, secret: user.webhook_secret),
          headers: { 'Content-Type' => 'application/json', 'X-Event-Key' => 'repo:push', 'User-Agent' => 'Bitbucket-Webhooks/2.0' },
          params: body
@@ -358,7 +358,7 @@ class BitbucketWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webook_no_script_match
-    user = User.find(1)
+    user = users(:one)
     Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js').update!(sync_identifier: nil)
     Git.expects(:get_files_changed).yields('12245dbfb00de399a3108828b5aa2dc8bdbc4107', ['test.user.js'])
     webhook_request(user, user_agent: 'Bitbucket-Webhooks/3.0')
@@ -371,9 +371,9 @@ class BitbucketWebhookTest < ActionDispatch::IntegrationTest
     script.update!(sync_identifier: 'https://bitbucket.org/JasonBarnabe/webhookstest/raw/master/test.user.js')
     Git.expects(:get_contents).yields('test.user.js', '12245dbfb00de399a3108828b5aa2dc8bdbc4107', script.newest_saved_script_version.rewritten_code)
     Git.expects(:get_files_changed).yields('12245dbfb00de399a3108828b5aa2dc8bdbc4107', ['test.user.js'])
-    user = User.find(1)
+    user = users(:one)
     webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 end

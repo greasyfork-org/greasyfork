@@ -2,10 +2,10 @@ require 'test_helper'
 
 class ScriptVersionPreviouslyPostedTest < ActiveSupport::TestCase
   test 'posting previously posted code as update warns' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert script.valid? && script.script_versions.length == 1 && script.script_versions.first.valid?
 
-    previous_script = Script.find(2)
+    previous_script = scripts(:two)
     previous_code = <<~JS
       // ==UserScript==
       // @name		Some very unique code
@@ -35,7 +35,7 @@ class ScriptVersionPreviouslyPostedTest < ActiveSupport::TestCase
   end
 
   test 'posting previously posted code on the same script is OK' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert script.valid? && script.script_versions.length == 1 && script.script_versions.first.valid?
 
     previous_code = <<~JS
@@ -64,7 +64,7 @@ class ScriptVersionPreviouslyPostedTest < ActiveSupport::TestCase
   end
 
   test 'posting previously posted code on the same script and on another script is OK' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert script.valid? && script.script_versions.length == 1 && script.script_versions.first.valid?
 
     previous_code = <<~JS
@@ -81,7 +81,7 @@ class ScriptVersionPreviouslyPostedTest < ActiveSupport::TestCase
     JS
     update_script_version_with_code(script.script_versions.first, previous_code)
 
-    previous_script = Script.find(2)
+    previous_script = scripts(:two)
     update_script_version_with_code(previous_script.newest_saved_script_version, previous_code)
 
     sv = ScriptVersion.new

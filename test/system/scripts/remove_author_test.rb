@@ -2,7 +2,7 @@ require 'application_system_test_case'
 
 class RemoveAuthorTest < ApplicationSystemTestCase
   test 'no remove author UI on single authorship' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     assert_no_selector('h4', text: 'Remove Authors')

@@ -17,7 +17,7 @@ class CodeSimilarityFingerprintJobTest < ActiveJob::TestCase
   def create_new_script
     script_version = ScriptVersion.new(code: CODE, changelog: 'Initial version')
     script = Script.new(language: 'js', script_type: :public)
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     script_version.script = script
     script.script_versions << script_version
     script_version.do_lenient_saving

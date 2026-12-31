@@ -3,13 +3,13 @@ require 'script_importer/test_importer'
 
 class ScriptAdminTest < ApplicationSystemTestCase
   test 'setting a promoted script' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
-    fill_in 'URL of script to promote', with: 'https://greasyfork.org/scripts/2-something'
+    fill_in 'URL of script to promote', with: "https://greasyfork.org#{script_path(scripts(:two), locale: :en)}"
     click_on 'Set promoted script'
     assert_content 'Script updated'
-    assert_equal 2, script.reload.promoted_script_id
+    assert_equal scripts(:two).id, script.reload.promoted_script_id
     # To clear the flash message
     visit admin_script_url(script, locale: :en)
     fill_in 'URL of script to promote', with: ''
@@ -19,46 +19,46 @@ class ScriptAdminTest < ApplicationSystemTestCase
   end
 
   test 'setting a sensitive promoted script' do
-    script = Script.find(1)
-    other_script = Script.find(2)
+    script = scripts(:one)
+    other_script = scripts(:two)
     other_script.update!(sensitive: true)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
-    fill_in 'URL of script to promote', with: 'https://greasyfork.org/scripts/2-something'
+    fill_in 'URL of script to promote', with: "https://greasyfork.org#{script_path(scripts(:two), locale: :en)}"
     click_on 'Set promoted script'
     assert_content "Promoted script can't be used with this script"
   end
 
   test 'setting a sensitive promoted script when this script is also sensitive' do
-    script = Script.find(1)
+    script = scripts(:one)
     script.update!(sensitive: true)
-    other_script = Script.find(2)
+    other_script = scripts(:two)
     other_script.update!(sensitive: true)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
-    fill_in 'URL of script to promote', with: 'https://greasyfork.org/scripts/2-something'
+    fill_in 'URL of script to promote', with: "https://greasyfork.org#{script_path(scripts(:two), locale: :en)}"
     click_on 'Set promoted script'
     assert_content 'Script updated'
-    assert_equal 2, script.reload.promoted_script_id
+    assert_equal scripts(:two).id, script.reload.promoted_script_id
   end
 
   test 'setting a sensitive promoted script when this script is also sensitive using a sleazy url' do
-    script = Script.find(1)
+    script = scripts(:one)
     script.update!(sensitive: true)
-    other_script = Script.find(2)
+    other_script = scripts(:two)
     other_script.update!(sensitive: true)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
-    fill_in 'URL of script to promote', with: 'https://sleazyfork.org/scripts/2-something'
+    fill_in 'URL of script to promote', with: "https://sleazyfork.org#{script_path(scripts(:two), locale: :en)}"
     click_on 'Set promoted script'
     assert_content 'Script updated'
-    assert_equal 2, script.reload.promoted_script_id
+    assert_equal scripts(:two).id, script.reload.promoted_script_id
   end
 
   test 'previewing synced additional info preserves UTF-8' do
     # Avoid depending on an external site; return raw bytes as an HTTP fetch would.
     PublicHttpFetcher.expects(:get).with('https://example.com/unicode-sample.html').returns("\u{F900} \u{F901} \u{F902} \u{F903} \u{F904} \u{F905} \u{F906}".b).at_least_once
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     fill_in 'additional_info_sync[0][sync_identifier]', with: 'https://example.com/unicode-sample.html'
@@ -79,7 +79,7 @@ class ScriptAdminTest < ApplicationSystemTestCase
       let foo = 'bar'
     JS
 
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     fill_in 'script[sync_identifier]', with: 'https://github.com/adamlui/autoclear-chatgpt-history/blob/main/greasemonkey/autoclear-chatgpt-history.user.js'
@@ -111,7 +111,7 @@ class ScriptAdminTest < ApplicationSystemTestCase
     ScriptImporter::TestImporter.expects(:download).with('https://example.com/es').returns('Spanish add').at_least_once
     ScriptImporter::TestImporter.expects(:download).with('https://example.com/pt').returns('Portuguese add').at_least_once
 
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
 
@@ -151,7 +151,7 @@ class ScriptAdminTest < ApplicationSystemTestCase
   end
 
   test 'changing default locale' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     within '#set-default-locale' do

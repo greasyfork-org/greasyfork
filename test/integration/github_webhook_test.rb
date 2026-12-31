@@ -55,13 +55,13 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_no_secret_match
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, secret: 'abc123')
     assert_equal '403', response.code
   end
 
   def test_webhook_ping
-    user = User.find(1)
+    user = users(:one)
     body = '{"zen":"Keep it logically awesome.","hook_id":1,"hook":{"active":true},"repository":{"full_name":"JasonBarnabe/webhooktest"},"sender":{"login":"JasonBarnabe"}}'
     signature = OpenSSL::HMAC.hexdigest(UsersController::HMAC_DIGEST, user.webhook_secret, body)
     post user_webhook_url(user_id: user.id),
@@ -72,7 +72,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_unsupported_event
-    user = User.find(1)
+    user = users(:one)
     body = '{"action":"opened","issue":{"number":1},"repository":{"full_name":"JasonBarnabe/webhooktest"},"sender":{"login":"JasonBarnabe"}}'
     signature = OpenSSL::HMAC.hexdigest(UsersController::HMAC_DIGEST, user.webhook_secret, body)
     post user_webhook_url(user_id: user.id),
@@ -82,7 +82,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_without_provider_event_is_not_assumed_to_be_github
-    user = User.find(1)
+    user = users(:one)
     post user_webhook_url(user_id: user.id),
          headers: { 'Content-Type' => 'application/json', 'User-Agent' => 'GitHub-Hookshot/8e03811' },
          params: '{}'
@@ -90,7 +90,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_malformed_push_payload
-    user = User.find(1)
+    user = users(:one)
     Sentry.expects(:capture_message).with('Invalid webhook payload', level: :warning, extra: { provider: :github })
     push_webhook_request(user, body: '{"commits":[{}]}')
     assert_equal '400', response.code
@@ -99,7 +99,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
 
   def test_webhook_unpublished_release
     body = release_body.sub('"action":"published"', '"action":"unpublished"')
-    user = User.find(1)
+    user = users(:one)
     signature = OpenSSL::HMAC.hexdigest(UsersController::HMAC_DIGEST, user.webhook_secret, body)
     post user_webhook_url(user_id: user.id),
          headers: { 'Content-Type' => 'application/json', 'X-GitHub-Event' => 'release', 'X-Hub-Signature' => "sha1=#{signature}" },
@@ -109,7 +109,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_no_script_match
-    user = User.find(1)
+    user = users(:one)
     Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js').update!(sync_identifier: nil)
     push_webhook_request(user)
     assert_equal '200', response.code
@@ -119,10 +119,10 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   def test_webhook_push
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_push_added_file
@@ -130,9 +130,9 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     body = push_body.gsub('"added":[],"removed":[],"modified":["test.user.js"]',
                           '"added":["test.user.js"],"removed":[],"modified":[]')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    push_webhook_request(User.find(1), body:)
+    push_webhook_request(users(:one), body:)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_duplicate_webhook_does_not_create_another_script_version
@@ -149,7 +149,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
        .with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => revision_b })
        .yields('test.user.js', revision_b, new_code_b)
 
-    user = User.find(1)
+    user = users(:one)
     body_a = push_body_with_revision(revision_a, 'c' * 40)
     push_webhook_request(user, body: body_a)
     assert_equal '200', response.code
@@ -173,7 +173,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
        .with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' })
        .yields('test.user.js', 'abc123', new_code)
 
-    push_webhook_request(User.find(1))
+    push_webhook_request(users(:one))
 
     script.reload
     assert_equal '200', response.code
@@ -187,7 +187,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     previous_code = script.newest_saved_script_version.code
     newer_code = code_with_version(script, '999999999')
     version_count = script.script_versions.count
-    user = User.find(1)
+    user = users(:one)
     revision_a = 'a' * 40
     revision_b = 'b' * 40
 
@@ -227,11 +227,11 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
        .with(repo_url, saved_revision, incoming_revision)
        .raises(Git::Exception.new("fatal: Not a valid commit name #{saved_revision}"))
 
-    push_webhook_request(User.find(1), body: push_body_with_revision(incoming_revision, 'd' * 40))
+    push_webhook_request(users(:one), body: push_body_with_revision(incoming_revision, 'd' * 40))
 
     assert_response :unprocessable_content
     assert_empty response.parsed_body['updated_scripts']
-    assert_equal ['https://greasyfork.org/en/scripts/18-mystring'], response.parsed_body['updated_failed']
+    assert_equal ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], response.parsed_body['updated_failed']
     assert_includes response.parsed_body['message'], 'Could not determine webhook revision order'
     assert_includes response.parsed_body['message'], saved_revision
     assert_includes response.parsed_body['message'], incoming_revision
@@ -244,7 +244,7 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webhook_push_with_no_commits
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request_with_no_commits(user)
     assert_equal '200', response.code
   end
@@ -253,69 +253,69 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     script = scripts(:one)
     script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/TamperMonkey/BIT-%E8%A1%A5%E8%B6%B3%E9%A1%B5%E9%9D%A2%E6%A0%87%E9%A2%98.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'TamperMonkey/BIT-%E8%A1%A5%E8%B6%B3%E9%A1%B5%E9%9D%A2%E6%A0%87%E9%A2%98.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('TamperMonkey/BIT-%E8%A1%A5%E8%B6%B3%E9%A1%B5%E9%9D%A2%E6%A0%87%E9%A2%98.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, path: 'TamperMonkey/BIT-%E8%A1%A5%E8%B6%B3%E9%A1%B5%E9%9D%A2%E6%A0%87%E9%A2%98.user.js')
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/1-a-test'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_push_non_ascii_filename_with_non_encoded_webhook
     script = scripts(:one)
     script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/TamperMonkey/BIT-%E8%A1%A5%E8%B6%B3%E9%A1%B5%E9%9D%A2%E6%A0%87%E9%A2%98.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'TamperMonkey/BIT-补足页面标题.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('TamperMonkey/BIT-补足页面标题.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, path: 'TamperMonkey/BIT-补足页面标题.user.js')
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/1-a-test'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_push_github_refs_heads_format_sync_identifier
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/refs/heads/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_push_github_user_content_refs_heads_format_sync_identifier
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://raw.githubusercontent.com/JasonBarnabe/webhooktest/refs/heads/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => 'v0.0.1' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release_with_raw_subdomain
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://raw.githubusercontent.com/JasonBarnabe/webhooktest/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => 'v0.0.1' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release_with_download_url_via_git
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/releases/latest/download/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => 'v0.0.1' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release_with_download_url_via_asset
@@ -324,16 +324,16 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     release_download_url = 'https://github.com/JasonBarnbe/webhooktest/releases/download/v0.1.0/test.user.js'
     ScriptImporter::BaseScriptImporter.expects(:download).with(release_download_url).returns(script.newest_saved_script_version.rewritten_code)
     Git.expects(:get_contents).never
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user, assets: [{ name: 'test.user.js', browser_download_url: release_download_url }])
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release_no_match
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://raw.githubusercontent.com/something/else/master/test.user.js')
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user)
     assert_equal '200', response.code
     assert_equal({ 'updated_scripts' => [], 'updated_failed' => [], 'message' => 'No scripts found for this release.' }, response.parsed_body)
@@ -515,8 +515,9 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
       }
     JSON
 
-    user = User.find(1)
-    Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js').update!(sync_identifier: 'https://github.com/a1mersnow/aliyundrive-rename/releases/latest/download/aliyundrive-rename.user.js')
+    user = users(:one)
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script.update!(sync_identifier: 'https://github.com/a1mersnow/aliyundrive-rename/releases/latest/download/aliyundrive-rename.user.js')
     Git.expects(:get_contents).with('https://github.com/a1mersnow/aliyundrive-rename.git', { 'aliyundrive-rename.user.js' => '0.2.5' }).raises(Git::Exception.new("fatal: path 'aliyundrive-rename.user.js' does not exist in '0.2.5'"))
 
     signature = OpenSSL::HMAC.hexdigest(UsersController::HMAC_DIGEST, user.webhook_secret, body)
@@ -524,19 +525,19 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
          headers: { 'Host' => 'greasyfork.org', 'Accept' => '*/*', 'User-Agent' => 'GitHub-Hookshot/8e03811', 'X-GitHub-Event' => 'release', 'X-GitHub-Delivery' => '2fdd0ba2-df8a-11e8-9fba-09ae25713944', 'content-type' => 'application/json', 'X-Hub-Signature' => "sha1=#{signature}", 'Content-Length' => body.bytesize, 'X-Forwarded-Proto' => 'https', 'X-Forwarded-For' => '192.30.252.44' },
          params: body
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => [], 'updated_failed' => ['http://localhost/scripts/18-mystring'], 'message' => "Could not pull contents from git: fatal: path 'aliyundrive-rename.user.js' does not exist in '0.2.5'" }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => [], 'updated_failed' => ["http://localhost/scripts/#{script.reload.to_param}"], 'message' => "Could not pull contents from git: fatal: path 'aliyundrive-rename.user.js' does not exist in '0.2.5'" }, response.parsed_body)
   end
 
   def test_webhook_validation_error
-    Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', 'this is not valid js')
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user)
     assert_equal '200', response.code
     assert_equal({
                    'updated_scripts' => [],
-                   'updated_failed' => ['https://greasyfork.org/en/scripts/18'],
-                   'message' => 'https://greasyfork.org/en/scripts/18: Script versions is invalid, Default name is required - specify one with @name, Description is required - specify one with @description, Code contains errors: Uncaught SyntaxError: Unexpected identifier \'is\' at <eval>:2:5, Rewritten script code must exist, Code is invalid, Code must include at least one @match or @include key',
+                   'updated_failed' => ["https://greasyfork.org/en/scripts/#{script.id}"],
+                   'message' => "https://greasyfork.org/en/scripts/#{script.id}: Script versions is invalid, Default name is required - specify one with @name, Description is required - specify one with @description, Code contains errors: Uncaught SyntaxError: Unexpected identifier 'is' at <eval>:2:5, Rewritten script code must exist, Code is invalid, Code must include at least one @match or @include key",
                  }, response.parsed_body)
   end
 end

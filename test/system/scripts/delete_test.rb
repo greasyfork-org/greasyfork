@@ -2,7 +2,7 @@ require 'application_system_test_case'
 
 class DeleteTest < ApplicationSystemTestCase
   test 'script delete' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit delete_script_url(script, locale: :en)
     choose 'They will keep it as it is.'

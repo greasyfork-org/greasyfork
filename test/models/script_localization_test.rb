@@ -59,8 +59,8 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
     assert_includes available_locale_codes, 'zh-TW'
     assert_equal 'Un test!', script.localized_value_for(:name, 'fr')
     assert_equal 'Info additionelle', script.localized_value_for(:additional_info, 'fr')
-    assert_equal 'Unidad de prueba', script.localized_value_for(:description, 3)
-    assert_equal 'A Test!', script.localized_value_for('name', Locale.find(1))
+    assert_equal 'Unidad de prueba', script.localized_value_for(:description, locales(:spanish))
+    assert_equal 'A Test!', script.localized_value_for('name', locales(:english))
     assert_equal '本地化測試腳本', script.localized_value_for(:description, 'zh-TW')
     # no japanese, use the default
     assert_equal 'Unit test', script.localized_value_for('description', 'ja')
@@ -164,7 +164,7 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
 
   test 'changing the default locale' do
     script = Script.new(locale: Locale.find_by(code: :en))
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -205,7 +205,7 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
 
   test 'changing the default locale when there are multiple locales' do
     script = Script.new(locale: Locale.find_by(code: :en))
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -255,7 +255,7 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
 
   test 'changing the default locale after having an overlap' do
     script = Script.new(locale: Locale.find_by(code: :fr))
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -300,7 +300,7 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
 
   test 'detecting default locale' do
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -340,7 +340,7 @@ class ScriptLocalizationTest < ActiveSupport::TestCase
 
   test 'localized meta duplicates default' do
     script = Script.new(locale: Locale.find_by(code: :en))
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS

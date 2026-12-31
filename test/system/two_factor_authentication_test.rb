@@ -2,7 +2,7 @@ require 'application_system_test_case'
 
 class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   test 'enabling 2FA' do
-    user = User.first
+    user = users(:one)
     user.password = user.password_confirmation = 'password'
     user.save!
 
@@ -21,7 +21,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test 'regenerating 2FA' do
-    user = User.first
+    user = users(:one)
     user.password = user.password_confirmation = 'password'
     user.otp_required_for_login = true
     user.otp_secret = User.generate_otp_secret
@@ -47,7 +47,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test 'failing to enable 2FA' do
-    user = User.first
+    user = users(:one)
     user.password = user.password_confirmation = 'password'
     user.save!
 
@@ -66,7 +66,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test 'disabling 2FA' do
-    user = User.first
+    user = users(:one)
     user.scripts.delete_all
     user.password = user.password_confirmation = 'password'
     user.otp_secret = User.generate_otp_secret
@@ -84,7 +84,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test "2FA required can't disable" do
-    user = User.first
+    user = users(:one)
     user.password = user.password_confirmation = 'password'
     user.otp_secret = User.generate_otp_secret
     user.otp_required_for_login = true
@@ -102,7 +102,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test 'logging in with 2FA' do
-    user = User.first
+    user = users(:one)
     user.password = 'password'
     user.otp_secret = User.generate_otp_secret
     user.otp_required_for_login = true
@@ -125,7 +125,7 @@ class TwoFactorAuthenticationTest < ApplicationSystemTestCase
   end
 
   test 'failure logging in with 2FA' do
-    user = User.first
+    user = users(:one)
     user.password = 'password'
     user.otp_secret = User.generate_otp_secret
     user.otp_required_for_login = true

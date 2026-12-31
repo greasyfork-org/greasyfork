@@ -4,11 +4,11 @@ class CreateTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
 
   setup do
-    User.first.update!(otp_required_for_login: true)
+    users(:one).update!(otp_required_for_login: true)
   end
 
   test 'script creation' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     code = <<~JS
@@ -31,7 +31,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'previously deleted check runs on creation but not on update' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     fill_in 'Code', with: <<~JS
@@ -67,7 +67,7 @@ class CreateTest < ApplicationSystemTestCase
 
   test 'css script creation' do
     stub_es(Script) do
-      user = User.first
+      user = users(:one)
       login_as(user, scope: :user)
       visit new_script_version_url(language: 'css')
       code = <<~CSS
@@ -93,7 +93,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'css script creation without meta' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url(language: 'css')
     code = <<~CSS
@@ -109,7 +109,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'library creation with meta block' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     code = <<~JS
@@ -131,7 +131,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'library creation without meta block' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     choose 'Library - a script intended to be @require-d from other scripts and not installed directly.'
@@ -148,7 +148,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'blocked email domain' do
-    user = User.first
+    user = users(:one)
     user.skip_reconfirmation!
     user.update(email: 'ich@derspamhaus.de')
     login_as(user, scope: :user)
@@ -157,7 +157,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'suspicious email domain, not confirmed requires secure login' do
-    user = User.first
+    user = users(:one)
     user.skip_reconfirmation!
     user.update(email: 'salomon@fishy.hut', confirmed_at: nil, otp_required_for_login: false)
     user.scripts.delete_all
@@ -168,7 +168,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'confirmed, disposable email' do
-    user = User.first
+    user = users(:one)
     user.update(email: 'test@example.com', confirmed_at: Time.current, disposable_email: true)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -176,7 +176,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'rate limited' do
-    user = User.find(1)
+    user = users(:one)
     user.update(created_at: Time.current, otp_required_for_login: true)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -184,7 +184,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'multilang creation' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     code = <<~JS
@@ -221,7 +221,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when secure requirements not met' do
-    user = User.first
+    user = users(:one)
     user.update!(confirmed_at: nil, otp_required_for_login: false)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -230,7 +230,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when only confirmed email secure requirement is met' do
-    user = User.first
+    user = users(:one)
     user.update!(otp_required_for_login: false)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -238,7 +238,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when only 2fa secure requirement is met' do
-    user = User.first
+    user = users(:one)
     user.update!(otp_required_for_login: true, confirmed_at: nil)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -246,7 +246,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when confirmed email and 2fa secure requirements are met' do
-    user = User.first
+    user = users(:one)
     user.update!(confirmed_at: Time.zone.now, otp_required_for_login: true)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -254,7 +254,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when only external login requirement is met' do
-    user = User.first
+    user = users(:one)
     user.update!(confirmed_at: nil, otp_required_for_login: false)
     user.identities.create!(provider: 'google', uid: '12345', syncing: false)
     login_as(user, scope: :user)
@@ -263,7 +263,7 @@ class CreateTest < ApplicationSystemTestCase
   end
 
   test 'script creation when only external login and no password requirements are met' do
-    user = User.first
+    user = users(:one)
     user.update!(confirmed_at: nil, encrypted_password: nil)
     user.identities.create!(provider: 'google', uid: '12345', syncing: false)
     login_as(user, scope: :user)

@@ -42,13 +42,13 @@ class LocalizedRequestTest < ActionDispatch::IntegrationTest
   end
 
   test 'invalid locale to non-redirect paths' do
-    get '/invalidlocale/scripts/1/code/Name.user.js'
+    get "/invalidlocale/scripts/#{scripts(:one).id}/code/Name.user.js"
     assert_response :moved_permanently
   end
 
   test 'sets url locale before authenticating the user' do
     I18n.with_locale(:ja) do
-      get '/de/scripts/1/code/Name.user.js'
+      get "/de/scripts/#{scripts(:one).id}/code/Name.user.js"
       assert_equal :de, I18n.locale
     end
   end

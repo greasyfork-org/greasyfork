@@ -2,11 +2,11 @@ require 'application_system_test_case'
 
 class AttachmentsTest < ApplicationSystemTestCase
   setup do
-    User.first.update!(otp_required_for_login: true)
+    users(:one).update!(otp_required_for_login: true)
   end
 
   test 'adding and removing attachments' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     visit new_script_version_url
     code = <<~JS

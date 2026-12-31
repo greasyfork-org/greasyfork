@@ -4,7 +4,7 @@ class UpdateTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
 
   test 'script update' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
     code = <<~JS
@@ -28,7 +28,7 @@ class UpdateTest < ApplicationSystemTestCase
   end
 
   test 'non-code update does not enqueue cache clear' do
-    script = Script.find(6)
+    script = scripts(:with_namespace)
     login_as(script.users.first, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
     fill_in 'Changelog', with: 'A change'
@@ -65,7 +65,7 @@ class UpdateTest < ApplicationSystemTestCase
   end
 
   test 'mark as adult manually' do
-    script = Script.find(1)
+    script = scripts(:one)
     user = script.users.first
     login_as(user, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
@@ -98,7 +98,7 @@ class UpdateTest < ApplicationSystemTestCase
   end
 
   test 'mark as not adult when mod did it' do
-    script = Script.find(1)
+    script = scripts(:one)
     script.update!(sensitive: true, marked_adult_by_user: User.moderators.first)
     login_as(script.users.first, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
@@ -124,7 +124,7 @@ class UpdateTest < ApplicationSystemTestCase
 
   test 'sensitive site' do
     stub_es(Script) do
-      script = Script.find(1)
+      script = scripts(:one)
       user = script.users.first
       login_as(user, scope: :user)
       visit new_script_script_version_url(script_id: script.id)

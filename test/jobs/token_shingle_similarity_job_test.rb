@@ -11,7 +11,8 @@ class TokenShingleSimilarityJobTest < ActiveJob::TestCase
 
     TokenShingleSimilarityJob.perform_now(script.id)
 
-    similarity = TokenShingleSimilarity.find_by!(script_id: script.id, other_script_id: other_script.id)
+    ids = [script.id, other_script.id].sort
+    similarity = TokenShingleSimilarity.find_by!(script_id: ids.first, other_script_id: ids.last)
     assert_in_delta 0.999, similarity.similarity.to_f
     assert_not_nil similarity.checked_at
   end
@@ -57,8 +58,10 @@ class TokenShingleSimilarityJobTest < ActiveJob::TestCase
 
     TokenShingleSimilarityJob.perform_now(script.id)
 
-    assert TokenShingleSimilarity.exists?(script_id: script.id, other_script_id: other_script.id)
-    assert_not TokenShingleSimilarity.exists?(script_id: script.id, other_script_id: stale_script.id)
+    ids = [script.id, other_script.id].sort
+    stale_ids = [script.id, stale_script.id].sort
+    assert TokenShingleSimilarity.exists?(script_id: ids.first, other_script_id: ids.last)
+    assert_not TokenShingleSimilarity.exists?(script_id: stale_ids.first, other_script_id: stale_ids.last)
   end
 
   test 'fingerprint job enqueues similarity computation after storing the fingerprint' do
@@ -95,9 +98,7 @@ class TokenShingleSimilarityJobTest < ActiveJob::TestCase
   end
 
   test 'higher-ID mode preserves results owned by lower-ID scripts' do
-    lower_script = scripts(:one)
-    script = scripts(:two)
-    higher_script = scripts(:three)
+    lower_script, script, higher_script = [scripts(:one), scripts(:two), scripts(:three)].sort_by(&:id)
     fingerprint = TokenShingleSimilarityScorer.build_fingerprint('function run(){return 1;}')
     [lower_script, script, higher_script].each do |candidate|
       CodeSimilarityFingerprint.store_fingerprint!(candidate.id, fingerprint)

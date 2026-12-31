@@ -5,7 +5,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   include ScriptImporter
 
   test 'sync' do
-    script = Script.find(7)
+    script = scripts(:url_sync_script)
     assert_equal 1, script.script_versions.length
     assert_equal :success, ScriptSyncer.sync(script)
     assert_equal 'A Test!', script.name
@@ -34,7 +34,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'unchanged' do
-    script = Script.find(8)
+    script = scripts(:url_sync_script_unchanged)
     assert_equal 1, script.script_versions.length
     assert_equal :unchanged, ScriptSyncer.sync(script)
     assert_equal '2000-01-01', script.code_updated_at.to_date.to_s
@@ -45,7 +45,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'keep old description' do
-    script = Script.find(9)
+    script = scripts(:url_sync_script_new_has_no_description)
     assert_equal 1, script.script_versions.length
     assert_equal :success, ScriptSyncer.sync(script), script.sync_error
     assert_equal Time.now.utc.to_date, script.code_updated_at.to_date.to_date
@@ -63,7 +63,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'new version invalid' do
-    script = Script.find(10)
+    script = scripts(:url_sync_script_invalid)
     assert_equal 1, script.script_versions.length
     assert_equal :failure, ScriptSyncer.sync(script)
     assert_equal '2000-01-01', script.code_updated_at.to_date.to_s
@@ -74,7 +74,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'keep old additional info' do
-    script = Script.find(7)
+    script = scripts(:url_sync_script)
     assert_equal 1, script.script_versions.length
     assert_equal 'MyText', script.script_versions.last.additional_info
     assert_equal 'MyText', script.additional_info
@@ -90,7 +90,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'long changelog' do
-    script = Script.find(7)
+    script = scripts(:url_sync_script)
     assert_equal 1, script.script_versions.length
     assert_equal :success, ScriptSyncer.sync(script, 'a' * 1000), script.sync_error
     assert_equal 'A Test!', script.name
@@ -103,7 +103,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'additional info sync' do
-    script = Script.find(14)
+    script = scripts(:synced_and_localized)
     assert script.valid?, script.errors.full_messages
     assert_equal 1, script.script_versions.length
     assert script.script_versions.first.valid?, script.script_versions.first.errors.full_messages
@@ -126,7 +126,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'synced additional info is treated as UTF-8' do
-    script = Script.find(14)
+    script = scripts(:synced_and_localized)
     assert_equal 1, script.script_versions.length
 
     en_la = script.localized_attributes_for('additional_info')
@@ -142,7 +142,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'additional info sync retain unsynced' do
-    script = Script.find(14)
+    script = scripts(:synced_and_localized)
     assert script.valid?, script.errors.full_messages
     assert_equal 1, script.script_versions.length
     assert script.script_versions.first.valid?, script.script_versions.first.errors.full_messages
@@ -171,7 +171,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'additional info change only is success' do
-    script = Script.find(14)
+    script = scripts(:synced_and_localized)
     assert script.valid?, script.errors.full_messages
     assert_equal 1, script.script_versions.length
     assert script.script_versions.first.valid?, script.script_versions.first.errors.full_messages
@@ -195,7 +195,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'keep attachments' do
-    script = Script.find(17)
+    script = scripts(:url_sync_script_with_screenshots)
     assert_equal 1, script.script_versions.length
     script.script_versions.first.attachments.attach(io: Rails.root.join('test/fixtures/files/blacklogo16.png').open, filename: 'blacklogo16.png', content_type: 'image/png')
     assert_equal 1, script.script_versions.first.attachments.length
@@ -243,7 +243,7 @@ class ScriptSyncerTest < ActiveSupport::TestCase
   end
 
   test 'sync failure does not save a partial version' do
-    script = Script.find(7)
+    script = scripts(:url_sync_script)
     original_version_count = script.script_versions.count
     original_save = script.method(:save!)
     script.define_singleton_method(:save!) { raise ActiveRecord::RecordInvalid, script }

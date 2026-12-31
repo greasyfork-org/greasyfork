@@ -2,7 +2,7 @@ require 'application_system_test_case'
 
 class BlockTest < ApplicationSystemTestCase
   test 'banned via disallowed url' do
-    user = User.find(4)
+    user = users(:junior)
     user.update!(created_at: 1.day.ago)
     login_as(user, scope: :user)
     visit new_script_version_url
@@ -26,7 +26,7 @@ class BlockTest < ApplicationSystemTestCase
   end
 
   test 'blocked with originating script' do
-    login_as(User.find(4))
+    login_as(users(:junior))
     visit new_script_version_url
     click_on "I've written a script and want to share it with others."
     code = <<~JS
@@ -92,7 +92,7 @@ class BlockTest < ApplicationSystemTestCase
   end
 
   test 'review required for disallowed text' do
-    user = User.find(4)
+    user = users(:junior)
     login_as(user, scope: :user)
     visit new_script_version_url
     click_on "I've written a script and want to share it with others."
@@ -117,7 +117,7 @@ class BlockTest < ApplicationSystemTestCase
 
   test 'review required for code' do
     stub_es(Script)
-    user = User.find(4)
+    user = users(:junior)
     user.update!(created_at: 1.day.ago)
     login_as(user, scope: :user)
     visit new_script_version_url

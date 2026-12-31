@@ -17,7 +17,7 @@ class ListTest < ApplicationSystemTestCase
 
   test 'all authors should be listed' do
     visit scripts_url
-    script = Script.find(2)
+    script = scripts(:two)
     assert_operator script.users.count, :>, 1
     within "li[data-script-id=\"#{script.id}\"]" do
       script.users.each do |user|

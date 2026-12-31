@@ -4,7 +4,7 @@ class InviteTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
 
   test 'bad invited user url' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     fill_in 'User to invite', with: 'http://google.com'
@@ -13,7 +13,7 @@ class InviteTest < ApplicationSystemTestCase
   end
 
   test "invited user url doesn't exist" do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     fill_in 'User to invite', with: 'https://greasyfork.org/users/12332232323-me'
@@ -22,7 +22,7 @@ class InviteTest < ApplicationSystemTestCase
   end
 
   test 'invited user url is already author' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit admin_script_url(script, locale: :en)
     fill_in 'User to invite', with: "https://greasyfork.org/users/#{script.users.first.id}-me"
@@ -31,9 +31,9 @@ class InviteTest < ApplicationSystemTestCase
   end
 
   test 'valid invite' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
-    user_to_invite = User.find(3)
+    user_to_invite = users(:geoff)
     visit admin_script_url(script, locale: :en)
     fill_in 'User to invite', with: "https://greasyfork.org/users/#{user_to_invite.id}-me"
     click_on 'Send invite'

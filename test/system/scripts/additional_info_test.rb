@@ -2,11 +2,11 @@ require 'application_system_test_case'
 
 class AdditionalInfoTest < ApplicationSystemTestCase
   setup do
-    User.first.update!(otp_required_for_login: true)
+    users(:one).update!(otp_required_for_login: true)
   end
 
   test 'mentions' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
     mentioned_user1 = users(:geoff)
     mentioned_user2 = users(:consumer)
@@ -45,7 +45,7 @@ class AdditionalInfoTest < ApplicationSystemTestCase
   end
 
   test 'mention retention and deletion' do
-    user = User.first
+    user = users(:one)
     login_as(user, scope: :user)
 
     visit new_script_version_url
@@ -119,7 +119,7 @@ class AdditionalInfoTest < ApplicationSystemTestCase
   end
 
   test 'changing just additional info reindexes' do
-    script = Script.find(11)
+    script = scripts(:previous_with_description)
     login_as(script.users.first, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
     fill_in 'Additional info', with: 'New, different content'
@@ -132,7 +132,7 @@ class AdditionalInfoTest < ApplicationSystemTestCase
   end
 
   test 'relative links in imported markdown are relative to sync source' do
-    script = Script.find(1)
+    script = scripts(:one)
     ai = script.localized_additional_infos.first
     ai.update!(attribute_value: '[Relative link](/mylink)', value_markup: 'markdown')
     visit script_url(script, locale: :en)
@@ -144,7 +144,7 @@ class AdditionalInfoTest < ApplicationSystemTestCase
   end
 
   test 'anchor-only links in imported markdown are left alone' do
-    script = Script.find(1)
+    script = scripts(:one)
     ai = script.localized_additional_infos.first
     ai.update!(attribute_value: '[Anchor link](#top)', value_markup: 'markdown')
     visit script_url(script, locale: :en)

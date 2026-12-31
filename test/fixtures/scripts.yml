@@ -1,41 +1,34 @@
 one:
-  id: 1
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 two:
-  id: 2
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 three:
-  id: 3
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 script_with_generated_version:
-  id: 4
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 script_with_explicit_version:
-  id: 5
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 with_namespace:
-  id: 6
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 url_sync_script:
-  id: 7
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -54,7 +47,6 @@ url_sync_script:
   version: 1
 
 url_sync_script_unchanged:
-  id: 8
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -73,7 +65,6 @@ url_sync_script_unchanged:
   version: 1
 
 url_sync_script_new_has_no_description:
-  id: 9
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -91,7 +82,6 @@ url_sync_script_new_has_no_description:
   version: 1
 
 url_sync_script_invalid:
-  id: 10
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -104,25 +94,21 @@ url_sync_script_invalid:
   version: 1
 
 previous_with_description:
-  id: 11
   default_name: A Test!
   code_updated_at: 2000-01-01
   version: 1
 
 meta_not_at_top:
-  id: 12
   default_name: A Test!
   code_updated_at: 2000-01-01
   version: 1
 
 previous_with_name_and_description:
-  id: 13
   default_name: A Test!
   code_updated_at: 2000-01-01
   version: 1
 
 synced_and_localized:
-  id: 14
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -141,7 +127,6 @@ synced_and_localized:
   version: 1
 
 http_sync:
-  id: 15
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -149,13 +134,11 @@ http_sync:
   version: 1
 
 http_ai_sync:
-  id: 16
   default_name: A Test!
   code_updated_at: 2000-01-01
   version: 1
 
 url_sync_script_with_screenshots:
-  id: 17
   default_name: A Test!
   code_updated_at: 2000-01-01
   sync_type: manual
@@ -174,15 +157,13 @@ url_sync_script_with_screenshots:
   version: 1
 
 webhook_sync:
-  id: 18
   default_name: A Test!
   code_updated_at: 2000-01-01
   version: 1
-  locale_id: 1
+  locale: english
   sync_identifier: https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js
 
 library:
-  id: 19
   default_name: jQuery
   script_type: 3
   code_updated_at: 2000-01-01
@@ -192,25 +173,21 @@ library:
     var bar = 3;
 
 derivative_with_same_name:
-  id: 20
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 copy_origin:
-  id: 21
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 antifeatures:
-  id: 22
   default_name: A Test with antifeatures!
   code_updated_at: 2014-01-01
   version: 1
 
 style:
-  id: 23
   default_name: CSS test
   code_updated_at: 2014-01-01
   version: 1
@@ -232,7 +209,6 @@ style:
     }
 
 style_antifeatures:
-  id: 24
   default_name: CSS test with antifeatures!
   code_updated_at: 2014-01-01
   version: 1
@@ -240,13 +216,11 @@ style_antifeatures:
   css_convertible_to_js: true
 
 example_com_application:
-  id: 25
   default_name: A Test!
   code_updated_at: 2014-01-01
   version: 1
 
 library_with_partial_meta:
-  id: 26
   default_name: Bangumi BBCode to HTML
   script_type: 3
   code_updated_at: 2000-01-01
@@ -265,7 +239,6 @@ library_with_partial_meta:
     var bar = 'b';
 
 unlisted:
-  id: 27
   default_name: Unlisted script
   code_updated_at: 2014-01-01
   version: 1

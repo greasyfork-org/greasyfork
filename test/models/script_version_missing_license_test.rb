@@ -19,7 +19,7 @@ class ScriptVersionMissingLicenseTest < ActiveSupport::TestCase
     sv.version = '123'
     script = Script.new
     sv.script = script
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv.rewritten_code = sv.calculate_rewritten_code
     assert_not sv.valid?
     assert_equal ['warning-license_missing'], sv.errors.full_messages
@@ -35,7 +35,7 @@ class ScriptVersionMissingLicenseTest < ActiveSupport::TestCase
     sv = ScriptVersion.new
     sv.code = CODE_WITHOUT_LICENSE
     sv.version = '123'
-    sv.script = Script.find(1)
+    sv.script = scripts(:one)
     sv.rewritten_code = sv.calculate_rewritten_code
     assert_not sv.valid?
     assert_equal ['warning-license_missing'], sv.errors.full_messages
@@ -49,7 +49,7 @@ class ScriptVersionMissingLicenseTest < ActiveSupport::TestCase
     sv = ScriptVersion.new
     sv.code = CODE_WITHOUT_LICENSE
     sv.version = '123'
-    sv.script = Script.find(1)
+    sv.script = scripts(:one)
     sv.script.missing_license_warned = true
     sv.rewritten_code = sv.calculate_rewritten_code
     assert sv.valid?, sv.errors.full_messages

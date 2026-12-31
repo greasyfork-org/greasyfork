@@ -212,13 +212,13 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webook_no_secret_match
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, secret: 'abc123')
     assert_equal '403', response.code
   end
 
   def test_webhook_unsupported_event
-    user = User.find(1)
+    user = users(:one)
     body = '{"object_kind":"tag_push","event_name":"tag_push","before":"0000000000000000000000000000000000000000","after":"1489b5cc37a6bf1f28c33cf25bf2d2dd2965d56d","ref":"refs/tags/v1.0.0","checkout_sha":"1489b5cc37a6bf1f28c33cf25bf2d2dd2965d56d","project":{"id":9515242,"git_http_url":"https://gitlab.com/jason.barnabe/glwebhookstest.git"},"repository":{"git_http_url":"https://gitlab.com/jason.barnabe/glwebhookstest.git"}}'
     post user_webhook_url(user_id: user.id),
          headers: { 'Content-Type' => 'application/json', 'X-Gitlab-Event' => 'Tag Push Hook', 'X-Gitlab-Token' => user.webhook_secret },
@@ -228,7 +228,7 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
 
   def test_webhook_release_delete
     body = RELEASE_BODY.sub('"action": "create"', '"action": "delete"')
-    user = User.find(1)
+    user = users(:one)
     post user_webhook_url(user_id: user.id),
          headers: { 'Content-Type' => 'application/json', 'X-Gitlab-Event' => 'Release Hook', 'X-Gitlab-Token' => user.webhook_secret },
          params: body
@@ -237,7 +237,7 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
   end
 
   def test_webook_no_script_match
-    user = User.find(1)
+    user = users(:one)
     Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js').update!(sync_identifier: nil)
     push_webhook_request(user)
     assert_equal '200', response.code
@@ -246,7 +246,7 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
 
   def test_webhook_push_with_no_commits
     body = '{"object_kind":"push","ref":"refs/heads/master","before":"0000000000000000000000000000000000000000","after":"1489b5cc37a6bf1f28c33cf25bf2d2dd2965d56d","commits":[],"project":{"id":9515242,"git_http_url":"https://gitlab.com/jason.barnabe/glwebhookstest.git"},"repository":{"git_http_url":"https://gitlab.com/jason.barnabe/glwebhookstest.git"}}'
-    push_webhook_request(User.find(1), body:)
+    push_webhook_request(users(:one), body:)
     assert_equal '200', response.code
   end
 
@@ -254,20 +254,20 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://gitlab.com/jason.barnabe/glwebhookstest/raw/master/test.user.js')
     Git.expects(:get_contents).with('https://gitlab.com/jason.barnabe/glwebhookstest.git', { 'test.user.js' => '1489b5cc37a6bf1f28c33cf25bf2d2dd2965d56d' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_release
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://gitlab.com/jason.barnabe/glwebhookstest/raw/master/test.user.js')
     Git.expects(:get_contents).with('https://gitlab.com/jason.barnabe/glwebhookstest.git', { 'test.user.js' => 'v0.0.1' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     release_webhook_request(user)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   def test_webhook_to_private_url
@@ -276,10 +276,10 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://gitlab.com/api/v4/projects/456789/repository/files/script.user.js/raw?ref=main&private_token=glpat-XXXX')
     ScriptImporter::BaseScriptImporter.expects(:download).with(script.sync_identifier).returns(script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, body: json)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   # A private repo's sync URL must use the API, which only serves a URL-encoded
@@ -290,10 +290,10 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://gitlab.com/api/v4/projects/456789/repository/files/scripts%2Fscript.user.js/raw?ref=main&private_token=glpat-XXXX')
     ScriptImporter::BaseScriptImporter.expects(:download).with(script.sync_identifier).returns(script.newest_saved_script_version.rewritten_code)
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, body: json)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-mb-funkey-illustrated-records-15'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
   # Additional info has its own sync identifier, and a changed file can match only
@@ -301,17 +301,17 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
   def test_webhook_to_private_url_additional_info
     json = PRIVATE_PUSH_BODY.sub('"script.user.js"', '"script.md"')
 
-    script = Script.find(18)
+    script = scripts(:webhook_sync)
     additional_info = LocalizedScriptAttribute.create!(
       script:, attribute_key: 'additional_info', attribute_value: 'Old text', attribute_default: true,
-      locale_id: 1, value_markup: 'markdown',
+      locale: locales(:english), value_markup: 'markdown',
       sync_identifier: 'https://gitlab.com/api/v4/projects/456789/repository/files/script.md/raw?ref=main&private_token=glpat-XXXX'
     )
     ScriptImporter::BaseScriptImporter.expects(:download).with(additional_info.sync_identifier).returns('New text')
-    user = User.find(1)
+    user = users(:one)
     push_webhook_request(user, body: json)
     assert_equal '200', response.code
-    assert_equal({ 'updated_scripts' => ['https://greasyfork.org/en/scripts/18-a-test'], 'updated_failed' => [] }, response.parsed_body)
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
     assert_equal 'New text', additional_info.reload.attribute_value
   end
 end

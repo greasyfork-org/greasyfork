@@ -1,16 +1,15 @@
 script_discussion:
-  script_id: 1
-  poster_id: 3
+  script: one
+  poster: geoff
   rating: 0
   discussion_category: script-discussions
   stat_last_reply_date: <%= Time.now %>
   stat_first_comment: script_comment
-  locale_id: 1
-
+  locale: english
 non_script_discussion:
   title: discussing something
-  poster_id: 1
+  poster: one
   discussion_category: greasyfork
   stat_last_reply_date: <%= Time.now %>
   stat_first_comment: non_script_comment
-  locale_id: 1
+  locale: english

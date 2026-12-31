@@ -23,7 +23,7 @@ class ScriptVersionInvalidMatchTest < ActiveSupport::TestCase
     sv.version = '123'
     script = Script.new(language: :css)
     sv.script = script
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv.rewritten_code = sv.calculate_rewritten_code
     assert_not sv.valid?
     assert_equal ['Invalid matches used: url(*://juejin.cn/book/*/section/*)'], sv.errors.full_messages
@@ -51,7 +51,7 @@ class ScriptVersionInvalidMatchTest < ActiveSupport::TestCase
     sv.version = '123'
     script = Script.new(language: :css)
     sv.script = script
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv.rewritten_code = sv.calculate_rewritten_code
     assert sv.valid?
   end

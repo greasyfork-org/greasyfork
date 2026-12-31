@@ -352,9 +352,7 @@ class TokenShingleSimilarityScorerTest < ActiveSupport::TestCase
   end
 
   test 'similarities can restrict candidates to higher script IDs' do
-    lower_script = scripts(:one)
-    base_script = scripts(:two)
-    higher_script = scripts(:three)
+    lower_script, base_script, higher_script = [scripts(:one), scripts(:two), scripts(:three)].sort_by(&:id)
     fingerprint = TokenShingleSimilarityScorer.build_fingerprint('function run(){return 1;}')
     [lower_script, base_script, higher_script].each do |script|
       CodeSimilarityFingerprint.store_fingerprint!(script.id, fingerprint)

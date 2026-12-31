@@ -4,7 +4,7 @@ class ScriptWarningsTest < ApplicationSystemTestCase
   include ActiveJob::TestHelper
 
   test 'does not start with meta' do
-    script = Script.find(1)
+    script = scripts(:one)
     login_as(script.users.first, scope: :user)
     visit new_script_script_version_url(script_id: script.id)
     code = <<~JS

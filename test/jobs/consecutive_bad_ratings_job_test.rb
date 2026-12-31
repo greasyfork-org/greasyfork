@@ -12,7 +12,7 @@ class ConsecutiveBadRatingsJobTest < ActiveSupport::TestCase
 
   test 'date is added if it applies' do
     script = Script.first
-    Script.any_instance.expects(:consecutive_bad_ratings?).returns(true)
+    Script.any_instance.stubs(:consecutive_bad_ratings?).returns(true)
     ConsecutiveBadRatingsJob.any_instance.expects(:scripts_with_discussions).returns([script.id])
     assert_difference -> { Notification.count } => 1 do
       ConsecutiveBadRatingsJob.perform_inline
@@ -24,7 +24,7 @@ class ConsecutiveBadRatingsJobTest < ActiveSupport::TestCase
   test 'script is not deleted prior to the grace period' do
     script = Script.first
     script.update(consecutive_bad_ratings_at: 1.week.ago)
-    Script.any_instance.expects(:consecutive_bad_ratings?).returns(true)
+    Script.any_instance.stubs(:consecutive_bad_ratings?).returns(true)
     ConsecutiveBadRatingsJob.perform_inline
     assert_not script.reload.deleted?
   end
@@ -32,7 +32,7 @@ class ConsecutiveBadRatingsJobTest < ActiveSupport::TestCase
   test 'script is deleted past the grace period' do
     script = Script.first
     script.update(consecutive_bad_ratings_at: 2.weeks.ago - 1.second)
-    Script.any_instance.expects(:consecutive_bad_ratings?).returns(true)
+    Script.any_instance.stubs(:consecutive_bad_ratings?).returns(true)
     ConsecutiveBadRatingsJob.perform_inline
     assert script.reload.deleted?
   end

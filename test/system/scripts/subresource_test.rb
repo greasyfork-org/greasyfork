@@ -3,7 +3,7 @@ require 'application_system_test_case'
 module Scripts
   class SubresourceTest < ApplicationSystemTestCase
     test 'bad subresource' do
-      script = Script.find(2)
+      script = scripts(:two)
       subresource = Subresource.create!(url: 'https://example.com/test.js', last_success_at: Time.zone.now)
       ScriptSubresourceUsage.create!(script:, subresource:, algorithm: 'sha256', encoding: 'hex', integrity_hash: 'a')
       subresource.subresource_integrity_hashes.create!(algorithm: 'sha256', encoding: 'hex', integrity_hash: 'b')
@@ -15,7 +15,7 @@ module Scripts
     end
 
     test 'good subresource' do
-      script = Script.find(2)
+      script = scripts(:two)
       subresource = Subresource.create!(url: 'https://example.com/test.js', last_success_at: Time.zone.now)
       ScriptSubresourceUsage.create!(script:, subresource:, algorithm: 'sha256', encoding: 'hex', integrity_hash: 'a')
       subresource.subresource_integrity_hashes.create!(algorithm: 'sha256', encoding: 'hex', integrity_hash: 'a')
@@ -27,7 +27,7 @@ module Scripts
     end
 
     test 'no subresource' do
-      script = Script.find(2)
+      script = scripts(:two)
       login_as(script.users.first)
       visit script_path(script, locale: :en)
       assert_no_content 'This script uses an incorrect subresource integrity hash'

@@ -16,7 +16,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
     sv = ScriptVersion.new
     sv.code = js
     sv.version = '123'
-    sv.script = Script.find(1)
+    sv.script = scripts(:one)
     sv.rewritten_code = sv.calculate_rewritten_code
     sv.save!
     expected_js = <<~JS
@@ -38,7 +38,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
       foo.baz();
     JS
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = js
@@ -47,7 +47,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'calculate rewritten meta not at top' do
-    script = Script.find(12)
+    script = scripts(:meta_not_at_top)
     expected_js = <<~JS
       /* License info is here */
       // ==UserScript==
@@ -84,7 +84,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   test 'syntax errors in code' do
     script = valid_script
     script.authors.clear
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     script_version = script.script_versions.first
     script_version.code = <<~JS
       // ==UserScript==
@@ -104,7 +104,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   test 'JSON is not valid' do
     script = valid_script
     script.authors.clear
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     script_version = script.script_versions.first
     script_version.code = <<~JS
       {
@@ -123,7 +123,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
     JS
     sv = ScriptVersion.new
     sv.code = js
-    script = Script.find(13)
+    script = scripts(:previous_with_name_and_description)
     script.script_type = 3
     sv.script = script
     sv.calculate_all(script.description)
@@ -134,7 +134,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   test 'non-code is invalid for libraries' do
     sv = ScriptVersion.new
     sv.code = 'this is just words and not script'
-    script = Script.find(13)
+    script = scripts(:previous_with_name_and_description)
     script.script_type = 3
     sv.script = script
     sv.calculate_all(script.description)
@@ -143,7 +143,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code with changing version' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = <<~JS
@@ -164,7 +164,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code without changing version' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = <<~JS
@@ -185,7 +185,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code without changing version with override' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = <<~JS
@@ -207,7 +207,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code without changing version with be_lenient' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = <<~JS
@@ -229,7 +229,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
 
   test 'missing version' do
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     # valid with the version
@@ -262,7 +262,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
 
   test 'add missing version' do
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     # valid with the version
@@ -297,7 +297,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code without version previous had generated version' do
-    script = Script.find(4)
+    script = scripts(:script_with_generated_version)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     old_version = script.script_versions.first.version
     sv = ScriptVersion.new
@@ -319,7 +319,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update code without version previous had explicit version' do
-    script = Script.find(5)
+    script = scripts(:script_with_explicit_version)
     assert(script.valid?) && (script.script_versions.length == 1) && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = <<~JS
@@ -340,7 +340,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
 
   test 'missing namespace' do
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     # valid with the namespace
@@ -374,7 +374,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
 
   test 'add missing namespace' do
     script = Script.new
-    script.authors.build(user: User.find(1))
+    script.authors.build(user: users(:one))
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -398,7 +398,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
       // @version 1.1
       // @include *
       // @license MIT
-      // @namespace http://localhost/users/1
+      // @namespace http://localhost/users/#{users(:one).id}
       // ==/UserScript==
       var foo = 2;
     JS
@@ -407,7 +407,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'add missing namespace based on previous version' do
-    script = Script.find(6)
+    script = scripts(:with_namespace)
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -437,7 +437,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'retain namespace' do
-    script = Script.find(6)
+    script = scripts(:with_namespace)
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -468,7 +468,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'change namespace' do
-    script = Script.find(6)
+    script = scripts(:with_namespace)
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -487,7 +487,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'change namespace with override' do
-    script = Script.find(6)
+    script = scripts(:with_namespace)
     sv = ScriptVersion.new
     sv.script = script
     sv.code = <<~JS
@@ -551,7 +551,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
     JS
     sv = ScriptVersion.new
     sv.code = js
-    script = Script.find(11)
+    script = scripts(:previous_with_description)
     sv.script = script
     sv.calculate_all(script.description)
     script.apply_from_script_version(sv)
@@ -572,7 +572,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
     JS
     sv = ScriptVersion.new
     sv.code = js
-    script = Script.find(13)
+    script = scripts(:previous_with_name_and_description)
     sv.script = script
     sv.calculate_all(script.description)
     script.apply_from_script_version(sv)
@@ -593,7 +593,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
     JS
     sv = ScriptVersion.new
     sv.code = js
-    script = Script.find(13)
+    script = scripts(:previous_with_name_and_description)
     script.script_type = 3
     sv.script = script
     sv.calculate_all(script.description)
@@ -603,7 +603,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'linebreak only update code without changing version' do
-    script = Script.find(3)
+    script = scripts(:three)
     assert script.valid? && script.script_versions.length == 1 && script.script_versions.first.valid?
     sv = ScriptVersion.new
     sv.code = script.script_versions.first.code.gsub("\n", "\r\n")
@@ -909,7 +909,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'update retain additional info sync' do
-    script = Script.find(14)
+    script = scripts(:synced_and_localized)
     assert script.valid?, script.errors.full_messages
     assert_equal 1, script.script_versions.length
     assert script.script_versions.first.valid?, script.script_versions.first.errors.full_messages
@@ -991,7 +991,7 @@ class ScriptVersionTest < ActiveSupport::TestCase
   end
 
   test 'creation resets consecutive bad reviews' do
-    script = Script.find(3)
+    script = scripts(:three)
     script.update(consecutive_bad_ratings_at: Time.current)
     assert script.valid? && script.script_versions.length == 1 && script.script_versions.first.valid?
     sv = ScriptVersion.new
