@@ -3,6 +3,7 @@
 <% feedback_link = feedback_script_path(script, anchor: 'post-discussion') %>
 <div id="script-feedback-suggestion">
   <% report_script_path = new_report_path(item_class: 'script', item_id: script.id) %>
+  <%= script_ai_explanation_link(script, script_version) %>
   <% if script.support_url %>
     <% if script.support_url.start_with?('mailto') %>
       <%= it('scripts.support_email_feedback_or_report', report_link: It.link(report_script_path, rel: :nofollow), feedback_link: It.link(feedback_link, rel: :nofollow), support_url: It.link(script.support_url, rel: :nofollow)) %>
@@ -12,6 +13,5 @@
   <% else %>
     <%= it('scripts.feedback_or_report', report_link: It.link(report_script_path, rel: :nofollow), feedback_link: It.link(feedback_link, rel: :nofollow)) %>
   <% end %>
-  <%= script_ai_explanation_link(script, script_version) %>
   <%= render partial: 'scripts/contribution', locals: { script: script } %>
 </div>

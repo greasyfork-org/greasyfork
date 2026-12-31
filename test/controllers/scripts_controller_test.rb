@@ -151,6 +151,7 @@ class ScriptsControllerTest < ActionDispatch::IntegrationTest
       links = response.parsed_body.css('a.ai-explanation-link')
       assert_equal ['✨ Explain code.'], links.map(&:text)
       assert_select '#script-feedback-suggestion a.ai-explanation-link'
+      assert_equal '✨ Explain code.', response.parsed_body.at_css('#script-feedback-suggestion a').text
       assert_select '#ai-explanation-warning'
       assert_select '#ai-explanation-warning-title', text: 'Before using AI'
       assert_select '#ai-explanation-warning', text: /AI-generated explanations may be inaccurate or incomplete/
