@@ -6,7 +6,7 @@ gem 'active_storage_validations'
 gem 'akismet'
 gem 'aws-sdk-s3', require: false
 gem 'bootsnap'
-gem 'commonmarker', '~> 3.0.1'
+gem 'commonmarker', '~> 3.0'
 gem 'csv'
 gem 'daemons'
 gem 'detect_language'
