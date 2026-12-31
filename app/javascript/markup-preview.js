@@ -45,8 +45,8 @@ window.markupPreview = function(p) {
     xhr.onerror = function() {
       displayResult(previewable, xhr.status);
     }
-    let commonmarker = new URLSearchParams(window.location.search).get("commonmarker") === "1";
-    xhr.open("POST", "/preview-markup" + (commonmarker ? "?commonmarker=1" : ""));
+    let redcarpet = new URLSearchParams(window.location.search).get("commonmarker") === "0";
+    xhr.open("POST", "/preview-markup" + (redcarpet ? "?commonmarker=0" : ""));
     let params = new FormData();
     params.append("text", getTextElement(previewable).value);
     params.append("markup", selectedMarkup);

@@ -41,15 +41,15 @@ module Conversations
       assert_content '1 2 3 4'
     end
 
-    test 'non-moderator preview keeps the commonmarker parameter' do
+    test 'non-moderator preview keeps the redcarpet parameter' do
       user = users(:geoff)
       user.update!(preferred_markup: 'markdown')
       login_as(user, scope: :user)
 
-      visit new_user_conversation_url(user, locale: :en, commonmarker: '1')
+      visit new_user_conversation_url(user, locale: :en, commonmarker: '0')
       fill_in 'Message', with: '~old~'
       find('.preview-tab').click
-      assert_selector '.preview-results del', text: 'old'
+      assert_selector '.preview-results', text: '~old~'
     end
   end
 end
