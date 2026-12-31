@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <%= vite_client_tag %>
   <%= vite_javascript_tag 'application' %>
+  <script defer src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js?lang=css"></script>
   <% if @caching_request %>
     <%= PageCache::CSRF_META_TAGS %>
   <% else %>

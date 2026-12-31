@@ -194,7 +194,7 @@ module UserTextHelper
     msc[:css] = { properties: %w[border background-color color text-align] }
     msc[:protocols] = msc[:protocols].merge('img' => { 'src' => ['https'] }, 'video' => { 'src' => ['https'] })
     msc[:remove_contents] = %w[script style]
-    msc[:add_attributes] = msc[:add_attributes].merge('video' => { 'controls' => 'controls' })
+    msc[:add_attributes] = msc[:add_attributes].merge('video' => { 'controls' => 'controls' }, 'pre' => { 'class' => 'prettyprint' })
 
     yes_follow = lambda do |env|
       follow_domains = ['mozillazine.org', 'mozilla.org', 'mozilla.com', 'mozdev.org', 'photobucket.com', 'facebook.com', 'chrome.google.com', 'github.com', 'greasyfork.org', 'openuserjs.org']

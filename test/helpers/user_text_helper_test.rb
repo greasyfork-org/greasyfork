@@ -70,6 +70,18 @@ class UserTextHelperTest < ActionView::TestCase
     assert_equal("<p>p1</p>\n", format_user_text(text, 'markdown'))
   end
 
+  test 'format_user_text adds syntax highlighting to code blocks' do
+    rendered = format_user_text("```js\nconst answer = 42;\n```", 'markdown')
+
+    assert_includes rendered, '<pre class="prettyprint"><code>const answer = 42;'
+  end
+
+  test 'format_user_text adds syntax highlighting to HTML preformatted blocks' do
+    rendered = format_user_text('<pre><code>const answer = 42;</code></pre>', 'html')
+
+    assert_includes rendered, '<pre class="prettyprint"><code>const answer = 42;</code></pre>'
+  end
+
   test 'format_user_text html paragraphs' do
     text = "p1\n\np2"
     assert_equal('<p>p1<br><br>p2</p>', format_user_text(text, 'html'))
@@ -223,7 +235,7 @@ class UserTextHelperTest < ActionView::TestCase
 
   test 'commonmarker does not rewrite possible headings in code, HTML, or list continuations' do
     ["```\n#heading\n```", "~~~\n#heading\n~~~"].each do |text|
-      assert_equal "<pre><code>#heading\n</code></pre>\n", format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
+      assert_equal "<pre class=\"prettyprint\"><code>#heading\n</code></pre>\n", format_user_text(text, 'markdown', markdown_renderer: :commonmarker)
     end
     assert_includes format_user_text("<div>\n\n#heading\n\n</div>", 'markdown', markdown_renderer: :commonmarker), '<p>#heading</p>'
     assert_includes format_user_text("- item\n#heading", 'markdown', markdown_renderer: :commonmarker), "<li>item\n#heading</li>"

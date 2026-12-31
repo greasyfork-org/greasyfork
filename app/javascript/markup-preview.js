@@ -59,6 +59,7 @@ window.markupPreview = function(p) {
     let textElement = getTextElement(previewable);
     let resultElement = getResultElement(previewable);
     resultElement.innerHTML = text;
+    window.PR?.prettyPrint(null, resultElement);
     // Need both not display: none to be able to their heights
     resultElement.style.display = "block";
     textElement.style.display = 'block'
