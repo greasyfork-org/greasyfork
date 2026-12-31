@@ -1,0 +1,12 @@
+<h1>Add Sensitive Site</h1>
+
+<%= render partial: 'shared/errors', locals: { resource: @sensitive_site } %>
+
+<%= form_with(model: [:admin, @sensitive_site]) do |f| %>
+  <div class="form-control">
+    <%= f.label :domain %>
+    <%= f.text_field :domain, required: true, maxlength: 150, placeholder: 'example.com' %>
+  </div>
+
+  <%= f.submit 'Add' %>
+<% end %>

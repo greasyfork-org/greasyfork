@@ -1,0 +1,26 @@
+<h1>Sensitive Sites</h1>
+
+<p>Scripts for these domains are marked as adult content.</p>
+
+<p><%= link_to 'Add new', new_admin_sensitive_site_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Domain</th>
+      <th>Unmarked scripts</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @sensitive_sites.each do |sensitive_site| %>
+      <tr>
+        <td><%= link_to sensitive_site.domain, "https://#{sensitive_site.domain}", target: '_blank', rel: 'noopener noreferrer' %></td>
+        <td style="text-align: right"><%= link_to @unmarked_counts.fetch(sensitive_site.domain, 0), admin_sensitive_site_path(sensitive_site) %></td>
+        <td>
+          <%= link_to 'Delete', admin_sensitive_site_path(sensitive_site), data: { turbo: true, turbo_method: :delete, turbo_confirm: "Delete #{sensitive_site.domain}? Scripts already marked as adult content will stay marked." } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

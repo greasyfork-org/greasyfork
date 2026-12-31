@@ -1,0 +1,36 @@
+<h1><%= link_to @sensitive_site.domain, "https://#{@sensitive_site.domain}", target: '_blank', rel: 'noopener noreferrer' %></h1>
+
+<p><%= link_to 'All sensitive sites', admin_sensitive_sites_path %></p>
+
+<h2>Scripts not marked as adult content</h2>
+
+<% if @scripts.empty? %>
+  <p>All scripts for this site are marked as adult content.</p>
+<% else %>
+  <%= form_with(url: mark_sensitive_admin_sensitive_site_path(@sensitive_site)) do |f| %>
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" data-select-all="script_ids[]" aria-label="Select all"></th>
+          <th>Script</th>
+          <th>Authors</th>
+          <th>Daily installs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @scripts.each do |script| %>
+          <tr>
+            <td><%= check_box_tag 'script_ids[]', script.id, false, id: "script_#{script.id}" %></td>
+            <td><%= link_to script.name(request_locale), script_path(script) %></td>
+            <td><%= safe_join(script.users.map { |user| link_to(user.name, user_path(user)) }, ', ') %></td>
+            <td style="text-align: right"><%= script.daily_installs %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <%= f.submit 'Mark selected as adult content' %>
+  <% end %>
+
+  <%= render_pagination %>
+<% end %>
