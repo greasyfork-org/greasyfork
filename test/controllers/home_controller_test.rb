@@ -15,41 +15,41 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '404 Not Found'
   end
 
-  test 'any user can enable commonmarker for markup previews with the URL parameter' do
+  test 'any user gets commonmarker for markup previews by default and can select redcarpet with the URL parameter' do
     get help_allowed_markup_path(locale: :en)
     token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
-    post preview_markup_path(locale: :en, commonmarker: '1'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
+    post preview_markup_path(locale: :en), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
     assert_includes response.body, '<del>old</del>'
 
     sign_in users(:one)
     get help_allowed_markup_path(locale: :en)
     token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
-    post preview_markup_path(locale: :en, commonmarker: '1'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
+    post preview_markup_path(locale: :en), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
     assert_includes response.body, '<del>old</del>'
 
     sign_out users(:one)
     sign_in users(:mod)
     get help_allowed_markup_path(locale: :en)
     token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
-    post preview_markup_path(locale: :en), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
+    post preview_markup_path(locale: :en, commonmarker: '0'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
     assert_includes response.body, '~old~'
 
-    post preview_markup_path(locale: :en, commonmarker: '1'), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
+    post preview_markup_path(locale: :en), params: { text: '~old~', markup: 'markdown', authenticity_token: token }
     assert_includes response.body, '<del>old</del>'
   end
 
-  test 'any user can enable commonmarker for rendered profiles with the URL parameter' do
+  test 'rendered profiles use commonmarker by default and redcarpet with the URL parameter' do
     user = users(:one)
     user.update!(profile: '~old~', profile_markup: 'markdown')
 
     get user_path(user, locale: :en)
-    assert_includes response.body, '~old~'
-
-    get user_path(user, locale: :en, commonmarker: '1')
     assert_includes response.body, '<del>old</del>'
 
+    get user_path(user, locale: :en, commonmarker: '0')
+    assert_includes response.body, '~old~'
+
     sign_in users(:consumer)
-    get user_path(user, locale: :en, commonmarker: '1')
+    get user_path(user, locale: :en)
     assert_includes response.body, '<del>old</del>'
   end
 end

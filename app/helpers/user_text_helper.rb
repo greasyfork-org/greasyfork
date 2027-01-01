@@ -91,7 +91,7 @@ module UserTextHelper
     Sanitize.fragment(format_user_text(text, markup_type), Sanitize::Config::RESTRICTED).html_safe
   end
 
-  def detect_possible_mentions(text, markup_type, markdown_renderer: :redcarpet)
+  def detect_possible_mentions(text, markup_type, markdown_renderer: nil)
     return [] unless %w[html markdown].include?(markup_type)
     return [] if text.blank?
 
@@ -99,7 +99,7 @@ module UserTextHelper
     sanitize_config = (markup_type == 'html') ? html_sanitize_config : markdown_sanitize_config
     add_detect_mention_transformer(sanitize_config, mentions)
 
-    text = render_markdown(text, markdown_renderer) if markup_type == 'markdown'
+    text = render_markdown(text, markdown_renderer || markdown_renderer_for_request) if markup_type == 'markdown'
     Sanitize.clean(text, sanitize_config).html_safe
 
     mentions
@@ -392,7 +392,7 @@ module UserTextHelper
 
   def markdown_renderer_for_request
     request_controller = is_a?(ActionController::Base) ? self : (controller if respond_to?(:controller))
-    return :redcarpet unless request_controller.is_a?(ActionController::Base) && request_controller.request && request_controller.params[:commonmarker] == '1'
+    return :redcarpet if request_controller.is_a?(ActionController::Base) && request_controller.request && request_controller.params[:commonmarker] == '0'
 
     :commonmarker
   end

@@ -62,7 +62,7 @@ class UserTextHelperTest < ActionView::TestCase
 
   test 'format_user_text markdown paragraphs' do
     text = "p1\n\np2"
-    assert_equal("<p>p1</p>\n\n<p>p2</p>\n", format_user_text(text, 'markdown'))
+    assert_equal("<p>p1</p>\n<p>p2</p>\n", format_user_text(text, 'markdown'))
   end
 
   test 'format_user_text markdown single line uses a paragraph' do
@@ -241,8 +241,8 @@ class UserTextHelperTest < ActionView::TestCase
     assert_includes format_user_text("- item\n#heading", 'markdown', markdown_renderer: :commonmarker), "<li>item\n#heading</li>"
   end
 
-  test 'mailer views use the default Markdown renderer' do
-    assert_equal "<p>~old~</p>\n", ForumMailer.new.view_context.format_user_text('~old~', 'markdown')
+  test 'mailer views use Commonmarker as the default Markdown renderer' do
+    assert_equal "<p><del>old</del></p>\n", ForumMailer.new.view_context.format_user_text('~old~', 'markdown')
   end
 
   def request_locale
