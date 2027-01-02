@@ -35,14 +35,16 @@ class Gitlab
       project_id = params[:project][:id]
 
       sync_identifiers = Script.where('sync_identifier LIKE ?', "#{Script.sanitize_sql_like(repo_url)}%").pluck(:sync_identifier)
-      sync_identifiers.map { |file| file_from_root_for_url(file, repo_url) }.index_with { |file| { messages: [release_name], urls: urls_for_ref(repo_url, ref, file, project_id) + urls_for_ref(repo_url, default_branch, file, project_id), ref: } }
+      sync_identifiers.map { |url| WebhookFilePath.from_url(file_from_root_for_url(url, repo_url)) }.index_with { |file| { messages: [release_name], urls: urls_for_ref(repo_url, ref, file, project_id) + urls_for_ref(repo_url, default_branch, file, project_id), ref: } }
     end
 
     def urls_for_ref(repo_url, ref, file, project_id)
       branch = ref.split('/').last
+      raw_urls = WebhookFilePath.url_forms(file).flat_map do |path|
+        ["#{repo_url}/raw/#{branch}/#{path}", "#{repo_url}/-/raw/#{branch}/#{path}"]
+      end
       [
-        "#{repo_url}/raw/#{branch}/#{file}",
-        "#{repo_url}/-/raw/#{branch}/#{file}",
+        *raw_urls,
         { prefix: "https://gitlab.com/api/v4/projects/#{project_id}/repository/files/#{file}/raw?ref=#{branch}" },
         # The files API only serves a URL-encoded path, so anything in a
         # subdirectory is stored with %2F separators and won't match the form above.

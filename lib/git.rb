@@ -40,10 +40,11 @@ class Git
           Rails.logger.warn("Blank commit provided for repo #{repo_url}")
           next
         end
-        files, stderr, status = Open3.capture3(GIT_PATH, 'diff-tree', '--no-commit-id', '--name-only', '-r', commit, chdir: directory)
+        # Without -z, git puts non-ASCII names in quotes and escapes them. With it, names that aren't UTF-8 come out raw.
+        files, stderr, status = Open3.capture3(GIT_PATH, 'diff-tree', '--no-commit-id', '--name-only', '-r', '-z', commit, chdir: directory)
         raise stderr unless status.success?
 
-        yield [commit, files.split("\n")]
+        yield [commit, files.scrub.split("\0")]
       end
     end
   end

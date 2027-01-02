@@ -269,6 +269,15 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
+  def test_webhook_push_non_ascii_filename_with_parentheses
+    script = scripts(:one)
+    script.update!(sync_identifier: 'https://raw.githubusercontent.com/JasonBarnabe/webhooktest/refs/heads/master/%E6%98%BE%E7%A4%BA%E7%94%A8%E6%88%B7%E5%90%8D(beta).user.js')
+    Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { '显示用户名(beta).user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('显示用户名(beta).user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
+    push_webhook_request(users(:one), path: '显示用户名(beta).user.js')
+    assert_equal '200', response.code
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
+  end
+
   def test_webhook_push_github_refs_heads_format_sync_identifier
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/refs/heads/master/test.user.js')
@@ -285,6 +294,15 @@ class GithubWebhookTest < ActionDispatch::IntegrationTest
     Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { 'test.user.js' => '7e1817e12430e179c0103c658018168f081336af' }).yields('test.user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
     user = users(:one)
     push_webhook_request(user)
+    assert_equal '200', response.code
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
+  end
+
+  def test_webhook_release_non_ascii_filename
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script.update!(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/%E6%98%BE%E7%A4%BA%20(beta).user.js')
+    Git.expects(:get_contents).with('https://github.com/JasonBarnabe/webhooktest.git', { '显示 (beta).user.js' => 'v0.0.1' }).yields('显示 (beta).user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
+    release_webhook_request(users(:one))
     assert_equal '200', response.code
     assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end

@@ -38,9 +38,7 @@ class Bitbucket
     end
 
     def urls_for_ref(repo_url, ref, file)
-      [
-        "#{repo_url}/raw/#{ref}/#{file}",
-      ]
+      WebhookFilePath.url_forms(file).map { |path| "#{repo_url}/raw/#{ref}/#{path}" }.uniq
     end
   end
 end

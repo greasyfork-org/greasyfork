@@ -36,6 +36,26 @@ class GitTest < ActiveSupport::TestCase
     end
   end
 
+  test 'files changed are listed by their plain names' do
+    Dir.mktmpdir('git-files-changed') do |directory|
+      repository = File.join(directory, 'repository')
+      git!('init', [repository])
+      git!('config', ['user.email', 'test@example.com'], chdir: repository)
+      git!('config', ['user.name', 'Test User'], chdir: repository)
+      git!('commit', ['--allow-empty', '-m', 'A'], chdir: repository)
+      File.write(File.join(repository, 'My Script.user.js'), 'a')
+      File.write(File.join(repository, '显示用户名(beta).user.js'), 'b')
+      git!('add', ['.'], chdir: repository)
+      git!('commit', ['-m', 'B'], chdir: repository)
+      revision = git!('rev-parse', ['HEAD'], chdir: repository).strip
+
+      Git.get_files_changed(repository, [revision]) do |commit, files|
+        assert_equal revision, commit
+        assert_equal ['My Script.user.js', '显示用户名(beta).user.js'], files
+      end
+    end
+  end
+
   private
 
   def git!(command, arguments = [], chdir: nil)

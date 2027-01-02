@@ -260,6 +260,26 @@ class GitlabWebhookTest < ActionDispatch::IntegrationTest
     assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
 
+  def test_webhook_change_encoded_filename
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script.update!(sync_identifier: 'https://gitlab.com/jason.barnabe/glwebhookstest/-/raw/master/%E8%84%9A%E6%9C%AC/My%20Script+(beta).user.js')
+    Git.expects(:get_contents).with('https://gitlab.com/jason.barnabe/glwebhookstest.git', { '脚本/My Script+(beta).user.js' => '1489b5cc37a6bf1f28c33cf25bf2d2dd2965d56d' }).yields('脚本/My Script+(beta).user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
+    user = users(:one)
+    push_webhook_request(user, body: CHANGE_BODY.sub('test.user.js', '脚本/My Script+(beta).user.js'))
+    assert_equal '200', response.code
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
+  end
+
+  def test_webhook_release_encoded_filename
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script.update!(sync_identifier: 'https://gitlab.com/jason.barnabe/glwebhookstest/-/raw/master/%E8%84%9A%E6%9C%AC/My%20Script+(beta).user.js')
+    Git.expects(:get_contents).with('https://gitlab.com/jason.barnabe/glwebhookstest.git', { '脚本/My Script+(beta).user.js' => 'v0.0.1' }).yields('脚本/My Script+(beta).user.js', 'abc123', script.newest_saved_script_version.rewritten_code)
+    user = users(:one)
+    release_webhook_request(user)
+    assert_equal '200', response.code
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
+  end
+
   def test_webhook_release
     script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
     script.update!(sync_identifier: 'https://gitlab.com/jason.barnabe/glwebhookstest/raw/master/test.user.js')
