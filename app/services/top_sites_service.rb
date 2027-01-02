@@ -31,6 +31,8 @@ class TopSitesService
         # combine with "All sites" number
         a = ([[nil] + all_sites] + by_sites)
         rv = a.to_h { |key, install_count, script_count| [key, { installs: install_count.to_i, scripts: script_count.to_i }] }
+        accepted_defunct_domains = DefunctSite.accepted_domains.pluck(:domain)
+        rv = rv.except(*accepted_defunct_domains)
 
         # We also write a cache key for each individual site as just reading the the full list from redis takes ~50ms,
         # and we want to avoid that for scripts/show.

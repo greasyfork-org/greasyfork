@@ -60,12 +60,13 @@ module ScriptsHelper
 
   def script_applies_to_list_contents(script)
     sats_with_domains, sats_without_domains = script.script_applies_tos.partition(&:domain?)
+    accepted_defunct_domains = DefunctSite.accepted.where(domain: sats_with_domains.map(&:domain_text)).pluck(:domain)
 
     by_sites = TopSitesService.script_counts_for_sites(sites: sats_with_domains.map(&:domain_text), script_subset:)
 
     return (
       sats_with_domains.map do |sat|
-        content_for_script_applies_to_that_has_domain(sat, count_of_other_scripts_with_sat(sat, script, by_sites))
+        content_for_script_applies_to_that_has_domain(sat, count_of_other_scripts_with_sat(sat, script, by_sites), accepted_defunct_domains:)
       end +
       sats_without_domains.map { |sat| tag.code(sat.text) }
     )
@@ -113,8 +114,8 @@ module ScriptsHelper
 
   private
 
-  def content_for_script_applies_to_that_has_domain(sat, count_of_other_scripts)
-    if !sat.site_application.blocked && count_of_other_scripts > 0
+  def content_for_script_applies_to_that_has_domain(sat, count_of_other_scripts, accepted_defunct_domains:)
+    if accepted_defunct_domains.exclude?(sat.domain_text) && !sat.site_application.blocked && count_of_other_scripts > 0
       title = t('scripts.applies_to_link_title', count: count_of_other_scripts, site: sat.text)
       return link_to(sat.text, by_site_scripts_path(site: sat.domain_text), { title: })
     end

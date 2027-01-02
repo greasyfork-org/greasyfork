@@ -130,6 +130,24 @@ class ScriptsControllerTest < ActionDispatch::IntegrationTest
     assert_equal script.description, response.parsed_body.at_css('meta[name="description"]')['content']
   end
 
+  test 'accepted defunct domain is plain text on script page and remains directly navigable' do
+    script = scripts(:example_com_application)
+    DefunctSite.create!(domain: 'example.com', status: :accepted, reviewed_at: Time.current)
+    stub_es(Script)
+    Script.any_instance.stubs(:similar_scripts).returns([])
+
+    get script_path(script, locale: :en)
+
+    assert_response :ok
+    assert_select '.script-show-applies-to a[href=?]', by_site_scripts_path(site: 'example.com', locale: :en), count: 0
+    assert_select '.script-show-applies-to', text: /example\.com/
+
+    get by_site_scripts_path(site: 'example.com', locale: :en)
+
+    assert_response :ok
+    assert_select 'a.script-link[href=?]', script_path(script, locale: :en)
+  end
+
   test 'script info and code pages link to AI explanations for the displayed version' do
     script = scripts(:one)
     script_version = script.newest_saved_script_version

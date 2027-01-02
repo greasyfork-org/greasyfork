@@ -7,6 +7,14 @@ class TopSitesServiceTest < ActiveSupport::TestCase
     end
   end
 
+  test 'get_by_sites excludes accepted defunct domains' do
+    assert_includes TopSitesService.get_by_sites(script_subset: :greasyfork, force: true), 'example.com'
+    DefunctSite.create!(domain: 'example.com', status: :accepted, reviewed_at: Time.current)
+
+    assert_includes TopSitesService.get_by_sites(script_subset: :greasyfork), 'example.com'
+    assert_not_includes TopSitesService.get_by_sites(script_subset: :greasyfork, force: true), 'example.com'
+  end
+
   test 'get_by_sites with locale' do
     assert_no_error_reported do
       TopSitesService.get_by_sites(script_subset: :greasyfork, locale_id: Locale.first.id)
