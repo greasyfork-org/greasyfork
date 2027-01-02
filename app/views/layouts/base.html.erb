@@ -70,6 +70,9 @@
 </head>
 <body>
 
+  <% moderator = current_user&.moderator? %>
+  <% administrator = current_user&.administrator? %>
+  <% pending_defunct_sites = DefunctSite.pending.count if administrator %>
   <header id="main-header">
     <div class="width-constraint">
       <div id="site-name">
@@ -81,8 +84,8 @@
       <div id="site-nav">
         <div id="nav-user-info">
           <% if user_signed_in? %>
-            <% if current_user.moderator? %>
-              <%= render partial: 'layouts/moderator_notices' %>
+            <% if moderator || administrator %>
+              <%= render partial: 'layouts/moderator_notices', locals: { moderator:, pending_defunct_sites: } %>
             <% end %>
             <% if notification_widget_count %>
               <%= link_to notification_widget_count, notifications_path(current_user), class: 'notification-widget' %>
@@ -150,8 +153,8 @@
           <li><%= link_to t('layouts.application.privacy'), help_privacy_path %></li>
           <% if user_signed_in? %>
             <li class="multi-link-nav">
-              <% if current_user.moderator? %>
-                <%= render partial: 'layouts/moderator_notices' %>
+              <% if moderator || administrator %>
+                <%= render partial: 'layouts/moderator_notices', locals: { moderator:, pending_defunct_sites: } %>
               <% end %>
               <% if notification_widget_count %>
                 <%= link_to notification_widget_count, notifications_path(current_user), class: 'notification-widget' %>

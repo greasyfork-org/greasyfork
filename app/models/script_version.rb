@@ -87,6 +87,14 @@ class ScriptVersion < ApplicationRecord
   end
 
   validate on: :create do |record|
+    next if record.script.library? || record.code.blank?
+
+    domains = record.calculate_applies_to_names.select { |entry| entry[:domain] }.pluck(:text)
+    defunct_domains = DefunctSite.where(domain: domains).where(domain: DefunctSite.accepted_domains).pluck(:domain)
+    record.errors.add(:code, I18n.t('defunct_sites.script_invalid', domains: defunct_domains.join(', '))) if defunct_domains.any?
+  end
+
+  validate on: :create do |record|
     meta = parser_class.get_meta_block(code)
     # The proper format, minus the space between // and @
     record.errors.add(:code, :invalid_meta) if %r{//@([a-zA-Z:-]+)\s+(.*)}.match?(meta)

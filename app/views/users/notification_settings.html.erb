@@ -108,6 +108,9 @@
 
     <%= label_tag t('users.notifications.script.consecutive_bad_ratings') %>
     <%= render partial: 'notification_setting_checkboxes', locals: { current_settings: @notification_settings, notification_type: Notification::NOTIFICATION_TYPE_CONSECUTIVE_BAD_RATINGS } %>
+
+    <%= label_tag t('users.notifications.script.defunct_site') %>
+    <%= render partial: 'notification_setting_checkboxes', locals: { current_settings: @notification_settings, notification_type: Notification::NOTIFICATION_TYPE_DEFUNCT_SITE } %>
   </div>
 
   <hr>

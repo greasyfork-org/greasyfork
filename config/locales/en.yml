@@ -1,4 +1,23 @@
 en:
+  defunct_sites:
+    title: Defunct sites
+    suggest: Suggest a defunct site
+    suggest_submit: Suggest defunct site
+    sign_in_to_suggest: Sign in to suggest a defunct site.
+    domain_explanation: "%{site_name} has existed since 2014 and some sites that scripts apply to have shut down. You can use this page to report these sites. The site will be checked by an administrator and if confirmed, scripts that only apply to defunct sites may be removed after a grace period."
+    domain_or_url: Domain or URL
+    invalid_domain: must be a valid domain or URL without a wildcard
+    already_suggested: has already been suggested
+    no_scripts: is not targeted by any active script
+    script_invalid: "applies to a site that no longer exists: %{domains}"
+    status:
+      pending: Pending
+      accepted: Accepted
+      rejected: Rejected
+    status_description:
+      pending: Administrators have not yet checked these suggested defunct sites.
+      accepted: Administrators have confirmed that these sites are defunct. Scripts that only apply to defunct sites may be deleted after a grace period.
+      rejected: Administrators have rejected suggestions that these sites are defunct.
   layouts:
     application:
       # link to the list of scripts
@@ -1050,6 +1069,7 @@ en:
         intro: These settings relate to scripts you post.
         title: Script notifications
         consecutive_bad_ratings: When your script is in danger of being deleted due to bad reviews, get the notification
+        defunct_site: When a site your scripts apply to no longer exists, get the notification
       save_button: Update notification settings
       title: Notifications
       current_discussion_subscriptions:
@@ -1080,6 +1100,7 @@ en:
         fixed: A report against %{item} resulted in some changes and a moderator marked the issue as having been resolved.
         upheld: A report against %{item} was upheld by a moderator.
       consecutive_bad_ratings: "%{script} has received bad reviews and is in danger of being removed. Fix your script or respond to the reviews to ensure it stays active."
+      defunct_site: "%{domain} has been marked as defunct. Please update or delete your scripts targeting this site."
       list:
         header: Notifications
         none: No notifications yet!
@@ -1096,6 +1117,7 @@ en:
       synced_item_html: "%{script_name} - %{sync_type} syncing from %{sync_url}"
       language_note: As GitHub, GitLab, and Bitbucket's UI are in English, the instructions below will be provided in English as well.
   help:
+    report_dead_site: Report a defunct site
     sections:
       usage: Usage
       development: Development
@@ -1978,6 +2000,14 @@ en:
           The feedback you've received at %{feedback_url} may indicate a problem with your script, a temporary outage, or a change to the underlying site. Please review the feedback, fix any issues, and reply to the concerns raised.
 
           %{site_name} strives to maintain a high-quality list of scripts for users. To deal with broken, abandoned scripts, those that receive multiple consecutive "Bad" reviews without a timely response will become hidden. To avoid your script becoming hidden, post a new version or reply to the discussions by %{delete_date}. If you take no action, you will still have the option to make it visible again after this date.
+    defunct_site:
+      subject: "A site your scripts apply to no longer exists: %{domain}"
+      intro: "%{domain} has been marked as defunct by %{site_name} administrators. Please update your scripts to remove this site, or delete your scripts targeting this site."
+      deletion: "Scripts that apply only to defunct sites may be deleted after %{delete_date}."
+      scripts_intro: "Your scripts targeting %{domain}:"
+      profile: "%{profile_link:View your filtered script list}."
+      contact: "If you disagree with this site being marked as defunct, %{contact_link:contact an administrator}."
+      outro: "You received this notification because you chose to be notified when a site your scripts apply to no longer exists. %{notification_preferences_link:Manage your notification preferences.}"
     script_comment:
       subject: "Your script %{script_name} on %{site_name} has received a comment."
       intro: "Your script %{script_link:%{script_name}} on %{site_name} has received a comment by user %{commenter_link:%{commenter_name}}:"

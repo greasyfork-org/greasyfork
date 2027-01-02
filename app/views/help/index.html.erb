@@ -24,6 +24,7 @@
 <ul>
   <li><%= link_to t('help.rules.title', site_name: site_name), help_rules_path %></li>
   <li><%= link_to "#{site_name} API", help_api_path %></li>
+  <li><%= link_to t('help.report_dead_site'), defunct_sites_path %></li>
   <li><%= link_to t('help.site_feedback_link', site_name: site_name), 'https://github.com/greasyfork-org/greasyfork/issues' %></li>
   <li><%= link_to t('help.contact.title'), help_contact_path %></li>
   <li><%= link_to t('help.credits.title'), help_credits_path %></li>

@@ -165,6 +165,20 @@ class NotificationsTest < ApplicationSystemTestCase
     end
   end
 
+  test 'clicking a defunct site notification marks it read' do
+    user = users(:one)
+    site = DefunctSite.create!(domain: 'example.com')
+    notification = Notification.create!(user:, item: site, notification_type: :defunct_site)
+    login_as(user)
+
+    visit notifications_url(user, locale: :en)
+    assert_notification_widget_count(1)
+    find(".notification-type-defunct_site a[href='#{notification.path(locale: :en)}']").click
+    assert_current_path user_path(user, locale: :en, site: site.domain), ignore_query: false
+    assert notification.reload.read?
+    assert_notification_widget_count(0)
+  end
+
   test 'a mention notification' do
     user = users(:junior)
     login_as(user)

@@ -13,6 +13,7 @@ class Notification < ApplicationRecord
   NOTIFICATION_TYPE_NEW_COMMENT = :new_comment
   NOTIFICATION_TYPE_MENTION = :mention
   NOTIFICATION_TYPE_CONSECUTIVE_BAD_RATINGS = :consecutive_bad_ratings
+  NOTIFICATION_TYPE_DEFUNCT_SITE = :defunct_site
 
   enum :notification_type, {
     NOTIFICATION_TYPE_NEW_CONVERSATION => 0,
@@ -24,6 +25,7 @@ class Notification < ApplicationRecord
     NOTIFICATION_TYPE_NEW_COMMENT => 6,
     NOTIFICATION_TYPE_MENTION => 7,
     NOTIFICATION_TYPE_CONSECUTIVE_BAD_RATINGS => 8,
+    NOTIFICATION_TYPE_DEFUNCT_SITE => 9,
   }
 
   def self.mark_read!
@@ -40,6 +42,8 @@ class Notification < ApplicationRecord
     case item
     when Conversation, Message
       item.path(user, locale:)
+    when DefunctSite
+      Rails.application.routes.url_helpers.user_path(user, locale:, site: item.domain)
     else
       item.path(locale:)
     end

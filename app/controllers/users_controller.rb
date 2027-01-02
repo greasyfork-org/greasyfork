@@ -94,12 +94,18 @@ class UsersController < ApplicationController
   def show
     @user = User.find(params.expect(:id))
 
-    return if redirect_to_slug(@user, :id)
+    return if redirect_to_slug(@user, :id, retain_params: [:site])
 
     @same_user = !current_user.nil? && current_user.id == @user.id
 
     respond_to do |format|
       format.html do
+        if @same_user && params[:site].is_a?(String)
+          Notification.where(user: current_user, notification_type: :defunct_site,
+                             item_type: 'DefunctSite', item_id: DefunctSite.where(domain: params[:site]).select(:id)).mark_read!
+          load_notification_count
+        end
+
         if @user.any_scripts?
           @by_sites = TopSitesService.get_top_by_sites(script_subset:, user_id: @user.id)
 
@@ -417,6 +423,7 @@ class UsersController < ApplicationController
     Notification::NOTIFICATION_TYPE_NEW_COMMENT,
     Notification::NOTIFICATION_TYPE_MENTION,
     Notification::NOTIFICATION_TYPE_CONSECUTIVE_BAD_RATINGS,
+    Notification::NOTIFICATION_TYPE_DEFUNCT_SITE,
   ].freeze
 
   def notification_settings

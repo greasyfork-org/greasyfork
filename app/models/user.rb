@@ -28,6 +28,8 @@ class User < ApplicationRecord
   has_many :mentions_as_target, class_name: 'Mention', dependent: :destroy
   has_many :notifications, dependent: :destroy
   has_many :user_notification_settings, dependent: :destroy
+  has_many :suggested_defunct_sites, class_name: 'DefunctSite', foreign_key: :suggester_id, inverse_of: :suggester, dependent: :nullify
+  has_many :reviewed_defunct_sites, class_name: 'DefunctSite', foreign_key: :reviewer_id, inverse_of: :reviewer, dependent: :nullify
 
   # Gotta to it this way because you can't pass a parameter to a has_many, and we need it has_many
   # to do eager loading.

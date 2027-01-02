@@ -1,0 +1,18 @@
+<p><%= t('mailers.defunct_site.intro', domain: @defunct_site.domain, site_name: 'Greasy Fork') %></p>
+
+<p><%= t('mailers.defunct_site.deletion', delete_date: l((@defunct_site.reviewed_at + 1.week).to_date, format: :short)) %></p>
+
+<p><%= t('mailers.defunct_site.scripts_intro', domain: @defunct_site.domain) %></p>
+<ul>
+  <% @scripts.each do |script| %>
+    <li><%= link_to script.name(@script_locale), script_url(script, locale: @locale) %></li>
+  <% end %>
+</ul>
+
+<p><%= it('mailers.defunct_site.profile', profile_link: user_url(@user, locale: @locale, site: @defunct_site.domain)) %></p>
+
+<p><%= it('mailers.defunct_site.contact', contact_link: help_contact_url(locale: @locale)) %></p>
+
+<hr>
+
+<p><%= it('mailers.defunct_site.outro', notification_preferences_link: @unsubscribe_url) %></p>

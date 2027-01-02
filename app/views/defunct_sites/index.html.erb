@@ -1,0 +1,41 @@
+<h2><%= t('defunct_sites.title') %></h2>
+<p><%= t('defunct_sites.domain_explanation', site_name: site_name) %></p>
+<h3><%= t('defunct_sites.suggest') %></h3>
+<% if user_signed_in? %>
+  <%= form_with model: @defunct_site, url: defunct_sites_path, method: :post do |f| %>
+    <%= render partial: 'shared/errors', locals: { resource: @defunct_site } %>
+    <%= f.label :domain, t('defunct_sites.domain_or_url') %>
+    <%= f.text_field :domain, required: true %>
+    <%= f.submit t('defunct_sites.suggest_submit') %>
+  <% end %>
+<% else %>
+  <p><%= link_to t('defunct_sites.sign_in_to_suggest'), new_user_session_path(return_to: request.fullpath), rel: :nofollow %></p>
+<% end %>
+<% if params[:site].is_a?(String) || @status_filter %>
+  <p><%= link_to t('defunct_sites.title'), defunct_sites_path %></p>
+<% end %>
+<% sites_by_status = @defunct_sites.group_by(&:status) %>
+<% DefunctSite.statuses.each_key do |status| %>
+  <section id="defunct-sites-<%= status %>">
+    <h3><%= t("defunct_sites.status.#{status}") %></h3>
+    <p><%= t("defunct_sites.status_description.#{status}") %></p>
+    <ul>
+      <% sites_by_status.fetch(status, []).each do |defunct_site| %>
+        <li id="<%= dom_id(defunct_site) %>">
+          <div class="defunct-site-heading">
+            <strong><%= defunct_site.domain %></strong>
+            <% if current_user&.administrator? && !defunct_site.rejected? %>
+              <% if defunct_site.pending? %>
+                <%= button_to 'Accept', accept_defunct_site_path(defunct_site), form_class: 'inline-form' %>
+              <% else %>
+                <%= link_to "Scripts (#{@script_counts_by_domain.fetch(defunct_site.domain, 0)})", by_site_scripts_path(site: defunct_site.domain) %>
+              <% end %>
+              <%= button_to 'Reject', reject_defunct_site_path(defunct_site), form_class: 'inline-form' %>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+<%= render_pagination %>

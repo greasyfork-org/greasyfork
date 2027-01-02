@@ -87,7 +87,7 @@ class ApplicationController < ActionController::Base
     render 'home/error', status: :forbidden, layout: 'application'
   end
 
-  def redirect_to_slug(resource, id_param_name)
+  def redirect_to_slug(resource, id_param_name, retain_params: [])
     if resource.nil?
       # no good
       render status: :not_found
@@ -96,7 +96,7 @@ class ApplicationController < ActionController::Base
     correct_id = resource.to_param
     if correct_id != params[id_param_name]
       url_params = { id_param_name => correct_id }
-      retain_params = [:format]
+      retain_params = [:format, *retain_params]
       retain_params << :callback if params[:format] == 'jsonp'
       retain_params << :version if params[:controller] == 'scripts'
       retain_params.push(:v1, :v2) if params[:controller] == 'scripts' && params[:action] == 'diff'

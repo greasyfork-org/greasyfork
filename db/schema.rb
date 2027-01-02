@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_180000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_160000) do
   create_table "action_mailbox_inbound_emails", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.integer "status", default: 0, null: false
     t.string "message_id", null: false
@@ -226,6 +226,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_180000) do
     t.virtual "update_day", type: :date, as: "cast(`update_date` as date)", stored: true
     t.index ["script_id", "ip", "update_day"], name: "update_script_id_and_ip_and_day", unique: true
     t.index ["update_day"], name: "index_daily_update_check_counts_on_update_day"
+  end
+
+  create_table "defunct_sites", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "domain", limit: 150, null: false
+    t.bigint "suggester_id"
+    t.bigint "reviewer_id"
+    t.integer "status", default: 0, null: false
+    t.datetime "reviewed_at"
+    t.datetime "cleanup_finished_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["domain"], name: "index_defunct_sites_on_domain", unique: true
+    t.index ["reviewer_id"], name: "index_defunct_sites_on_reviewer_id"
+    t.index ["suggester_id"], name: "index_defunct_sites_on_suggester_id"
   end
 
   create_table "discussion_categories", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
@@ -766,6 +780,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_180000) do
   add_foreign_key "conversation_subscriptions", "users", on_delete: :cascade
   add_foreign_key "conversations_users", "conversations", on_delete: :cascade
   add_foreign_key "daily_install_counts", "scripts", on_delete: :cascade
+  add_foreign_key "defunct_sites", "users", column: "reviewer_id"
+  add_foreign_key "defunct_sites", "users", column: "suggester_id"
   add_foreign_key "discussion_reads", "discussions", on_delete: :cascade
   add_foreign_key "discussion_reads", "users", on_delete: :cascade
   add_foreign_key "discussion_subscriptions", "discussions", on_delete: :cascade

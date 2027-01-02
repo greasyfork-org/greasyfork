@@ -97,6 +97,13 @@ Rails.application.routes.draw do
     get 'relative_date_test', to: 'home#relative_date_test'
     root to: 'home#index'
 
+    resources :defunct_sites, only: [:index, :create] do
+      member do
+        post :accept
+        post :reject
+      end
+    end
+
     get 'scripts/sync_additional_info_form', to: 'scripts#sync_additional_info_form', as: 'script_sync_additional_info_form'
     resources :scripts, only: [:index, :show] do
       member do

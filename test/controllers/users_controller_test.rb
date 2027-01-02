@@ -3,6 +3,44 @@ require 'test_helper'
 class UsersControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'the owned defunct-site notification is marked read on the filtered profile' do
+    user = users(:one)
+    other_user = users(:geoff)
+    site = DefunctSite.create!(domain: 'example.com')
+    notification = Notification.create!(user:, item: site, notification_type: :defunct_site)
+    foreign_notification = Notification.create!(user: other_user, item: site, notification_type: :defunct_site)
+    unrelated = Notification.create!(user:, item: scripts(:one), notification_type: :consecutive_bad_ratings)
+    sign_in user
+
+    get user_path(user, locale: :en, site: site.domain)
+    assert notification.reload.read?
+
+    notification.update!(read_at: nil)
+    get user_path(user, locale: :en, site: 'other.com')
+    assert_not notification.reload.read?
+    get user_path(other_user, locale: :en, site: site.domain)
+    assert_not foreign_notification.reload.read?
+    get user_path(user, locale: :en, site: site.domain)
+    assert notification.reload.read?
+
+    notification.update!(read_at: nil)
+    get user_path("#{user.id}-old-name", locale: :en, site: site.domain)
+    assert_redirected_to notification.path(locale: :en)
+    follow_redirect!
+    assert_response :success
+    assert notification.reload.read?
+    assert_not foreign_notification.reload.read?
+    assert_not unrelated.reload.read?
+    assert_select '.notification-widget', text: '1'
+    read_at = notification.read_at
+    get notification.path(locale: :en)
+    assert_equal read_at, notification.reload.read_at
+
+    sign_out user
+    get foreign_notification.path(locale: :en)
+    assert_not foreign_notification.reload.read?
+  end
+
   test 'preferred locale chooser only offers supported locales' do
     sign_in users(:one)
     get edit_user_registration_path(locale: :en)
