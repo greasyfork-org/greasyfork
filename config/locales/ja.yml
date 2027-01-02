@@ -42,7 +42,6 @@ ja:
       info_html: "%{script} がインストールされました。インストールで問題が発生した場合は %{help_link:ヘルプを確認}。%{site_name} のスクリプトの品質を維持するためには、皆様からのフィードバックが重要です。 %{script} を使用した後、評価をご検討ください %{feedback_link:評価を投稿}。"
       promoted_script_intro: "こちらもおすすめ…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "このスクリプトは単体で利用できません。右のようなメタデータを含むスクリプトから、ライブラリとして読み込まれます: %{code}"
     deleted_notice: "このスクリプトは削除されました"
     deleted_notice_with_reason: "このスクリプトは、%{report_link:こちらの通報}のため削除されました"
     deleted_notice_with_related: "このスクリプトは削除されました。関連するスクリプトがあります"
@@ -69,7 +68,6 @@ ja:
     delete_update_behaviours:
       keep: "そのまま"
       blanked: "空のスクリプトに更新されます。そのスクリプトが実行されるサイトに否定的な影響がある場合に適しています"
-      redirect: "以下に指定するスクリプトに転送され、更新されます"
     delete_permanently_heading: "完全な削除"
     delete_permanently_explanation_html: >-
         <p>このスクリプトとすべての関連記録を、掲示板での議論と管理担当者による対処の履歴を除き完全に削除します。</p> <p>このリクエストから7日後に完全に削除されます。この間に完全な削除をキャンセルできます。キャンセルしなかった場合、管理担当者でもこのスクリプトを復元できません。</p>
@@ -221,7 +219,6 @@ ja:
     warning_version_not_incremented_html: "コードが更新されていますが、<code>@version</code> の値が大きくなっていません。すでにスクリプトをインストールしている人が、更新されたコードを取得できない可能性があります"
     warning_version_missing_html: "<code>@version</code> が指定されていません。<code>@version</code> はユーザーが更新を受信するのに必要となります。以下のように指定します: <code>// @version 1.0</code>"
     warning_version_missing_generate_automatically_html: "<code>@version</code> を自動で生成"
-    warning_namespace_missing_html: " <code>@namespace</code> が指定されていません。<code>@namespace</code> はユーザーが同名の別のスクリプトをインストールする際に干渉を防止します。<code>@namespace</code> は固有の文字列にする必要があります。あなたが管理している URL がよく使われます"
     warning_namespace_missing_generate_automatically_html: "<code>@namespace</code> を自動で生成"
     warning_namespace_changed_html: "<code>@namespace</code> が変更されています。一貫性のある <code>@namespace</code> を記述することで、再インストールによってスクリプトを更新できるようになります"
     warning_potentially_minified_html: "圧縮 (minify) されたコードが含まれているようです。圧縮されたライブラリを使用する代わりに、許可された%{allowed_requires_link}から <code>@require</code> メタキーで読み込んでください。圧縮されたコードを含むスクリプトは削除対象です。"
@@ -237,7 +234,6 @@ ja:
     localized_additional_info_with_no_name: "言語「%{locale_code}」の追加情報を設定する場合、メタデータに翻訳した名称 @name:%{locale_code} が必要です"
     invalid_matchers: "無効な match です: %{matches}"
     code_syncing_from_url_html: "このスクリプトは次のURLと同期するように設定されています: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} は、GitHub のようなバージョン管理システム、自分のサーバー、他のユーザースクリプト公開サイトなどで公開しているスクリプトをインポートすることができます。URL を設定して、スクリプトの同期を有効化します: %{field}"
     code_syncing_from_webhook_html: "このスクリプトのコードは、ウェブフックと同期するよう設定されています。このURLに基づいて、このスクリプトへのウェブフックの要求を一致させます: %{field}"
     sync_type_intro: "スクリプトの同期方法:"
     sync_type_1:
@@ -421,8 +417,6 @@ ja:
       user_notice_html:
         other: "正しくないサブリソース整合用のハッシュを持つスクリプトがあります: %{script_links}"
       script_notice:
-        text_html:
-          other: "このスクリプトのサブリソース整合用のハッシュが正しくありません: %{detail}"
         detail: "<code>%{url}</code> はこのハッシュ <code>%{expected_hash}</code> を使用すべきです (最終確認%{last_checked_at})"
   script_sets:
     heading: "スクリプトのセット"
@@ -561,8 +555,6 @@ ja:
     sign_in_external: "ソーシャルアカウントでログイン"
     sign_in_with: "%{provider} でログイン"
     sign_in_password: "または"
-    sign_in_email_used_no_external_services_html: "%{email} はユーザー「%{user_name}」によって既に使用されています。これはあなたであり、さらに %{provider} ログインを追加したいなら、あなたのアカウントログインし %{sign_in_link}、%{provider} ログインを追加してください"
-    sign_in_email_used_with_external_services_html: "%{email} はユーザー「%{user_name}」によって既に使用されており、 %{existing_providers} でログインされています。これはあなたであり、さらに %{provider} ログインを追加したいなら、あなたのアカウントにログインし %{sign_in_link}、%{provider} ログインを追加してください"
     sign_in_email_used_sign_in_link: "ログイン"
     sign_in_email_missing: "%{site_name} にアカウントを作成するにはメールアドレスが必要ですが、%{provider} からはメールアドレスを取得できませんでした。%{provider} のアカウントにメールアドレスを追加してから、もう一度ログインしてみてください。Email と Password で %{site_name} にアカウント登録してから、%{provider} による認証を追加することもできます"
     sign_in_name_used: "「%{name}」という名前はすでに利用されています。別の名前を入力してください"
@@ -882,16 +874,6 @@ ja:
           <p>注: これらの規則は、外部の実行可能なコードにのみ適用されます。JSON や CSS など実行できないコードの読み込みは制限されていません。</p>
       rationale:
         title: 合理的な理由がある
-        content_html: |
-            <p>ユーザースクリプトほかのスクリプトを読み込み実行する技術的な機能があります。以下のような様々な方法で実行されます:</p>
-            <ul>
-            <li>%{require_doc_link:<code>@require</code>} と %{resource_doc_link:<code>@resource</code>} メタデータのキー。</li>
-            <li>スクリプトをダウンロードするために <code>XmlHttpRequest</code>と、その後実行するための <code>eval</code> 関数。</li>
-            <li><code>&lt;script&gt;</code> タグを動的に追加する。</li>
-            <li>Webpack の %{webpack_externals_link:<code>externals</code>} オプション。</li>
-            <li>そのスクリプトの更新を実行する。自動、またはユーザーが直接操作を実行するかに関係なく。</li>
-            </ul>
-            <p>便利なので、スクリプトの作者のほとんどはこれを正当な目的で使用する一方で、悪意を持って使用することもできます。%{site_name} の核となる原則のひとつは、ユーザーがスクリプトのコードを検査できる必要があるということです。外部スクリプトはいくつかの方法でこの原則を回避できます: 警告や履歴を残さず変更する、人々の間で異なるコードを提供する、よく知られたライブラリの中に悪意のあるコードを隠す。誰かが外部スクリプトを検査して正当だと判断しても、そのスクリプトが正当であった、または常に正当であるとは保証されません。</p>
       cdns:
         title: コンテンツデリバリネットワーク (CDN)
         content_html: |
@@ -986,11 +968,6 @@ ja:
           <h2>外部ログイン</h2>%{site_name}では、Google、GitHub、GitLabなどの外部サービスを利用してログインすることができます。外部サービスを利用してログインする場合、%{site_name}はそのサービスからユーザー名とメールアドレスの情報を受け取り、それを用いてアカウントを作成します。この情報は、「ユーザーアカウント」の項に記載されているとおりに利用されます。<p>
       posted_scripts_html: >
           <h2>%{site_name} に投稿されているスクリプト</h2><p>%{site_name}にはユーザーが生成したコンテンツが含まれており、そのスクリプトをインストールすると、ユーザーが追跡される可能性があります。</p>
-      data_retention_html: >
-          <h2>データの保存期間</h2> <p>%{site_name} では、ユーザーアカウントのデータおよびユーザーが投稿したコンテンツ（スクリプトやコメントなど）を無期限に保存します。
-          ユーザーは、 %{delete_user_link:ここ} から自分のアカウントやコンテンツを削除することができます。</p> <p>アカウントが削除されると、そのアカウントの会話やメッセージは、すべての参加者から削除されます。</p>
-          <p>IPアドレス、ユーザーエージェント、閲覧したページなどの匿名化された閲覧データは、アクセス後1週間保存されます。</p> <p>Akismet
-          に送信されたコメントスパムチェックの報告に関するデータベースの記録は、通常 1 週間後に削除されますが、関連する報告が処理中の間は保持されます。</p>
       third_party_libraries_html: >
           <h2>サードパーティ製ライブラリ</h2><p>%{site_name} には、アクセス統計の収集や広告の表示を目的として、外部のコードが組み込まれている場合があります。これらのライブラリには、追跡ロジックが含まれている場合があります。</p>
     user_css_to_user_js:
@@ -1143,18 +1120,6 @@ ja:
         <li>管理担当者が通報内容を審査し、適宜対応していきます。</li>
 
         <li>通報内容に記載した内容はすべて一般に公開されますが、その投稿者があなたであることを確認できるのは管理担当者のみです。</li>
-
-        <li>この報告機能を悪用すると、<i>あなた</i>がアクセス禁止になる場合があります。</li>
-
-        </ul>
-    new_message_notes_html: >
-        <p>通報前にご確認ください：</p> <ul>
-
-        <li>通報内容に記載した内容はすべて一般に公開されますが、そのレポートを投稿したのがあなたであること、およびメッセージの内容を確認できるのはモデレーターのみです。</li>
-
-        <li>管理担当者が通報内容を審査し、適宜対応していきます。</li>
-
-        <li>内容に同意しないとか、虚偽であると思うのは報告の正当な理由にはなりません。</li>
 
         <li>この報告機能を悪用すると、<i>あなた</i>がアクセス禁止になる場合があります。</li>
 
@@ -1508,7 +1473,6 @@ ja:
     attribution: "スクリプト作者の著作権について、ライセンスはそれぞれのスクリプトを参照してください"
   importing:
     title: スクリプトのインポート
-    intro: "%{site_name} には、どこかで既に公開されているスクリプトをインポートすることができます。例えば、バージョン管理システム（GitHubなど）、あなたのサーバー、他のユーザースクリプト管理サイトなどです"
     url_entry_label: インポートされるURLを、改行で区切って入力します。そのままの JS または CSS ファイルへのURLにしてください。
     language:
       label: 上記のURLは何語ですか？

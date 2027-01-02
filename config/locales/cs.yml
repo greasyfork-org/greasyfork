@@ -42,7 +42,6 @@ cs:
     post_install:
       promoted_script_intro: "Možná taky budete chtít..."
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Tento skript by neměl být instalován přímo. Jedná se o knihovnu, kterou by měly jiné skripty využívat pomocí meta příkazu %{code}"
     deleted_notice: "Tento skript byl smazán."
     deleted_notice_with_reason: "Tento skript byl vymazán kvůli %{report_link:tomuto nahlášení}."
     deleted_notice_with_related: "Požadovaný skript byl odstraněn, ale jsou zde podobné skripty."
@@ -68,7 +67,6 @@ cs:
     delete_update_behaviours:
       keep: "Ponechají to tak jak to je."
       blanked: "Budou aktualizovány do prázdného skriptu. Toto je vhodné když má skript negativní efekt na stránky na kterých běží."
-      redirect: "Budou přesměrovány a aktualizovány do skriptu specifikovaném níže."
     delete_permanently_heading: "Trvalé smazání"
     delete_permanently_explanation_html: >-
         <p>Trvalé smazání skriptu vede k jeho odstranění a smazání souvisejících záznamů,
@@ -195,7 +193,6 @@ cs:
     warning_version_not_incremented_html: "Změnili jste kód, ale nezvýšili jste číslo <code>@version</code>. Uživatelům, kteří používají váš skript, se kód neaktualizuje."
     warning_version_missing_html: "Nespecifikovali jste <code>@version</code>. <code>@version</code>je nutná aby uživatelé mohli dostávat aktualizace. Můžete ji zadat takto: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Vygenerovat <code>@version</code>automaticky"
-    warning_namespace_missing_html: "Nespecifikovali jste <code>@namespace</code>. <code>@namespace</code> pomáhá zabraňovat kolizím když uživatelé nainstalují jiný skript se stejným jménem. <code>@namespace</code> musí být jen unikátní název; často je používána vaše URL autora."
     warning_namespace_missing_generate_automatically_html: "Vygenerovat <code>@namespace</code> automaticky"
     warning_namespace_changed_html: "Parametr <code>@namespace</code> se změnil. Neměnné <code>@namespace</code> umožňuje uživatelům reinstalovat skript pro jeho aktualizaci."
     warning_potentially_minified_html: "Zdá se, že váš skript obsahuje komprimovaný kód. Pokud používáte komprimovanou knihovnu, vložte ji pomocí <code>@require</code> z %{allowed_requires_link}. Komprimované skripty jsou v rozporu s podmínkami a budou vymazány."
@@ -209,7 +206,6 @@ cs:
     additional_info_locale_repeated: "Uveďte pouze jeden dodatečný popis pro jazyk '%{locale_code}'."
     localized_additional_info_with_no_name: "Pro jazyk '%{locale_code}' byl vložen doplňující popis, ale nebyl doplněn parametr @name:%{locale_code}."
     code_syncing_from_url_html: "Tento skript bude aktualizován z: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} může importovat skripty, které jsou uloženy jinde, například na verzovacím systému (jako je GitHub), na vašem serveru nebo na jiném úložišti uživatelských skriptů. Pro zapnutí synchronizace vložte URL: %{field}"
     sync_type_intro: "Tento skript bude synchronizován:"
     sync_type_1:
       name: Manuální
@@ -428,8 +424,6 @@ cs:
     sign_in_external: "Přihlásit se externím účtem"
     sign_in_with: "Přihlásit se pomocí %{provider}"
     sign_in_password: "Přihlásit se pomocí hesla"
-    sign_in_email_used_no_external_services_html: "Adresa '%{email}' je již využívána uživatelem '%{user_name}'. Pokud jste to vy a snažíte se přidat další přihlášení pomocí %{provider}, %{sign_in_link} k vašemu externímu účtu a poté přidejte přihlášení pomocí %{provider}."
-    sign_in_email_used_with_external_services_html: "Adresa '%{email}' je již využívána uživatelem '%{user_name}', který se přihlašuje pomocí  %{existing_providers}. Pokud jste to vy a snažíte se přidat další přihlášení pomocí %{provider}, %{sign_in_link} k vašemu externímu účtu a poté přidejte přihlášení pomocí %{provider}."
     sign_in_email_used_sign_in_link: "přihlaste se"
     sign_in_email_missing: "%{site_name} vyžaduje pro vytvoření nového účtu e-mailovou adresu, ale %{provider} žádnou adresu neposkytl. Můžete buď přidat e-mail k vašemu %{provider} účtu a znovu se přihlásit, nebo vytvořit %{site_name} účet pomocí e-mailu a hesla a poré jej spárovat s %{provider} účtem."
     sign_in_name_used: "Jméno '%{name}' je již obsazeno. Zvolte si prosím jiné."

@@ -44,7 +44,6 @@ it:
       info_html: "Ora dovresti avere %{script} installato. Se hai riscontrato problemi con l'installazione, %{help_link:leggi la nostra guida}. Il tuo feedback è importante per mantenere la qualità degli script su %{site_name}. Una volta provato %{script}, ti invitiamo a %{feedback_link:lasciare una recensione}."
       promoted_script_intro: "Potrebbero interessarti anche…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Questo script non dovrebbe essere installato direttamente. È una libreria per altri script da includere con la chiave %{code}"
     deleted_notice: "Questo script è stato rimosso."
     deleted_notice_with_reason: "Questo script è stato eliminato a causa : %{report_link:this report}."
     deleted_notice_with_related: "Lo script che hai cercato è stato rimosso, ma ci sono alcuni script simili."
@@ -71,7 +70,6 @@ it:
     delete_update_behaviours:
       keep: "Lo manterranno così com'è."
       blanked: "Riceveranno un aggiornamento a uno script vuoto. Questo è appropriato quando lo script ha un effetto negativo sui siti sui quali viene eseguito."
-      redirect: "Saranno reindirizzati e riceveranno gli aggiornamenti dallo script che specifichi sotto."
     delete_permanently_heading: "Elimina definitivamente"
     delete_permanently_explanation_html: >-
         <p>L'eliminazione definitiva del tuo script lo cancellerà insieme a tutti
@@ -228,7 +226,6 @@ it:
     warning_version_not_incremented_html: "Hai modificato il codice ma non hai incrementato il numero di <code>@version</code>. Coloro che hanno installato precedentemente il tuo script potrebbero non ricevere il codice aggiornato."
     warning_version_missing_html: "Non hai specificato <code>@version</code>. <code>@version</code> è necessaria agli utenti per ricevere gli aggiornamenti. Puoi specificarne una come questa: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Genera <code>@version</code> automaticamente"
-    warning_namespace_missing_html: "Non hai specificato <code>@namespace</code>. <code>@namespace</code> aiuta a prevenire collisioni se gli utenti installano un altro script con lo stesso nome. <code>@namespace</code> necessita solo di essere una stringa unica; spesso viene utilizzato l'URL gestito dall'autore."
     warning_namespace_missing_generate_automatically_html: "Genera un <code>@namespace</code> automaticamente"
     warning_namespace_changed_html: "Il tuo <code>@namespace</code> è cambiato. Un discreto <code>@namespace</code> permette agli utenti di re-nstallare lo script aggiornandolo."
     warning_potentially_minified_html: "Il tuo script sembra che contenga codice compresso (minified). Se stai usando una libreria minified, per favore <code>@require</code> questa da %{allowed_requires_link}. Gli script con codice minified sono soggetti a rimozione."
@@ -244,7 +241,6 @@ it:
     localized_additional_info_with_no_name: "Sono state specificate altre informazioni per la lingua  '%{locale_code}', ma nessun non è stato fornito nessun @name:%{locale_code}."
     invalid_matchers: "Matches non validi utilizzati: %{matches}"
     code_syncing_from_url_html: "Il codice dello script è impostato per sincronizzarsi da: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} può importare script che sono già hostati da altre parti, per esempio in un sistema di controllo versioni (come GitHub), il tuo server, o un altro sito di script hosting. Per abilitare la sincronizzazione per il tuo script, fornisci un URL: %{field}"
     code_syncing_from_webhook_html: "Il codice di questo script e' impostato per essere sincronizzato con un webhook. Abbineramo le richieste del webhook in base allo script seguendo questo URL:%{field}"
     sync_type_intro: "Lo script verrà sincronizzato: "
     sync_type_1:
@@ -428,10 +424,6 @@ it:
         many: "Hai degli scripts con degli hash di integrità delle sottorisorse errati: %{script_links}."
         other: "Hai degli scripts con degli hash di integrità delle sottorisorse errati: %{script_links}."
       script_notice:
-        text_html:
-          one: "Questo script usa un hash di integrità delle sottorisorse errato: %{detail}."
-          many: "Questi scripts usano degli hash di integrità delle sottorisorse errati: %{detail}."
-          other: "Questo script usa un hash di integrità delle sottorisorse errato: %{detail}."
         detail: "<code>%{url}</code>dovresti usare l'hash <code>%{expected_hash}</code> (ultimo controllo: %{last_checked_at})"
   script_sets:
     heading: "Gruppi di script"
@@ -575,8 +567,6 @@ it:
     sign_in_external: "Entra con un altro servizio esterno"
     sign_in_with: "Entra con %{provider}"
     sign_in_password: "Entra con una password"
-    sign_in_email_used_no_external_services_html: "'%{email}' è stata già usata dall'utente '%{user_name}'. Se questo utente sei tu e vorresti entrare con  %{provider}, %{sign_in_link} al tuo account prima,poi aggiungi il tuo %{provider} account."
-    sign_in_email_used_with_external_services_html: "'%{email}' è già usato dall'utente '%{user_name}',che si è registrato con %{existing_providers}. Se questo utente sei tu e vorresti entrare con  %{provider}, %{sign_in_link} al tuo account prima,poi aggiungi il tuo %{provider} account."
     sign_in_email_used_sign_in_link: "entra"
     sign_in_email_missing: "%{site_name} richiede una mail per registrare un nuovo account,ma %{provider} non te ne ha data una.Puoi aggiornare il tuo %{provider} account ed entrare di nuovo, oppure creare un account con email/password su %{site_name}, poi aggiungere il tuo %{provider} account."
     sign_in_name_used: "Il nome '%{name}'  è già in uso. Usane un altro."
@@ -905,16 +895,6 @@ it:
           <p>Nota che queste regole si applicano solo al codice esterno eseguibile. Il caricamento di codice non eseguibile, come ad esempio JSON o CSS, non è soggetto a limitazioni.</p>
       rationale:
         title: fondamento logico
-        content_html: |
-            <p>Gli script utente hanno la capacità tecnica di caricare ed eseguire altri scripts. Questo può essere fatto in alcuni modi differenti, inclusi:</p>
-            <ul>
-            <li>Le chiavi dei metadati %{require_doc_link:<code>@require</code>} e %{resource_doc_link:<code>@resource</code>}.</li>
-            <li><code>XmlHttpRequest</code> per scaricare lo script, poi <code>eval</code> per eseguirlo.</li>
-            <li>Aggiungendo dinamicamente il tag <code>&lt;script&gt;</code>.</li>
-            <li>L'opzione %{webpack_externals_link:<code>externals</code>} di Webpack.</li>
-            <li>Effettuando un aggiornamento dello script, sia che venga fatto automaticamente, sia inducendo l'utente a compirere un'azione.</li>
-            </ul>
-            <p>Sebbene questa sia una funzione utile, e la maggioranza degli autori di scripts la usino per scopi legittimi, può anche essere usata in modo malevolo. Uno dei principî cardine di %{site_name} iGli script esterni possono bypassare questo principio in vari modi: possono cambiare senza preavviso o cronologia, possono servire un codice diverso per persone diverse e possono essere usati per nascondere un codice dannoso nel mezzo di librerie conosciute. Anche se qualcuno dovesse controllare uno script esterno e determinare che sia legittimo, non ci sarebbe garanzia che quello script sia sempre stato o sempre sarà legittimo.</p>
       cdns:
         title: Reti di distribuzione dei contenuti (CDN)
         content_html: |
@@ -1502,7 +1482,6 @@ it:
     attribution: "Copyright degli autori degli script, vedere ogni singolo script per le licenze"
   importing:
     title: Importa scripts
-    intro: "%{site_name} può importare scripts che sono già caricati da altre parti, per esempio in un sistema di controllo di versione (come GitHub), un tuo server, o un altro sito che ospita scripts."
     url_entry_label: Fornisci gli URL da cui importare, separati andando a capo. Questi dovrebbero essere URL che puntano al puro file JS o CSS.
     language:
       label: In che linguaggio sono gli URL sopra indicati?

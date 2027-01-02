@@ -41,7 +41,6 @@ de:
     post_install:
       promoted_script_intro: "Das könnte Sie auch interessieren…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Dieses Skript sollte nicht direkt installiert werden. Es handelt sich hier um eine Bibliothek für andere Skripte, welche über folgenden Befehl in den Metadaten eines Skriptes eingebunden wird %{code}"
     deleted_notice: "Dieses Skript wurde gelöscht."
     deleted_notice_with_reason: "Dieses Skript wurde gelöscht wegen %{report_link:this report}."
     deleted_notice_with_related: "Das gewählte Skript wurde gelöscht, hier sind einige ähnliche Skripte."
@@ -67,7 +66,6 @@ de:
     delete_update_behaviours:
       keep: "Sie werden es behalten wie es ist."
       blanked: "Ihre Version wird mit einem leeren Skript aktualisiert. Dies ist empfehlenswert, wenn das Skript negative Auswirkungen auf die Seiten hat, auf denen es ausgeführt wird."
-      redirect: "Sie werden weitergeleitet und aktualisiert auf ein Script das Sie unten angeben."
     delete_permanently_heading: "Endgültige Löschung"
     delete_permanently_explanation_html: >-
         <p>Das endgültig Löschen Ihres Skripts löscht alle zugehörigen Daten, mit
@@ -220,7 +218,6 @@ de:
     warning_version_not_incremented_html: "Sie haben den Quelltext geändert, aber die <code>@version</code> Nummer nicht erhöht. Diejenigen, die Ihr Skript vorher installiert hatten, werden den aktualisierten Quelltext möglicherweise nicht erhalten."
     warning_version_missing_html: "Sie haben <code>@version</code>nicht angegeben. Damit Benutzer Updates erhalten können, ist <code>@version</code>erforderlich. Sie können dies wie folgt angeben: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Automatish<code>@version</code> generiern"
-    warning_namespace_missing_html: "Sie haben <code>@namespace</code> nicht angegeben. <code>@namespace</code> hilft dabei, Konflikte zu vermeiden, falls Benutzer ein anderes Skript mit demselben Namen installieren. <code>@namespace</code> muss lediglich eine eindeutige Zeichenfolge sein; häufig wird hierfür eine URL verwendet, die Sie selbst verwalten."
     warning_namespace_missing_generate_automatically_html: "Automatisch <code>@namespace</code> generieren"
     warning_namespace_changed_html: "Ihr <code>@namespace</code> hat sich geändert. Ein konsistenter <code>@namespace</code> erlaubt es ihren Nutzern, das Script erneut zu installieren oder es zu aktualisieren."
     warning_potentially_minified_html: "Ihr Skriptquelltext sieht aus, als enthielte er verkürzten (komprimierten) Quelltext. Falls Sie eine verkleinerte Bibliothek benutzen, binden Sie diese bitte mit <code>@require</code> von %{allowed_requires_link} ein. Skripte mit verkleinertem Quelltext können entfernt werden."
@@ -235,7 +232,6 @@ de:
     localized_additional_info_with_no_name: "Zusätzliche Informationen sind für Sprache »%{locale_code}« angegeben, @name:%{locale_code} wird aber nicht bereitgestellt."
     invalid_matchers: "Verwendete ungültige Übereinstimmungen: %{matches}"
     code_syncing_from_url_html: "Der Quelltext des Skripts ist eingestellt für Synchronisation von: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} kann Skripte importieren, welche schon an anderer Stelle gespeichert sind, wie beispielsweise in einer Versionskontrolle (wie GitHub), Ihrem eigenen Server oder einer anderen Benutzerskript Seite. Geben Sie bitte eine Internetadresse an, um die Synchronisierung für Ihr Skript einzurichten: %{field}"
     sync_type_intro: "Das Skript wird synchronisiert:"
     sync_type_1:
       name: Manuell
@@ -540,8 +536,6 @@ de:
     sign_in_external: "Mit einem externen Dienst anmelden"
     sign_in_with: "Anmelden mit %{provider}"
     sign_in_password: "Mit einem Passwort anmelden"
-    sign_in_email_used_no_external_services_html: "»%{email}« wird schon von »%{user_name}« verwendet. Wenn das Ihr Konto ist und Sie sich zusätzlich mit %{provider} anmelden wollen, bitte erst in Ihrem Konto %{sign_in_link} und %{provider} hinzufügen."
-    sign_in_email_used_with_external_services_html: "»%{email}« wird schon von »%{user_name}« verwendet, welcher sich mit %{existing_providers} anmeldet. Wenn das Ihr Konto ist und Sie sich zusätzlichen mit %{provider} anmelden wollen, bitte erst in Ihrem Konto %{sign_in_link} und %{provider} hinzufügen."
     sign_in_email_used_sign_in_link: "anmelden"
     sign_in_email_missing: "%{site_name} benötigt eine E-Mail-Adresse, um ein neues Konto zu erstellen, aber %{provider} stellt für Sie keine bereit. Sie können entweder Ihr %{provider}-Konto aktualisieren, um eine E-Mail-Adresse zu erhalten und danach versuchen sich erneut anzumelden oder eine normales »%{site_name}«-Konto mit E-Mail und Passwort erstellen und diesem anschließend Ihr %{provider}-Konto hinzufügen."
     sign_in_name_used: "Der Name »%{name}« wird schon benutzt. Bitte einen anderen auswählen."

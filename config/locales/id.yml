@@ -38,7 +38,6 @@ id:
     old_version_warning: "Ini bukan skrip versi terbaru. jika kamu pasang, kamu tidak akan pernah memperbarui ke versi terbaru. tetap pasang?"
     post_install:
       promoted_script_intro: "mungkin kamu juga sukai.."
-    library_instructions_html: "Skrip ini tidak untuk dipasang secara langsung. Ini adalah pustaka skrip lain untuk disertakan dengan direktif meta %{code}"
     deleted_notice: "Skrip ini telah dihapus."
     deleted_notice_with_reason: "Skrip ini telah dihapus karena %{report_link:this report}."
     deleted_notice_with_related: "Skrip yang kamu cari sudah dihapus.\ntapi ada beberapa skrip yang mirip."
@@ -62,7 +61,6 @@ id:
     delete_update_behaviours:
       keep: "Mereka akan tetap seperti itu. "
       blanked: "Mereka akan diperbarui ke skrip kosong. Ini cocok ketika skrip memiliki efek negatif pada situs yang dijalankannya. "
-      redirect: "Mereka akan diarahkan dan diperbarui ke skrip yang Anda tentukan di bawah."
     delete_permanently_heading: "Dihapus secara permanen"
     delete_permanently_explanation_html: >-
         <p>Menghapus skrip Anda akan menghapusnya secara permanen termasuk semua catatan
@@ -199,7 +197,6 @@ id:
     additional_info_locale_repeated: "Berikan satu saja info tambahan untuk lokal '%{locale_code}'."
     localized_additional_info_with_no_name: "Info tambahan telah ditetapkan untuk lokal '%{locale_code}', tetapi tidak ada @name:%{locale_code} yang diberikan."
     code_syncing_from_url_html: "Kode skrip ini dipersiapkan untuk diselaraskan dari: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} dapat mengimpor skrip yang telah menginang di tempat lain, misalnya di sistem pengelolaan versi (seperti GitHub), server anda sendiri, atau situs inang skrip lainnya. Untuk mengaktifkan penyelarasan, berikan sebuah URL: %{field}"
     sync_type_intro: "Skrip akan diselaraskan:"
     sync_type_1:
       name: Panduan
@@ -310,8 +307,6 @@ id:
     sign_in_external: "Masuk dengan layanan eksternal"
     sign_in_with: "Masuk dengan %{provider}"
     sign_in_password: "Masuk dengan sandi lewat"
-    sign_in_email_used_no_external_services_html: "'%{email}' telah digunakan oleh '%{user_name}'. Jika ini benar-benar anda dan anda ingin menambahkan opsi masuk tambahan dengan %{provider}, %{sign_in_link} ke akun anda terlebih dahulu, lalu tambahkan opsi masuk %{provider} anda."
-    sign_in_email_used_with_external_services_html: "'%{email}' telah digunakan oleh '%{user_name}', yang masuk dengan %{existing_providers}. Jika ini benar-benar anda dan anda ingin menambahkan opsi masuk tambahan dengan %{provider}, %{sign_in_link} ke akun anda terlebih dahulu, lalu tambahkan opsi masuk %{provider} anda."
     sign_in_email_used_sign_in_link: "masuk"
     sign_in_email_missing: "%{site_name} membutuhkan sebuah surel untuk membuat akun baru, tetapi %{provider} tidak menyediakannya untuk anda. Anda dapat memperbarui %{provider} anda untuk memilikinya, lalu coba masuk lagi, atau buat akun surel/sandi lewat secara normal di %{site_name}, lalu tambahkan akun %{provider} anda ke dalamnya."
     sign_in_name_used: "Nama '%{name}' telah digunakan. Pilih yang lain."

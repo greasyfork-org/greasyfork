@@ -40,7 +40,6 @@ vi:
     post_install:
       promoted_script_intro: "Bạn cũng có thể thích..."
       similar_script_html: "%{name}-%{description}"
-    library_instructions_html: "Script này sẽ không được không được cài đặt trực tiếp. Nó là một thư viện cho các script khác để bao gồm các chỉ thị meta\n%{code}"
     deleted_notice: "Script này đã bị xóa."
     deleted_notice_with_reason: "Script đã bị xoá bởi vì %{report_link:báo cáo này}."
     deleted_notice_with_related: "Script mà bạn yêu cầu đã bị xoá; và đây là những script liên quan."
@@ -66,7 +65,6 @@ vi:
     delete_update_behaviours:
       keep: "Chúng sẽ được giữ nguyên như vậy."
       blanked: "Chúng sẽ được cập nhật thành một script trống. Điều này phù hợp khi script có ảnh hưởng tiêu cực đến các trang web mà nó chạy. "
-      redirect: "Chúng sẽ được chuyển hướng và cập nhật tới script mà bạn chỉ định bên dưới. "
     delete_permanently_heading: "Xóa vĩnh viễn"
     delete_permanently_explanation_html: >-
         <p>Việc xóa vĩnh viễn script của bạn sẽ xóa nó và tất cả các bản ghi liên
@@ -217,7 +215,6 @@ vi:
     warning_version_not_incremented_html: "Bạn cập nhật code nhưng không tăng số  <code>@version</code>. Do đó những người đã cài đặt script của bạn từ trước có thể không nhận được cập nhật"
     warning_version_missing_html: "Bạn chưa cung cấp 1@version1. Để người dùng nhận được cập nhật thì cần 2@version2. Bạn có thể thêm version như thế này: 3// @version 1.03."
     warning_version_missing_generate_automatically_html: "tạo <code>@version</code>một cách tự động"
-    warning_namespace_missing_html: "1@namespace1 không được định nghĩa. 2@namespace2 giúp ngăn xung đột nếu người dùng cài đặt một script khác có cùng tên. 3@namespace3 chỉ cần là một chuỗi duy nhất; thường sử dụng một URL do bạn kiểm soát."
     warning_namespace_missing_generate_automatically_html: "Tạo <code>@namespace</code>một cách tự động"
     warning_namespace_changed_html: "<code>@namespace</code> của bạn đã được thay đổi. Một <code>@namespace</code> trùng khớp cho phép người dùng cài đặt lại script của bạn để cập nhật"
     warning_potentially_minified_html: "Script của bạn có vẻ đã được tối ưu (đã nén) code. Nếu bạn đang sử dụng một thư viện đã tối ưu, Hãy đưa <code>@require</code> nó từ %{allowed_requires_link}. Những script đã tối ưu hóa code sẽ được miễn xóa."
@@ -233,7 +230,6 @@ vi:
     localized_additional_info_with_no_name: "Thông tin bổ sung dành cho khu vực  '%{locale_code}', nhưng không có @name:%{locale_code} được cung cấp"
     invalid_matchers: "Các mẫu không hợp lệ đã được sử dụng: %{matches}"
     code_syncing_from_url_html: "Với mã script này được thiết lập để đồng bộ từ: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} có thể lấy những script đã được lưu trữ ở bất kỳ đâu. Ví dụ như một hệ thống quản lý phiên bản (tương tự GitHub), máy chủ của bạn, hoặc dịch vụ lưu trữ script khác. Để bật tính năng đồng bộ script của bạn, Hãy cung cấp liên kết: %{field}"
     code_syncing_from_webhook_html: "Mã của kịch bản này được thiết lập để đồng bộ hóa với webhook. Chúng tôi sẽ khớp các yêu cầu webhook với kịch bản này dựa trên URL này: %{field}"
     sync_type_intro: "Script sẽ được đồng bộ:"
     sync_type_1:
@@ -471,8 +467,6 @@ vi:
     sign_in_external: "Đăng nhập bằng một dịch vụ ngoài"
     sign_in_with: "Đăng nhập với %{provider}"
     sign_in_password: "Đăng nhập với một mật khẩu"
-    sign_in_email_used_no_external_services_html: "'%{email}' đã được tài khoản '%{user_name}' sử dụng. Nếu đó là bạn và bạn muốn thêm đăng nhập với %{provider}, %{sign_in_link} vào tài khoản của bạn trước, sau đó thêm đăng nhập với %{provider}."
-    sign_in_email_used_with_external_services_html: "%{email}' đã được tài khoản '%{user_name}' sử dụng, ai đó đã đăng nhập với %{existing_providers}. Nếu đó là bạn và bạn muốn thêm đăng nhập với %{provider}, %{sign_in_link} vào tài khoản của bạn trước, sau đó thêm đăng nhập với %{provider}."
     sign_in_email_used_sign_in_link: "đăng nhập"
     sign_in_email_missing: "%{site_name} yêu cầu một email để tạo một tài khoản mới, nhưng %{provider} không cung cấp cho bạn. Bạn có thể cập nhật %{provider} tài khoản của bạn để có một, sau đó thử đăng nhập lại, hoặc tạo một tài khoản email / mật khẩu thông thường trên %{site_name}, sau đó thêm %{provider} tào khoản của bạn vào nó."
     sign_in_name_used: "Cái tên '%{name}' đã được sử dụng. Hãy chọn cái khác."

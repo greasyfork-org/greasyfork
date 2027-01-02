@@ -44,7 +44,6 @@ pt-BR:
       info_html: "A instalação de %{script} já deve estar concluída. Se houve algum problema, %{help_link:consulte a documentação de ajuda}. Sua opinião ajuda a manter a qualidade dos scripts no %{site_name}. Depois de testar %{script}, que tal %{feedback_link:deixar uma avaliação}?"
       promoted_script_intro: "Você também pode gostar…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Não instale este script diretamente. Ele é uma biblioteca que outros scripts podem incluir com a diretiva de metadados %{code}"
     deleted_notice: "Este script foi excluído."
     deleted_notice_with_reason: "Este script foi excluído em resposta a %{report_link:esta denúncia}."
     deleted_notice_with_related: "O script solicitado foi excluído. Veja alguns scripts relacionados."
@@ -71,7 +70,6 @@ pt-BR:
     delete_update_behaviours:
       keep: "As cópias instaladas permanecerão como estão."
       blanked: "O script instalado será substituído por uma versão em branco. Essa opção é útil quando o script prejudica o funcionamento dos sites em que é executado."
-      redirect: "Os usuários passarão a receber atualizações do script indicado abaixo, que substituirá o script instalado."
     delete_permanently_heading: "Exclusão permanente"
     delete_permanently_explanation_html: >-
         <p>A exclusão permanente remove o script e todos os registros associados a
@@ -227,7 +225,6 @@ pt-BR:
     warning_version_not_incremented_html: "Você alterou o código sem aumentar o número em <code>@version</code>. Quem já instalou o script pode não receber a atualização."
     warning_version_missing_html: "Você não informou <code>@version</code>. A diretiva <code>@version</code> é necessária para que os usuários recebam atualizações. Um exemplo é <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Gerar <code>@version</code> automaticamente"
-    warning_namespace_missing_html: "Você não informou <code>@namespace</code>. A diretiva <code>@namespace</code> ajuda a evitar conflitos se o usuário instalar outro script com o mesmo nome. Para <code>@namespace</code>, basta usar um identificador exclusivo, como uma URL que você controla."
     warning_namespace_missing_generate_automatically_html: "Gerar um <code>@namespace</code> automaticamente"
     warning_namespace_changed_html: "Você alterou <code>@namespace</code>. Manter o mesmo valor em <code>@namespace</code> permite que os usuários reinstalem o script para atualizá-lo."
     warning_potentially_minified_html: "Seu script parece conter código minificado (compactado). Se usa uma biblioteca minificada, carregue-a com <code>@require</code> a partir de %{allowed_requires_link}. Scripts com código minificado podem ser removidos."
@@ -243,7 +240,6 @@ pt-BR:
     localized_additional_info_with_no_name: "Você incluiu informações adicionais para o idioma “%{locale_code}”, mas não informou @name:%{locale_code}."
     invalid_matchers: "Padrões de correspondência inválidos: %{matches}"
     code_syncing_from_url_html: "Origem da sincronização do código deste script: %{field}"
-    provide_code_syncing_from_url_html: "O %{site_name} pode importar scripts hospedados em outros locais, como um repositório no GitHub, seu próprio servidor ou outro site de scripts de usuário. Para ativar a sincronização do script, informe a URL no campo a seguir. %{field}"
     code_syncing_from_webhook_html: "O código deste script é sincronizado por webhook. Usaremos a URL a seguir para associar as solicitações do webhook a este script. %{field}"
     sync_type_intro: "Modo de sincronização do script:"
     sync_type_1:
@@ -429,10 +425,6 @@ pt-BR:
         many: "Alguns dos seus scripts têm hashes de integridade de sub-recursos incorretos: %{script_links}."
         other: "Alguns dos seus scripts têm hashes de integridade de sub-recursos incorretos: %{script_links}."
       script_notice:
-        text_html:
-          one: "Este script usa um hash de integridade de sub-recurso incorreto: %{detail}."
-          many: "Este script usa hashes de integridade de sub-recursos incorretos: %{detail}."
-          other: "Este script usa hashes de integridade de sub-recursos incorretos: %{detail}."
         detail: "<code>%{url}</code> deve usar o hash <code>%{expected_hash}</code> (última verificação: %{last_checked_at})"
   script_sets:
     heading: "Conjuntos de scripts"
@@ -578,8 +570,6 @@ pt-BR:
     sign_in_external: "Entrar com um serviço externo"
     sign_in_with: "Entrar com %{provider}"
     sign_in_password: "Entrar com uma senha"
-    sign_in_email_used_no_external_services_html: "O e-mail “%{email}” já está em uso por “%{user_name}”. Se essa conta é sua e você também quer usar %{provider}, primeiro %{sign_in_link} na conta e depois adicione o login com %{provider}."
-    sign_in_email_used_with_external_services_html: "O e-mail “%{email}” já está em uso por “%{user_name}”, que acessa o site com %{existing_providers}. Se essa conta é sua e você também quer usar %{provider}, primeiro %{sign_in_link} na conta e depois adicione o login com %{provider}."
     sign_in_email_used_sign_in_link: "entre"
     sign_in_email_missing: "O %{site_name} exige um e-mail para criar uma conta, mas o serviço %{provider} não forneceu o seu. Adicione um e-mail à sua conta em %{provider} e tente entrar novamente. Outra opção é criar uma conta com e-mail e senha no %{site_name} e depois vincular o login com %{provider}."
     sign_in_name_used: "O nome '%{name}' já está em uso. Escolha um nome diferente."
@@ -915,16 +905,6 @@ pt-BR:
           <p>Estas regras se aplicam apenas a código externo executável. Não há restrições ao carregamento de conteúdo não executável, como JSON ou CSS.</p>
       rationale:
         title: Justificativa
-        content_html: |
-            <p>Os scripts de usuário podem carregar e executar outros scripts de várias maneiras, como as listadas abaixo.</p>
-            <ul>
-            <li>Usar as chaves de metadados %{require_doc_link:<code>@require</code>} e %{resource_doc_link:<code>@resource</code>}.</li>
-            <li>Usar <code>XmlHttpRequest</code> para baixar o script e <code>eval</code> para executá-lo.</li>
-            <li>Adicionar uma tag <code>&lt;script&gt;</code> dinamicamente.</li>
-            <li>Usar a opção %{webpack_externals_link:<code>externals</code>} do webpack.</li>
-            <li>Atualizar o script automaticamente ou orientar o usuário a realizar uma ação para atualizá-lo.</li>
-            </ul>
-            <p>Esse recurso é útil e a maioria dos autores o usa para fins legítimos, mas também pode haver uso mal-intencionado. Um dos princípios do %{site_name} é permitir que o usuário examine o código de um script. Scripts externos podem mudar sem aviso ou histórico, fornecer códigos diferentes a pessoas diferentes e ocultar código malicioso em bibliotecas conhecidas. Mesmo que alguém verifique um script externo e confirme sua legitimidade, isso não garante que ele sempre tenha sido ou continue sendo legítimo.</p>
       cdns:
         title: Redes de distribuição de conteúdo (CDNs)
         content_html: |
@@ -1066,17 +1046,6 @@ pt-BR:
           <h2>Scripts publicados no %{site_name}</h2> <p>O %{site_name} hospeda conteúdo
           criado pelos usuários. Os scripts publicados podem rastrear os usuários
           que os instalam.</p>
-      data_retention_html: >
-          <h2>Retenção de dados</h2> <p>O %{site_name} mantém por tempo indeterminado
-          os dados das contas e o conteúdo publicado pelos usuários, como scripts
-          e comentários. Os usuários podem %{delete_user_link:excluir suas contas
-          e seu conteúdo aqui}.</p> <p>Quando uma conta é excluída, suas conversas
-          e mensagens são excluídas para todos os participantes.</p> <p>Os dados de
-          navegação anônima, como endereço IP, agente de usuário e páginas visitadas,
-          são mantidos por uma semana após o acesso.</p> <p>O banco de dados registra
-          os envios de comentários ao Akismet para detecção de spam. Esses registros
-          normalmente são excluídos após uma semana. Se houver uma denúncia relacionada,
-          os registros são mantidos enquanto ela estiver pendente.</p>
       third_party_libraries_html: >
           <h2>Bibliotecas de terceiros</h2> <p>O %{site_name} pode incluir código
           de terceiros para coletar estatísticas ou exibir anúncios no site. Essas
@@ -1237,20 +1206,6 @@ pt-BR:
 
         <li>Tudo o que você incluir na denúncia ficará visível ao público, mas só
         os moderadores poderão ver que foi você quem a enviou.</li>
-
-        <li>Se usar este recurso de forma abusiva, <i>você</i> poderá sofrer um banimento.</li>
-
-        </ul>
-    new_message_notes_html: >
-        <p>Antes de denunciar, lembre-se do seguinte.</p> <ul>
-
-        <li>Tudo o que você escrever na denúncia ficará visível ao público. Só os
-        moderadores poderão ver quem a enviou e o conteúdo da mensagem denunciada.</li>
-
-        <li>Um moderador analisará a denúncia e tomará as medidas cabíveis.</li>
-
-        <li>Discordar do conteúdo ou acreditar que ele é falso não é motivo válido
-        para uma denúncia.</li>
 
         <li>Se usar este recurso de forma abusiva, <i>você</i> poderá sofrer um banimento.</li>
 
@@ -1614,7 +1569,6 @@ pt-BR:
     attribution: "Os direitos autorais pertencem aos autores dos scripts. Consulte a licença de cada script."
   importing:
     title: Importar scripts
-    intro: "O %{site_name} pode importar scripts hospedados em outros locais, como um repositório no GitHub, seu próprio servidor ou outro site de scripts de usuário."
     url_entry_label: Informe uma URL por linha. Cada URL deve apontar diretamente para o arquivo JS ou CSS original.
     language:
       label: Em que linguagem foram escritos os arquivos das URLs acima?

@@ -41,7 +41,6 @@ tr:
     post_install:
       promoted_script_intro: "Şunlar da ilginizi çekebilir…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Bu script direkt olarak kurulamaz. Başka scriptler için bir kütüphanedir ve meta yönergeleri içerir %{code}"
     deleted_notice: "Bu script silinmiş."
     deleted_notice_with_reason: "Bu betik, %{report_link:bu rapor} nedeniyle silinmiştir."
     deleted_notice_with_related: "İstediğiniz betik silinmiştir, ancak işte size bazı benzer betikler."
@@ -67,7 +66,6 @@ tr:
     delete_update_behaviours:
       keep: "Olduğu gibi bırakacaklar."
       blanked: "Betikleri, boş bir betiğe dönüştürülecek. Bu, yalnızca betiğin çalıştığı sitelerde olumsuz etkileri olduğunda uygundur."
-      redirect: "Aşağıda belirttiğiniz betiğe yönlendirilip kaydedilecekler."
     delete_permanently_heading: "Kalıcı olarak silme"
     delete_permanently_explanation_html: >-
         <p>Kalıcı olarak silme, forum tartışmaları ve moderatör günlükleri hariç betiğinizi
@@ -218,7 +216,6 @@ tr:
     warning_version_not_incremented_html: "Kodu güncelledin fakat <code>@version</code> numarasını arttırmadın. Önceden senin scriptini yüklemiş olanlar güncelleme alamayabilir."
     warning_version_missing_html: " <code>@version</code>'i belirtmediniz. <code>@version</code> kullanıcıların güncellemeleri alması için gereklidir. Bu şekilde belirtebilirsiniz: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "<code>@version</code> 'i otomatik oluştur"
-    warning_namespace_missing_html: "<code>@namespace</code> belirtmemişsiniz. <code>@namespace</code>, kullanıcıların aynı ada sahip başka bir betik yüklemesi durumunda çakışmaları önlemeye yardımcı olur. <code>@namespace</code>’in benzersiz bir dize olması yeterlidir; genellikle sizin kontrolünüz altındaki bir URL kullanılır."
     warning_namespace_missing_generate_automatically_html: "Otomatik bir <code>@namespace</code> oluştur"
     warning_namespace_changed_html: "Senin <code>@namespace</code> değişmiş.Tutarlı bir  <code>@namespace</code>  kullanıcıların scriptini güncellemek amaçlı yeniden yükleyebilmesi için gereklidir."
     warning_potentially_minified_html: "Senin script kodun küçültülmüş (kompreslenmiş) gibi görünüyor. Eğer küçültülmüş kütüphane kullanıyorsan, bunun yerine <code>@require</code> buradan %{allowed_requires_link}.  Scriptten küçültülmüş kodun çıkarılması gerekir."
@@ -234,7 +231,6 @@ tr:
     localized_additional_info_with_no_name: " '%{locale_code}' yeri için ek bilgi belirtildi, ancak @name:%{locale_code} sağlanmadı."
     invalid_matchers: "Geçersiz match ifadeleri kullanıldı:%{matches}"
     code_syncing_from_url_html: "Bu scriptin kodun senkronizasyonu şuraya ayarlanmış: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name}'a başka yerlerde barındırılan scriptleri aktarabilirsin, örnek olarak versiyon kontrol sisteminden (GitHub gibi), senin serverından, ya da başka user script hosting sitelerinden. Scriptlerinin senkronizasyonunu etkinleştirmek için ihtiyacını sağlayacak bir URL: %{field}"
     code_syncing_from_webhook_html: "Bu script kodu bir webhook ile senkronize olacak şekilde ayarlandı. Webhook isteklerini şu URL'ye göre eşleştireceğiz: %{field}"
     sync_type_intro: "Script senkronize olacak:"
     sync_type_1:
@@ -407,9 +403,6 @@ tr:
         one: "Yanlış alt kaynak bütünlüğü hash değerlerine sahip komut dosyalarınız var: %{script_links}."
         other: "Yanlış alt kaynak bütünlüğü hash değerlerine sahip betikleriniz var: %{script_links}."
       script_notice:
-        text_html:
-          one: "Bu betik, hatalı alt kaynak bütünlüğü karma değerleri kullanıyor: %{detail}."
-          other: "Bu betik, hatalı bir alt kaynak bütünlüğü hash'i kullanıyor: %{detail}."
         detail: "<code>%{url}</code> hash kullanmalıdır <code>%{expected_hash}</code> (son denetim tarihi %{last_checked_at}) "
   script_sets:
     heading: "Betik Setleri"
@@ -535,8 +528,6 @@ tr:
     sign_in_external: "Dış servisler ile oturum aç"
     sign_in_with: "%{provider} ile giriş yap"
     sign_in_password: "Şifren ile oturum aç"
-    sign_in_email_used_no_external_services_html: "'%{email}' zaten kullanılıyor '%{user_name}' kullanıcısı tarafından. Eğer bu sen isen ve %{provider} ile ek bir oturum açmak istersen, %{sign_in_link} hesabınıza girerek, kendinize %{provider} oturum açma yöntemini ekleyin."
-    sign_in_email_used_with_external_services_html: "'%{email}' zaten kullanılıyor '%{user_name}' kullanıcısı tarafından, %{existing_providers} ile. Eğer bu sen isen ve %{provider} ile ek bir oturum açmak istersen, %{sign_in_link} hesabınıza girerek, kendinize %{provider} oturum açma yöntemini ekleyin."
     sign_in_email_used_sign_in_link: "oturum aç"
     sign_in_email_missing: "%{site_name}'ta yeni hesap yaratmak için e-posta gereklidir, ama %{provider} senin için bir tane vermedi. Sen %{provider} hesabını güncelleyebilirsin bir tane sahipsen, tekrar oturum açmayı deneyebilirsin, ya da %{site_name}'ta normal e-posta/şifre oluşturarak hesap yarattıktan sonra %{provider} hesabı ekleyebilirsin."
     sign_in_name_used: "İsim '%{name}' zaten kullanılıyor. Başka bir tane seçin."

@@ -43,14 +43,13 @@ fr:
     post_install:
       promoted_script_intro: "Vous aimerez peut-être aussi…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Ce script ne doit pas être installé directement. C'est une librairie destinée à être incluse dans d'autres scripts avec la méta-directive %{code}"
     deleted_notice: "Ce script a été supprimé."
     deleted_notice_with_reason: "Ce script a été supprimé en raison de %{report_link:ce rapport}."
     deleted_notice_with_related: "Le script que vous avez demandé a été supprimé, mais voici quelques scripts similaires."
     deleted_notice_with_related_and_reason: "Le script que vous avez demandé a été supprimé en raison de %{report_link:ce rapport}, mais voici quelques scripts associés."
     deleted_undelete_notice_html: "Ce script a été bloqué par un modérateur et ne peut pas être restauré. Pour les raisons suivantes: \"<i>%{delete_reason}</i>\"."
     deleted_locked_author_notice_html: "Ce script a été supprimé par un modérateur en réponse à %{report_link:ce rapport} et n'est pas accessible aux autres. La raison fournie est : \"<i>%{delete_reason}</i>\". Veuillez consulter les règles de %{code_rules_link:%{site_name}}. Si vous pensez que la suppression est une erreur, vous pouvez %{appeal_link:fare appel} pour cette suppression. Ne republiez pas ce script ; cela peut entraîner un ban sur %{site_name}."
-    self_deleted_locked_author_notice_html: "Ce script a été supprimé par vous en réponse à %{report_link:ce rapport} et n'est pas accessible aux autres. Si vous avez mis à jour votre script pour être conforme aux %{code_rules_link:règles%{site_name}}, vous pouvez %{appeal_link:submit an appeal} de cette suppression. Ne republiez pas ce script ; cela peut entraîner une interdiction de %{site_name}."
+    self_deleted_locked_author_notice_html: "Ce script a été supprimé par vous en réponse à %{report_link:ce rapport} et n'est pas accessible aux autres. Si vous avez mis à jour votre script pour être conforme aux %{code_rules_link:règles de %{site_name}}, vous pouvez %{appeal_link:faire appel} de cette suppression. Ne republiez pas ce script ; cela peut entraîner un bannissement de %{site_name}."
     deleted_author_notice: "Ce script a été supprimé et n'est plus accessible aux autres. Vous pouvez le restaurer à partir de l'onglet Supprimer."
     version_notice_html: "Version au %{date}. Voir %{latest_version_link}."
     version_notice_latest_version_link: "la dernière version"
@@ -59,6 +58,13 @@ fr:
     info_page: "Info"
     code_page: "Code"
     wrap_lines: "Enveloppe les lignes"
+    explain_with_claude: "✨ Expliquer le code."
+    ai_warning:
+      title: "Avant d'utiliser l'IA"
+      accuracy: "Les explications générées par l’IA peuvent être inexactes ou incomplètes. Ne leur faites pas automatiquement confiance ; examinez le code source et vérifiez les affirmations importantes."
+      account: "Un compte Claude est nécessaire. Toute requête envoyée à Claude sera décomptée du quota de votre compte Claude."
+      cancel: "Annuler"
+      continue: "Continuer avec Claude"
     history_page: "Historique"
     feedback_page: "Commentaires (%{count})"
     stats_page: "Stats"
@@ -68,8 +74,7 @@ fr:
     delete_update_behaviour: "Que voudriez-vous qu'il se passe aux utilisateurs qui ont précédemment installé votre script ? "
     delete_update_behaviours:
       keep: "Ils le garderont comme tel."
-      blanked: "Ils seront mis à jour en un script vierge. Cela arrive lorsque qu'un  script  a un effet négatif sur les sites sur lesquels il s'exécute."
-      redirect: "Ils seront redirigés et mis à jour vers le script que vous spécifiez ci-dessous."
+      blanked: "Ils seront mis à jour en un script vierge. Cela arrive lorsqu'un script a un effet négatif sur les sites sur lesquels il s'exécute."
     delete_permanently_heading: "Suppression définitive"
     delete_permanently_explanation_html: >-
         <p>La suppression définitive de votre script le supprimera ainsi que tous
@@ -89,7 +94,7 @@ fr:
     admin:
       title: "%{script_name} - Admin"
       promoted_heading: "Script promotionnel"
-      promoted_explanation: "Après avoir installer le script, %{site_name} peut suggérer à l'utilisateur d'essayer un autre script de votre choix."
+      promoted_explanation: "Après avoir installé le script, %{site_name} peut suggérer à l'utilisateur d'essayer un autre script de votre choix."
       promoted_script_label: "URL du script à promouvoir"
       promoted_submit: "Script à promouvoir"
       sync_heading: "Source de synchronisation"
@@ -120,7 +125,7 @@ fr:
     code_title: "%{script_name} - Code source"
     feedback_title: "%{script_name} - Commentaires"
     feedback_no_discussions_on_page_form: "Aucune discussion n'a encore été posté."
-    feedback_report_instead: "Si vous pensez que ce script enfreint %{rules_link:les règles de%{site_name}}, veuillez %{report_link:le signaler pour le retirer}."
+    feedback_report_instead: "Si vous pensez que ce script enfreint %{rules_link:les règles de %{site_name}}, veuillez %{report_link:le signaler pour le retirer}."
     stats_title: "%{script_name} - Stats"
     stats_daily_installs_heading: "Nombre d'installations par jour"
     stats_weekly_installs_heading: "Nombre d'installations par semaine"
@@ -221,7 +226,6 @@ fr:
     warning_version_not_incremented_html: "Vous avez mis à jour le code source mais n'avez pas modifié la clé <code>@version</code>. Ceux qui ont déjà installé votre script risquent de ne pas recevoir la mise à jour."
     warning_version_missing_html: "Vous n'avez pas spécifié de <code>@version</code>. <code>@version</code> est nécessaire pour que les utilisateurs reçoivent les mises à jour. Vous pouvez en spécifier un comme ceci : <code>// @version 1.0</code>"
     warning_version_missing_generate_automatically_html: "Générer une <code>@ version</code> automatiquement"
-    warning_namespace_missing_html: "Vous n'avez pas spécifié de <code>@namespace</code>. <code>@namespace</code> permet d'éviter les collisions si les utilisateurs installent un autre script du même nom. <code>@namespace</code> doit juste être une chaîne unique ; souvent l'URL que l'auteur que vous contrôlez est utilisée."
     warning_namespace_missing_generate_automatically_html: "Générer un <code>@namespace</code> automatiquement"
     warning_namespace_changed_html: "Votre <code>@namespace</code> a changé. Un <code>@namespace</code> cohérent permet aux utilisateurs de réinstaller votre script pour le mettre à jour."
     warning_potentially_minified_html: "Votre script semble contenir du code minimisé (compressé). Si vous utilisez une bibliothèque minimisée, veuillez utiliser <code>@require</code> depuis %{allowed_requires_link}. Les scripts avec du code minimisé risquent d'être supprimés."
@@ -237,7 +241,6 @@ fr:
     localized_additional_info_with_no_name: "Une information additionnelle a été spécifiée pour la région '%{locale_code}', mais pas de @name:%{locale_code} n'est présent dans le script."
     invalid_matchers: "Matchs invalides utilisés: %{matches}"
     code_syncing_from_url_html: "Le code de ce script est configuré pour se synchroniser depuis : %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} peut importer des scripts déjà hébergés autre part, par exemple depuis un gestionnaire de version (comme Github), votre propre serveur, ou un autre site d'hébergement de scripts utilisateur. Pour activer la synchronisation de votre script, spécifiez une URL : %{field}"
     code_syncing_from_webhook_html: "Le code de ce script est configuré pour se synchroniser avec un webhook. Nous ferons correspondre les requêtes du webhook à ce script en fonction de cette URL :%{field}"
     sync_type_intro: "Le script va être synchronisé :"
     sync_type_1:
@@ -286,7 +289,7 @@ fr:
     support_feedback_or_report: "%{support_url:Visiter le site de l'auteur pour obtenir de l'aide}, %{feedback_link:poser une question, écrire un avis}, ou %{report_link:signaler le script}."
     support_email_feedback_or_report: "%{support_url:Envoyer un e-mail à l'auteur pour obtenir de l'aide}, %{feedback_link:poser une question, écrire un avis}, ou %{report_link:signaler le script}."
     adult_content: "Contenu adulte"
-    adult_content_self_report: "Ce script contient du contenu pour adultes ou est  pour un site qui contient du contenu pour adultes."
+    adult_content_self_report: "Ce script contient du contenu pour adultes ou est pour un site qui contient du contenu pour adultes."
     adult_content_self_report_explanation: "%{site_name} autorise les scripts avec du contenu adulte, mais ils doivent être identifiés comme tels pour permettre aux utilisateurs de choisir si il le voit."
     not_adult_content_self_report_html: "Ce script ne contient <strong>pas</strong> de contenu adulte et n'est <strong>pas</strong> pour un site qui contient du contient du contenu adulte."
     not_adult_content_self_report_explanation: "%{site_name} permet les scripts à contenu adulte, mais doivent être indiqué comme tels afin que les utilisateurs peuvent choisir de les voir. Votre script a été marqué comme ayant du contenu adulte. Vous pouvez signaler que votre script n'en contient pas; Il sera vérifié par un modérateur."
@@ -412,10 +415,6 @@ fr:
         many: "Vous avez des scripts avec des hachages d'intégrité de sous-ressources incorrects : %{script_links}."
         other: "Vous avez des scripts avec des hachages d'intégrité de sous-ressources incorrects : %{script_links}."
       script_notice:
-        text_html:
-          one: "Ce script utilise un hachage d'intégrité de sous-ressource incorrect : %{detail}"
-          many: "Ce script utilise des hachages d'intégrité de sous-ressources incorrects : %{detail}."
-          other: "Ce script utilise des hachages d'intégrité de sous-ressource incorrects : %{detail}"
         detail: "<code>%{url}</code> devrait utiliser le hachage <code>%{expected_hash}</code> (dernière vérification le %{last_checked_at})"
   script_sets:
     heading: "Ensembles de scripts"
@@ -559,8 +558,6 @@ fr:
     sign_in_external: "S'identifier avec un service externe"
     sign_in_with: "S'identifier avec %{provider}"
     sign_in_password: "S'identifier avec un mot de passe"
-    sign_in_email_used_no_external_services_html: "'%{email}' est déjà utilisé par '%{user_name}'. Si c'est vous, et que vous souhaitez vous identifier également via %{provider}, %{sign_in_link} d'abord à votre compte, puis ajoutez l'identification via %{provider}."
-    sign_in_email_used_with_external_services_html: "'%{email}' est déjà utilisé par '%{user_name}', via %{existing_providers}. S'il s'agit de vous et que vous souhaitez vous identifier également via %{provider}, %{sign_in_link} d'abord à votre compte, puis ajoutez l'identification via %{provider}."
     sign_in_email_used_sign_in_link: "s'identifier"
     sign_in_email_missing: "%{site_name} nécessite une adresse email pour créer un nouveau compte, mais %{provider} n'en fournit pas pour vous. Vous pouvez soit mettre à jour votre compte %{provider} pour en avoir une, et réessayer de vous identifier, ou créer un compte normal email/mot de passe sur %{site_name}, puis lui ajouter votre compte %{provider}."
     sign_in_name_used: "Le nom '%{name}' est déjà utilisé. Veuillez en choisir un autre."
@@ -890,16 +887,6 @@ fr:
           <p>Notez que ces règles ne s'appliquent qu'au code exécutable externe. Le chargement de code non exécutable, par exemple JSON ou CSS, n'ont pas restrictions.</p>
       rationale:
         title: Raisonnement
-        content_html: |
-            <p>Les scripts utilisateur ont la capacité technique de charger et d'exécuter d'autres scripts. Cela peut être fait de différentes manières, notamment :</p>
-            <ul>
-            <li>Les clés de métadonnées %{require_doc_link:<code>@require</code>} et %{resource_doc_link:<code>@resource</code>}.</li>
-            <li><code>XmlHttpRequest</code> pour télécharger le script, puis <code>eval</code> pour l'exécuter.</li>
-            <li>Ajout d'un <code>&lt;script&gt;</code> marquer dynamiquement.</li>
-            <li>L'option %{webpack_externals_link:<code>externes</code>} de Webpack.</li>
-            <li>Effectuer une mise à jour du script, qu'elle soit effectuée automatiquement ou en demandant à l'utilisateur d'effectuer une action.</li>
-            </ul>
-            <p>Bien qu'il s'agisse d'une fonctionnalité utile et que la plupart des auteurs de scripts l'utilisent à des fins légitimes, elle peut également être utilisée de manière malveillante. L'un des principes fondamentaux de %{site_name} est que l'utilisateur doit pouvoir inspecter le code dans un script. Les scripts externes peuvent contourner ce principe de plusieurs manières : ils peuvent changer sans avertissement ni historique, ils peuvent servir un code différent à différentes personnes et ils peuvent être utilisés pour cacher du code malveillant au milieu de bibliothèques connues. Même si quelqu'un devait vérifier un script externe et déterminer qu'il est légitime, cela ne garantirait pas que ce script a toujours été ou sera toujours légitime.</p>
       cdns:
         title: Réseaux de diffusion de contenu (CDNs/RDC)
         content_html: |
@@ -1044,8 +1031,8 @@ fr:
       title: 'Antifeatures '
       intro_html: |
           <p>Les antifeatures sont des éléments ajoutés aux scripts au profit des auteurs plutôt que des utilisateurs, comme les publicités ou le suivi. Les scripts avec des antifeatures sont autorisés selon les règles de %{rules_link:%{site_name}} mais ils doivent être marqués avec <code>@antifeature</code> dans le bloc de métadonnées du script. Cela garantira que l'utilisateur est conscient de l'antifeature avant l'installation.</p>
-          <p>Les antifeatures sont spécifiées comme %{meta_keys_link: script meta keys} avec le format <code>@antifeature <i>type</i> <i>description</i></code>. <i>ce type</i> est obligatoire et la <i>description</i> est facultative.</p>
-          <p>Cette page décrit les types de <code>@antifeature</code> reconnus par%{site_name}. D'autres types peuvent être utilisés, mais la présence de l'antifeature ne doit pas être contraire aux règles de %{rules_link:%{site_name}}.</p>
+          <p>Les antifeatures sont spécifiées comme %{meta_keys_link: script meta keys} avec le format <code>@antifeature <i>type</i> <i>description</i></code>. <i>Ce type</i> est obligatoire et la <i>description</i> est facultative.</p>
+          <p>Cette page décrit les types de <code>@antifeature</code> reconnus par %{site_name}. D'autres types peuvent être utilisés, mais la présence de l'antifeature ne doit pas être contraire aux règles de %{rules_link:%{site_name}}.</p>
       ads_html: |
           <p>Le script insère des publicités sur les pages visitées par l'utilisateur.</p>
           <p>Les éléments suivants <i>ne nécessitent pas</i> l'utilisation d'annonces <code>@antifeature</code>:</p>
@@ -1130,7 +1117,7 @@ fr:
     name: "Signaler #%{id}"
     report_filed: "Votre rapport sera examiné par un modérateur."
     new_report_title:
-      user: "Signaler%{user}"
+      user: "Signaler %{user}"
       comment: "Signaler un commentaire de %{user}"
       message: "Signaler un message de %{user}"
       script: "Signaler %{script}"
@@ -1499,7 +1486,6 @@ fr:
     attribution: "Copyright des auteurs des scripts, voir chaque script individuel pour les licences"
   importing:
     title: Importer des scripts
-    intro: "%{site_name} peut importer des scripts déjà hébergés ailleurs, par exemple dans un système de contrôle de version (comme GitHub), votre propre serveur ou un autre site d'hébergement de scripts utilisateur."
     url_entry_label: Fournissez les URL à partir desquelles importer, séparées par des sauts de ligne. Il doit s'agir d'URL vers les fichiers JS ou CSS bruts.
     language:
       label: Dans quelle langue sont les URL ci-dessus?
@@ -1554,13 +1540,13 @@ fr:
             Un rapport sur votre script %{script_link:%{script_name}} sur %{site_name} a été marqué comme résolu par un modérateur car il pense que vous avez résolu le problème. Votre script restera actif. Vous pouvez %{report_link:revoir ce rapport}.
             </p>
       report_rebutted_reporter:
-        subject: "Votre rapport sur%{script_name} par %{site_name}a reçu une réponse"
+        subject: "Votre rapport sur %{script_name} par %{site_name} a reçu une réponse"
         body_html: |
             <p>
             Votre rapport sur %{script_link:%{script_name}} sur %{site_name} a reçu une réponse. Vous pouvez %{report_link:revoir cette réponse}. Un modérateur examinera votre rapport et cette réponse et décidera du résultat.
             </p>
       report_upheld_reporter:
-        subject: "Votre rapport sur%{script_name}par%{site_name}a été confirmé"
+        subject: "Votre rapport sur %{script_name} par %{site_name} a été confirmé"
         body_html: |
             <p>
             Votre signalement sur %{script_link:%{script_name}} de %{site_name} a été confirmé par un modérateur et le script a été supprimé. Vous pouvez %{report_link:revoir le rapport}.
@@ -1572,7 +1558,7 @@ fr:
             Votre rapport sur %{script_link:%{script_name}} de %{site_name} a été fermé car le script a été supprimé par son auteur. Vous pouvez %{report_link:revoir le rapport}.
             </p>
       report_dismissed_reporter:
-        subject: "Votre rapport sur%{script_name}par%{site_name}a été rejeté"
+        subject: "Votre rapport sur %{script_name} par %{site_name} a été rejeté"
         body_html: |
             <p>
             Votre rapport sur %{script_link:%{script_name}} sur %{site_name} a été rejeté par un modérateur donc le script que vous avez signalé restera actif. Vous pouvez %{report_link:revoir le rapport}.

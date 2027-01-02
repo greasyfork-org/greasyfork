@@ -38,7 +38,6 @@ sv:
     downgrade: "Nergradera till version %{version}"
     reinstall: "Återinstallera version %{version}"
     old_version_warning: "Det här är inte senaste versionen av denna skripten. Om du installer det, du kommer aldrig bli uppdaterad till en nyare version. Installera det även?"
-    library_instructions_html: "Detta skript bör inte installeras direkt. Det är ett bibliotek för andra skript att inkludera med meta-direktivet %{code}"
     deleted_notice: "Detta skript har blivit raderat"
     deleted_notice_with_reason: "Det här skriptet har blivit borttaget på grund av %{report_link:denna rapporteringen}."
     deleted_notice_with_related: "Skripten du har viljat ha har blivit raderad, men här är några relaterade skripter"
@@ -172,7 +171,6 @@ sv:
     additional_info_locale_repeated: "Lägg endast till en ytterligare info för språket '%{locale_code}'."
     localized_additional_info_with_no_name: "En ytterligare info var specificerad för språkvarianten '%{locale_code}', men inget @name:%{locale_code} tillhandahölls."
     code_syncing_from_url_html: "Detta skriptets kod är inställt på att synka från: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} kan importera skript som redan värd någon annanstans, till exempel i ett versionshanteringssystem (som GitHub), din egen server, eller en annan användar skript webbsida.till att aktivera synkronisering för dina skript, tillhandahålla en webbadress: %{field}"
     sync_type_intro: "Skriptet kommer synkas:"
     sync_type_1:
       name: Manuell
@@ -345,8 +343,6 @@ sv:
     sign_in_external: "Logga in via en extern tjänst"
     sign_in_with: "Logga in med %{provider}"
     sign_in_password: "Logga in med lösenord"
-    sign_in_email_used_no_external_services_html: "'%{email}' används redan av användaren '%{user_name}'. Om det är du och du fortfarande vill logga in vid %{provider}, %{sign_in_link} på ditt konto först och lägg sedan till %{provider}-inloggningen."
-    sign_in_email_used_with_external_services_html: "'%{email}' används redan av användare'%{user_name}', som loggar in med  %{existing_providers}. Om det är du och du vill lägga till ytterligare logga in med %{provider}, %{sign_in_link} på ditt konto först och sedan lägga till din %{provider} inloggning."
     sign_in_email_used_sign_in_link: "logga in"
     sign_in_email_missing: "%{site_name} kräver ett e-post för att göra ett nytt konto, men%{provider} inte försedde dig med en . Du kan antingen uppdatera%{provider} konto för att ha en, sedan försöka logga in igen, eller skapa en normal e-post / lösenord konto på %{site_name}, sedan lägga till din %{provider} konto till det."
     sign_in_name_used: "Namnet '%{name}' används redan. Välj ett annat."

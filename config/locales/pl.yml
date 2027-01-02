@@ -40,7 +40,6 @@ pl:
     downgrade: "Powrót do wersji %{version}"
     reinstall: "Ponowna instalacja wersji %{version}"
     old_version_warning: "To nie jest najnowsza wersja tego skryptu. Jeśli go zainstalujesz, nigdy nie zostanie on zaktualizowany do nowszej wersji. Zainstalować mimo to?"
-    library_instructions_html: "Ten skrypt nie powinien być instalowany bezpośrednio. Jest to biblioteka dla innych skyptów do włączenia dyrektywą meta %{code}"
     deleted_notice: "Ten skrypt został usunięty."
     deleted_notice_with_reason: "Ten skrypt został usunięty z powodu %{report_link:this report}."
     deleted_notice_with_related: "Żądany skrypt został usunięty. Oto kilka podobnych skryptów."
@@ -65,7 +64,6 @@ pl:
     delete_update_behaviours:
       keep: "Zachowaj to tak, jak jest."
       blanked: "Zostanie zaktualizowany do pustego skryptu. Jest to odpowiednie, gdy skrypt miał negatywny wpływ na działanie stron, których dotyczy."
-      redirect: "Zostaną one przekierowane i zaktualizowane do skryptu podanego poniżej."
     delete_permanently_heading: "Trwałe usunięcie"
     delete_permanently_explanation_html: >-
         <p>Permamentnie usunięcie Twój skrypt usunie go wraz ze wszystkimi powiązanymi
@@ -208,7 +206,6 @@ pl:
     warning_version_not_incremented_html: "Kod został przez Ciebie zaktualizowany, jednak nie zwiększono liczby w znaczniku <code>@version</code>. Ci, którzy zainstalowali wcześniej Twój skrypt mogą nie otrzymać zaktualizowanego kodu.."
     warning_version_missing_html: "Nie został sprecyzowany znacznik wersji (<code>@version</code>). Jest on wymagany, aby użytkownicy skryptu mieli możliwość otrzymania aktualizacji. Można go wprowadzić w następujący sposób: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Wygeneruj znacznik <code>@version</code> automatycznie "
-    warning_namespace_missing_html: "Nie został sprecyzowany znacznik przestrzeni nazw (<code>@namespace</code>). Pomaga on w znalezieniu konfliktów, na wypadek instalacji innego skryptu o tej samej nazwie. Wystarczy, aby znacznik <code>@namespace</code> był unikalnym ciągiem znaków, jednak najczęściej jest to adres URL będący pod kontrolą autora skryptu."
     warning_namespace_missing_generate_automatically_html: "Wygeneruj <code>@namespace</code> automatycznie"
     warning_namespace_changed_html: "Twój <code> @namespace </ code> nie zmieniło. Spójne <code> @namespace </ code> pozwala użytkownikom ponownie zainstalować skrypt, aby go zaktualizować."
     warning_potentially_minified_html: "Skrypt wygląda może on zawierać minified (z kompresją) kod. Jeśli używasz minified biblioteki, należy zamiast <code> @require </ code> to z %{allowed_requires_link} wymaga dozwolone. Skrypty z kodem minified podlegają usunięciu."
@@ -223,7 +220,6 @@ pl:
     localized_additional_info_with_no_name: "Dodatkowa informacja została określona dla tłumaczenia '%{locale_code}', ale linia @name:%{locale_code} nie została wprowadzona."
     invalid_matchers: "Użyte nieprawidłowe dopasowania: %{matches}"
     code_syncing_from_url_html: "Kod tego skryptu został ustawiony, by synchronizować się z: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} może importować skrypty, które są hostowane w innym miejscu, na przykład w systemie kontroli wersji (jak GitHub), twój własny serwer lub z innej strony hostującej skrypty użytkownika. Aby włączyć synchronizację skryptu, podaj adres URL: %{field}"
     sync_type_intro: "Ten skrypt będzie synchronizowany:"
     sync_type_1:
       name: Ręcznie
@@ -388,11 +384,6 @@ pl:
         many: "Masz skrypty z nieprawidłowymi skrótami integralności podzasobów: %{script_links}."
         other: "Masz skrypty z nieprawidłowymi skrótami integralności podzasobów: %{script_links}."
       script_notice:
-        text_html:
-          one: "Ten skrypt używa nieprawidłowego skrótu integralności podzasobów: %{detail}."
-          few: "Ten skrypt używa nieprawidłowych skrótów integralności podzasobów: %{detail}."
-          many: "Ten skrypt używa nieprawidłowych skrótów integralności podzasobów: %{detail}."
-          other: "Ten skrypt używa nieprawidłowych skrótów integralności podzasobów: %{detail}."
         detail: "<code>%{url}</code> powinien używać skrótu <code>%{expected_hash}</code> (ostatnio sprawdzono %{last_checked_at})"
   script_sets:
     description: "Zestawy skryptów umożliwiają Ci stworzenie zmodyfikowanej listy skryptów do przeglądania Greasy Fork'a. Możesz dodać skrypty do Twojego zestawu poprzez dołączanie pojedynczych skryptów, zestawów innych użytkowników lub automatycznie generowanych zestawów. Możesz także usunąć skrypty z Twojego zestawów w taki sam sposób."
@@ -507,8 +498,6 @@ pl:
     sign_in_external: "Zaloguj się za pomocą serwisu zewnętrznego"
     sign_in_with: "Zaloguj się z %{provider}"
     sign_in_password: "Zaloguj się z hasłem"
-    sign_in_email_used_no_external_services_html: "'%{email}' jest już w użyciu przez użytkownika '%{user_name}'. Jeśli to jesteś Ty i chcesz dodać dodatkową metodę logowania za pomocą serwisu %{provider}, %{sign_in_link} najpierw do swojego konta, a następnie dodaj serwis %{provider} do logowania."
-    sign_in_email_used_with_external_services_html: "'%{email}' jest już w użyciu przez użytkownika '%{user_name}', który loguje się za pomocą %{existing_providers}. Jeśli to jesteś Ty i chcesz dodać dodatkową metodę logowania za pomocą serwisu %{provider}, %{sign_in_link} najpierw do Twojego konta, potem dodaj twój %{provider} do logowania."
     sign_in_email_used_sign_in_link: "zaloguj się"
     sign_in_email_missing: "%{site_name} wymaga poczty elektronicznej do stworzenia nowego konta, ale serwis %{provider} nie podał jednego dla Ciebie. Możesz jednak później zaktualizować Twoje konto w serwisie %{provider}, by uzyskać jedno i spróbować zalogować się ponownie lub stworzyć normalne konto z pocztą elektroniczną i hasłem na %{site_name}, a później dodać Twoje konto w serwisie %{provider} do konta na %{site_name}."
     sign_in_name_used: "Nazwa użytkownika '%{name}' już jest w użyciu. Wybierz inną."
@@ -1161,7 +1150,6 @@ pl:
     attribution: "Prawa autorskie dla autorów skryptów, zobacz pojedynczy skrypt aby zobaczyć licencjonowanie"
   importing:
     title: Importuj skrypty
-    intro: "%{site_name} może importować skrypty, które są hostowane w innym miejscu, na przykład w systemie kontroli wersji (jak GitHub), twój własny serwer lub z innej strony hostującej skrypty użytkownika."
     url_entry_label: Wprowadź adresy URL, z których nastąpi import, każdy w osobnej linii. Powinny to być adresy do surowych plików JS lub CSS.
     sync_type_label: "Po wstępnym imporcie skrypty powinny zostać zsynchronizowane:"
     additional_info_html: |

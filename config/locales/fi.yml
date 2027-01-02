@@ -30,7 +30,6 @@ fi:
     install: "Asenna tämä skripti"
     install_help: "?"
     install_help_title: "Asennusohje"
-    library_instructions_html: "Tätä skriptiä ei tulisi asentaa suoraan. Se on kirjasto muita skriptejä varten sisällytettäväksi metadirektiivillä %{code}."
     deleted_notice: "Tämä skripti on poistettu."
     deleted_undelete_notice_html: "Moderaattori on lukinnut tämän skriptin, eikä sitä voi peruuttaa. Syynä on: \"<i>%{delete_reason}</i>\"."
     version_notice_html: "Ajankohdalta %{date}. Katso %{latest_version_link}."
@@ -143,7 +142,6 @@ fi:
     additional_info_locale_repeated: "Anna vain yhdet lisätiedot lokalisaatiolle '%{locale_code}'."
     localized_additional_info_with_no_name: "Lisätietoja annettiin lokalisaatiolle '%{locale_code}', mutta @name:%{locale_code} ei annettu."
     code_syncing_from_url_html: "Tämän skriptin koodi on asetettu synkronoitumaan kohteesta: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} voi tuoda skriptejä, joita säilytetään jo muualla, kuten versionhallintajärjestelmässä (kuten GitHub), omalla palvelimellasi, tai toisella userscript-sivustolla. Ottaaksesi käyttöön synkronoinnin skriptillesi, syötä URL: %{field}"
     sync_type_intro: "Skripti synkronoidaan:"
     sync_type_2:
       name: Automaattinen
@@ -220,8 +218,6 @@ fi:
     sign_in_description: "Sisäänkirjautuminen %{site_name}iin sallii sinun lähettää skriptejäsi ja palautetta muiden skripteille. Sinun ei tarvitse kirjautua sisään selataksesi tai asentaaksesi skriptejä."
     sign_in_external: "Kirjaudu sisään ulkoisella palvelulla"
     sign_in_password: "Kirjaudu sisään salasanalla"
-    sign_in_email_used_no_external_services_html: "'%{email}' on jo käytössä käyttäjällä '%{user_name}'. Jos tämä olet sinä ja haluat lisätä kirjautumisen palvelulla %{provider}, %{sign_in_link} tilillesi ensin, sitten lisää %{provider}-kirjautumisesi."
-    sign_in_email_used_with_external_services_html: "'%{email}' on jo käytössä käyttäjällä '%{user_name}', joka kirjautuu sisään palveluilla %{existing_providers}. Jos tämä olet sinä ja haluat lisätä kirjautumisen palvelulla %{provider}, %{sign_in_link} tilillesi ensin, sitten lisää %{provider}-kirjautumisesi."
     sign_in_email_used_sign_in_link: "kirjaudu sisään"
     sign_in_email_missing: "%{site_name} vaatii sähköpostiosoitteen uuden tilin luontia varten, mutta %{provider} ei antanut sellaista puolestasi. Voit joko lisätä %{provider}-tiliisi sellaisen ja yrittää uudelleen, tai luoda normaalin sähköposti/salasana-tunnuksen %{site_name}iin ja sitten lisätä %{provider}-tilisi siihen."
     sign_in_name_used: "Nimi '%{name}' on jo käytössä. Valitse jokin muu."

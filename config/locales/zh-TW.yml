@@ -40,7 +40,6 @@ zh-TW:
     old_version_warning: "這不是此腳本的最新版本，安裝此版本後將不會自動更新。仍要安裝嗎？"
     post_install:
       promoted_script_intro: "你可能也喜歡"
-    library_instructions_html: "此腳本不應該直接安裝，它是一個供其他腳本使用的函式庫。欲使用本函式庫，請在腳本 metadata 寫上： %{code}"
     deleted_notice: "此腳本已被刪除。"
     deleted_notice_with_reason: "此腳本已因%{report_link:此檢舉}被刪除"
     deleted_notice_with_related: "您請求的腳本已被刪除，但是這裡有一些相關的腳本。"
@@ -66,7 +65,6 @@ zh-TW:
     delete_update_behaviours:
       keep: "他們會保持原本的樣子。"
       blanked: "當腳本對其運行的站點有負面影響時，它們將更新為空白腳本。"
-      redirect: "它們將被重定向並更新為您在下面指定的腳本。"
     delete_permanently_heading: "永久刪除"
     delete_permanently_explanation_html: >-
         <p>永久刪除您的腳本將會刪除除「討論區文章、管理員操作記錄」以外的所有資料。</p><p>您的腳本將會於 7 天後永久刪除，在此期間若反悔可取消刪除請求。但期間過後，即使是管理員也無法復原您的腳本。</p>
@@ -209,7 +207,6 @@ zh-TW:
     warning_version_not_incremented_html: "您更新了腳本代碼但未增加 <code>@version</code> 版本號。之前安裝了您的腳本的使用者可能無法自動更新至最新版。"
     warning_version_missing_html: "您沒有指定<code>@version</code>。使用者需要透過<code>@version</code>接受更新。您可以透過這個方法指明：<code>// @version 1.0</code>"
     warning_version_missing_generate_automatically_html: "自動產生 <code>@version</code>"
-    warning_namespace_missing_html: "您未指明<code>@namespace</code>。<code>@namespace</code>可幫助避免在使用者安裝另一個同名腳本時產生衝突。<code>@namespace</code>只需要是一個獨特的字串；通常使用你控制的 URL。"
     warning_namespace_missing_generate_automatically_html: "自動生成<code>@namespace</code>屬性"
     warning_namespace_changed_html: "您已變更 <code>@namespace</code> 。不同的 <code>@namespace</code> 會讓使用者腳本管理器識別為不同腳本，下次使用者更新時，新版本會被識別為新腳本安裝而與舊版本共存。"
     warning_potentially_minified_html: "您的腳本看起來好像包含壓縮過的代碼。如果您使用了壓縮過的函式庫，請改爲透過 <code>@require</code> 引用 %{allowed_requires_link} 所提供的腳本。包含了壓縮代碼的腳本將會被刪除。"
@@ -225,7 +222,6 @@ zh-TW:
     localized_additional_info_with_no_name: "您為 '%{locale_code}' 提供了其他資訊，但是腳本沒有指定 <code>@name:%{locale_code}</code>。"
     invalid_matchers: "使用了無效的匹配表達式：%{matches}"
     code_syncing_from_url_html: "此腳本代碼已設定同步自：%{field}"
-    provide_code_syncing_from_url_html: "%{site_name} 可以匯入您在其他網站託管的腳本，例如版本控制系統 (如 GitHub)、您自己的伺服器、或其他使用者腳本託管網站。要使用該功能，請提供一個網址：%{field}"
     code_syncing_from_webhook_html: "該腳本的代碼設定為與 Webhook 同步，我們將根據以下連結將 Webhook 請求與此腳本匹配：%{field}"
     sync_type_intro: "此腳本將會被同步："
     sync_type_1:
@@ -399,8 +395,6 @@ zh-TW:
       user_notice_html:
         other: "您的腳本具有不正確的子資源完整性哈希值: %{script_links}."
       script_notice:
-        text_html:
-          other: "此腳本使用了不正確的子資源完整性哈希值: %{detail}."
         detail: "<code>%{url}</code> 應使用哈希值<code>%{expected_hash}</code> (上次檢查%{last_checked_at})"
   script_sets:
     heading: "腳本集"
@@ -517,8 +511,6 @@ zh-TW:
     sign_in_external: "透過外部帳號登入"
     sign_in_with: "以 %{provider} 登入"
     sign_in_password: "使用本站帳密登入"
-    sign_in_email_used_no_external_services_html: "「%{email}」已被使用者 「%{user_name}」註冊。如果這個帳號是你的並且您想增加 %{provider} 為可選擇的登入入口，請先以本站帳密%{sign_in_link}本站，本站會將 %{provider} 登入入口對應到您的帳號。"
-    sign_in_email_used_with_external_services_html: "「%{email}」已被使用者 「%{user_name}」註冊，該帳號也透過 %{existing_providers} 登入。如果這個帳號是你的並且您想增加 %{provider} 為可選擇的登入入口，請先以本站帳密%{sign_in_link}本站，本站會將 %{provider} 登入入口對應到您的帳號。"
     sign_in_email_used_sign_in_link: "登入"
     sign_in_email_missing: "%{site_name} 需要一個電子郵件位址才可以建立帳號，但是 %{provider} 並未提供。您可以更新您的 %{provider} 帳號來提供電子郵件位址，然後再次嘗試登入，或者在 %{site_name} 上建立一個 電郵/密碼 登入方式的帳號，然後再新增 %{provider} 登入入口至您的帳號。"
     sign_in_name_used: "使用者名稱「%{name}」已被使用，請選擇一個不同的名字。"
@@ -831,16 +823,6 @@ zh-TW:
           <p>注意：這些規則僅適用於外部可執行代碼。加載但非可執行代碼不受限制，例如JSON或CSS</p>
       rationale:
         title: 運作原理
-        content_html: |
-            <p>使用者腳本具有加載和執行其他腳本的技術能力。這可以透過幾種不同的方式實現，包括：</p>
-            <ul>
-            <li>使用 %{require_doc_link:<code>@require</code>} 和 %{resource_doc_link:<code>@resource</code>} 元屬性</li>
-            <li>使用 <code>XmlHttpRequest</code> 下載腳本，然後使用 <code>eval</code> 執行</li>
-            <li>動態添加 <code>&lt;script&gt;</code> 標籤</li>
-            <li>使用 Webpack 的 %{webpack_externals_link:<code>externals</code>} 選項</li>
-            <li>執行腳本的更新，無論是自動執行還是引導使用者執行操作</li>
-            </ul>
-            <p>雖然這是一個實用功能，並且大多數腳本作者都是出於合法目的使用，但它也可能被惡意利用。%{site_name} 的核心原則之一是使用者必須能夠檢查腳本中的代碼。外部腳本可以透過多種方式繞過這一原則：它們可能會在沒有警告或歷史記錄的情況下發生更改，它們可以為不同的人提供不同的代碼，它們還可以用於在已知庫的中間隱藏惡意代碼。即使有人檢查了外部腳本並確定其是合法的，也不能保證該腳本一直是合法的或將來會一直是合法的。</p>
       cdns:
         title: 內容傳遞網路（CDNs）
         content_html: |
@@ -1336,7 +1318,6 @@ zh-TW:
     attribution: "版權屬於腳本作者，請在各腳本的頁面查詢相關授權"
   importing:
     title: 匯入腳本
-    intro: "%{site_name} 可以從其他網站匯入腳本，比如代碼版本控制系統 （例如 GitHub）、你自己的伺服器或其他的使用者腳本網站。"
     url_entry_label: 提供要匯入的URL，以新行分隔。這些URL應該指向原始的JavaScript或CSS文件。
     language:
       js: JavaScript

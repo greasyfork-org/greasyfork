@@ -43,7 +43,6 @@ nl:
       info_html: "‘%{script}’ zou nu geïnstalleerd moeten zijn. Als je problemen ervaart tijdens het installeren, %{help_link:bekijk dan onze documentatie}. Feedback is belangrijk om de kwaliteit van scripts op %{site_name} hoog te houden. Als je ‘%{script}’ hebt uitgeprobeerd, overweeg dan %{feedback_link:een recensie achter te laten}."
       promoted_script_intro: "Wellicht ben je ook geïnteresseerd in…"
       similar_script_html: "%{name} - %{description}"
-    library_instructions_html: "Dit script moet niet direct worden geïnstalleerd - het is een bibliotheek voor andere scripts om op te nemen met de meta-richtlijn %{code}"
     deleted_notice: "Dit script is verwijderd."
     deleted_notice_with_reason: "Dit script is verwijderd op basis van %{report_link:deze melding}."
     deleted_notice_with_related: "Het gevraagde script is verwijderd, maar er zijn enkele verwante scripts."
@@ -70,7 +69,6 @@ nl:
     delete_update_behaviours:
       keep: "Niets aan veranderen."
       blanked: "Bijwerken naar een blanco script. Dit is nuttig als het script een negatief effect heeft op de betrokken sites."
-      redirect: "Bezoekers doorsturen naar onderstaand script."
     delete_permanently_heading: "Permanent verwijderen"
     delete_permanently_explanation_html: >-
         <p>Het permanent verwijderen van de script zal je script en alle geassocieerde
@@ -226,7 +224,6 @@ nl:
     warning_version_not_incremented_html: "Je hebt de code bijgewerkt, maar het <code>@version</code>-nummer niet verhoogd. Personen die je script reeds geïnstalleerd hebben, krijgen hierdoor mogelijk niet de recentste code."
     warning_version_missing_html: "Je bent vergeten om <code>@version</code> op te geven. <code>@version</code> is vereist om updates te ontvangen. Geef bijvoorbeeld op: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "<code>@version</code> automatisch genereren"
-    warning_namespace_missing_html: "Je hebt geen <code>@namespace</code> opgegeven. <code>@namespace</code> voorkomt conflicten met andere, gelijknamige scripts. <code>@namespace</code> hoeft slechts een unieke tekenreeks te zijn, bijvoorbeeld een url in jouw beheer."
     warning_namespace_missing_generate_automatically_html: "<code>@namespace</code> automatisch genereren"
     warning_namespace_changed_html: "Je <code>@namespace</code> is gewijzigd. Een consistente <code>@namespace</code> stelt gebruikers in staat je script opnieuw te installeren zodat de code kan worden bijgewerkt."
     warning_potentially_minified_html: "Het lijkt erop dat jescript minimalistische (gecomprimeerde) code bevat. Als je een minimalistische bibliotheek gebruikt, gebruik dan bij voorkeur <code>@require</code> van %{allowed_requires_link}. Script met minimalistische code is onderhevig aan verwijdering."
@@ -242,7 +239,6 @@ nl:
     localized_additional_info_with_no_name: "Er is extra informatie opgegeven voor de taal ‘%{locale_code}’, maar @name:%{locale_code} is niet aangetroffen."
     invalid_matchers: "Ongeldige overeenkomsten: %{matches}"
     code_syncing_from_url_html: "De code van dit script is ingesteld om te synchroniseren van %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} kan scripts importeren die ergens anders worden gehost, bijv. op een versiebeheersysteem (zoals GitHub), je eigen server of een andere gebruikersscript-hostingsite. Om synchronisatie van je script in te schakelen, dien je een url op te geven: %{field}"
     code_syncing_from_webhook_html: "De scriptcode vermeldt synchronisatie met een webhook. Er zullen webhookverzoeken naar dit script plaatsvinden op basis van deze url: %{field}"
     sync_type_intro: "Het script zal worden gesynchroniseerd:"
     sync_type_1:
@@ -415,9 +411,6 @@ nl:
         one: "Je hebt een script met onjuiste subbron-controlesom: %{script_links}."
         other: "Je hebt scripts met onjuiste subbron-controlesommen: %{script_links}."
       script_notice:
-        text_html:
-          one: "Dit script bevat een onjuiste subbron-controlesom: %{detail}."
-          other: "Dit script bevat onjuiste subbron-controlesommen: %{detail}."
         detail: "<code>%{url}</code> dient de controlesom <code>%{expected_hash}</code> te gebruiken (recentste controle: %{last_checked_at})"
   script_sets:
     heading: "Scriptgroepen"
@@ -532,8 +525,6 @@ nl:
     sign_in_external: "Inloggen met externe dienst"
     sign_in_with: "Inloggen met %{provider}"
     sign_in_password: "Inloggen met wachtwoord"
-    sign_in_email_used_no_external_services_html: "‘%{email}’ is al in gebruik door gebruiker ‘%{user_name}’. Als jij dat bent en wilt inloggen met de inlogdienst ‘%{provider}’, %{sign_in_link} je account en voeg daarna de %{provider}-inlogdienst toe."
-    sign_in_email_used_with_external_services_html: "‘%{email}’ is al in gebruik door gebruiker ‘%{user_name}’, die inlogt met %{existing_providers}. Als jij dat bent en wilt inloggen met de inlogdienst ‘%{provider}’, %{sign_in_link} op je account en voeg daarna de %{provider}-inlogdienst toe."
     sign_in_email_used_sign_in_link: "log dan in"
     sign_in_email_missing: "%{site_name}vereist dat ieder account is voorzien van een e-mailadres, maar %{provider} leverde geen adres aan. Je kunt je %{provider}-account bijwerken en proberen opnieuw in te loggen of via %{site_name} zelf een account aan te maken op en dan je %{provider}-account toe te voegen."
     sign_in_name_used: "De naam ‘%{name}’ is al in gebruik. Kies een andere naam."
@@ -854,16 +845,6 @@ nl:
           <p>Let op: deze regels zijn alléén van toepassing op externe, uitvoerbare code. Het laden van niet-uitvoerbare code, zoals json en css, is altijd toegestaan.</p>
       rationale:
         title: Rationeel
-        content_html: |
-            <p>Gebruikersscripts zijn technisch in staat om andere scripts te laden en uit te voeren. Dit kan op verschillende manieren, waaronder:</p>
-            <ul>
-            <li>De %{require_doc_link:<code>@require</code>}- en %{resource_doc_link:<code>@resource</code>}-sleutels;</li>
-            <li><code>XmlHttpRequest</code> om een script op te halen en <code>eval</code> om het uit te voeren;</li>
-            <li>Door een <code>&lt;script&gt;</code>-tag toe te voegen;</li>
-            <li>Met Webpack's %{webpack_externals_link:<code>externals</code>}-optie;</li>
-            <li>Door een update van het script uit te voeren, automatisch of middels een gebruikersactie.</li>
-            </ul>
-            <p>Dit is een handige functie en de meeste scriptmakers gebruiken dit voor legitieme doeleinden, maar de functie kan ook worden misbruikt. Een van de kernwaarden van %{site_name} is dat de gebruiker code van een script moet kunnen inspecteren. Externe scripts kunnen deze werkwijze op verschillende manieren omzeilen: zonder waarschuwing of geschiedenis, door het tonen van verschillende code aan verschillende mensen en door het verbergen van schadelijke code te midden van bekende bibliotheken. Zelfs áls iemand een extern script zou controleren en het als legitiem zou aanmerken, dan nog is er geen garantie dat een script altijd legitiem is of zal zijn.</p>
       cdns:
         title: Contentdeliverynetwerken (CDNs)
         content_html: |
@@ -1379,7 +1360,6 @@ nl:
     attribution: "Auteursrecht van de scripts - zie elk individueel script voor licentie-informatie"
   importing:
     title: Scripts importeren
-    intro: "%{site_name} kan scripts importeren die ergens anders worden gehost, bijv. op een versiebeheersysteem (zoals GitHub), je eigen server of een andere gebruikersscript-hostingsite."
     url_entry_label: Geef de import-url's op, één per regel. De url's moeten direct verwijzen naar js- of css-bestanden.
     language:
       label: In welke taal zijn bovenstaande url's opgemaakt?

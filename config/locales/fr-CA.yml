@@ -37,7 +37,6 @@ fr-CA:
     downgrade: "Rétrograder vers la version %{version}"
     reinstall: "Réinstaller la version %{version}"
     old_version_warning: "Ce n'est pas la dernière version de ce script. Si vous l'installez, vous ne serez jamais mis à jour vers une version plus récente. Installer quand même?"
-    library_instructions_html: "Ce script ne devrait pas être installé directement. C'est une librairie créée pour d'autres scripts. Elle doit être inclus avec la commande %{code}"
     deleted_notice: "Ce script a été supprimé."
     deleted_notice_with_related: "Le script que vous avez demandé a été supprimé, mais voici des scripts associés"
     deleted_undelete_notice_html: "Le script a été verrouillé par un modérateur et sa suppression ne peu pas pas être annulée. La raison fournie est: \"%{delete_reason}\"."
@@ -58,7 +57,6 @@ fr-CA:
     delete_update_behaviours:
       keep: "Ils le garderont tel quel."
       blanked: "Ils seront mis à jour en un script vide. Cela est utile quand le script a une influence négative sur les sites sur lequel il est exécuté."
-      redirect: "Ils seront redirigé et mis à jour vers le script que vous spécifiez ci-dessous."
     delete_permanently_heading: "Suppression définitive"
     delete_permanently_explanation_html: >-
         <p>La suppression définitive de votre script le supprimera ainsi que tous

@@ -37,7 +37,6 @@ ro:
     downgrade: "Reîntoarce la versiunea %{version}"
     reinstall: "Reinstalează versiunea %{version}"
     old_version_warning: "Aceasta nu este cea mai recentă versiune a acestui script. Dacă îl vei instala, nu va fi niciodată actualizat la o versiune mai noua. Instalezi oricum?"
-    library_instructions_html: "Acest script nu ar trebui instalat direct. Aceasta este o bibliotecă pentru alte scripturi care este inclusă prin directiva meta a %{code}"
     deleted_notice: "Acest script a fost șters."
     deleted_notice_with_reason: "Acest script a fost sters din cauza %{report_link:this report}"
     deleted_notice_with_related: "Script-ul pe care îl cauți a fost șters, dar aici sunt cateva script-uri asemănătoare."
@@ -62,7 +61,6 @@ ro:
     delete_update_behaviours:
       keep: "Îl vor păstra așa cum este."
       blanked: "Acesta se va actualiza la un script gol. Acest lucru este adecvat atunci când scriptul are un efect negativ pe siturile pe care se execută."
-      redirect: "Acestea vor fi redirecționate și actualizate la scriptul pe care îl specificați mai jos."
     delete_permanently_heading: "Șterge-l permanent"
     delete_permanently_explanation_html: >-
         <p>Ștergerea permanentă a script-ului tau va șterge și înregistrările asociate
@@ -191,7 +189,6 @@ ro:
     warning_version_not_incremented_html: "Ați actualizat codul dar nu ați crescut numărul de <code>@versiune</code>. Acei care au instalat anterior scriptul dvs. ar putea să nu obțină codul actualizat."
     warning_version_missing_html: "Nu ati specificat<code>@version</code>.<code>@version</code>este necesara pentru ca utilizatorii sa primeasca actualizari. Puteti sa specificati una ca asa: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Genereaza <code>@version</code> automat"
-    warning_namespace_missing_html: "Nu ati specificat <code>@namespace</code>. <code>@namespace</code> ajuta la prevenirea coliziunilor daca utilizatorii instaleaza alt script cu acleasi nume. <code>@namespace</code> doar trebuie sa fie un string unic; de multe ori un URL pe care il controlati este utilizat."
     warning_namespace_missing_generate_automatically_html: "Genereaza un <code>@namespace</code> automat"
     warning_namespace_changed_html: "<code>@namespace</code> a fost schimbat. Un <code>@namespace</code> consistent dă libertatea utilizatorilor de a re-instala script-ul sa iî actualizeze."
     warning_potentially_minified_html: "Script-ul tău pare ca ar conține cod micșorat (compresat). Dacă folosești o librărie micoșrată, te rog în loc de <code>@cere</code> de pe %{allowed_requires_link}. Script-urile micșorate sunt supuse ștergerii."
@@ -203,7 +200,6 @@ ro:
     additional_info_locale_repeated: "Furnizează doar o informație adițională pentru locala '%{locale_code}'."
     localized_additional_info_with_no_name: "Au fost specificate informații pentru locala '%{locale_code}', dar nici un @nume:%{locale_code} nu a fost specificat."
     code_syncing_from_url_html: "Codul scriptului este setat să sincronizeze din: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} poate importa scripturi care sunt deja gazduite în altă parte, de exemplu un sistem de controlare al versiunilor (cum ar fi GitHub), server-ul tau sau alt site care gazduiește scripturi de utilizator. Pentru a activa sincronizarea, furnizeaza-ne un URL: %{field}"
     sync_type_intro: "Script-ul va fi sincronizat:"
     sync_type_1:
       name: Manual
@@ -416,8 +412,6 @@ ro:
     sign_in_external: "Autentificare printr-un serviciu extern"
     sign_in_with: "Autentifică-te cu %{provider}"
     sign_in_password: "Autentifică-te cu o parolă"
-    sign_in_email_used_no_external_services_html: "E-mail-ul '%{email}' este deja folosit de utilizatorul '%{user_name}'. Dacă acesta ești tu și vrei să adaugi o metoda adițională de autentificare cu %{provider},  autentifică-te %{sign_in_link} pe cont prima dată, apoi adauga-ți autentificare cu %{provider}."
-    sign_in_email_used_with_external_services_html: "E-mail-ul '%{email}' este deja folosit de utilizatorul '%{user_name}', care se autentifică cu %{existing_providers}. Dacă acesta ești tu și vrei să adaugi o metodă adițională de autentificare cu %{provider}, autentifică-te %{sign_in_link} pe cont prima dată, apoi adauga-ți autentificare cu %{provider}."
     sign_in_email_used_sign_in_link: "autentificare"
     sign_in_email_missing: "Site-ul %{site_name} are nevoie de o adresă de e-mail pentru a-ți crea un cont, dar %{provider} nu ți-a dat unul. Poți ori să-ți actualizezi contul de pe %{provider} să poți avea unul, și după să te autentifici iar, sau creaza un cont normal cu e-mail/parola pe %{site_name}, apoi adaugă-ți contul de pe %{provider} pe el."
     sign_in_name_used: "Numele '%{name}' este deja folosit. Alege unul diferit."
@@ -873,7 +867,6 @@ ro:
     attribution: "Dă-le drepturi de autor autorilor scriptului, vezi fiecare script individual pentru a-l licenția"
   importing:
     title: Import scripts
-    intro: "%{site_name}poate importa scripturi care sunt deja găzduite în altă parte, de exemplu într-un sistem de control al versiunilor (cum ar fi GitHub), pe propriul server sau pe un alt site de găzduire a scripturilor utilizatorului."
     submit: Import
     previously_imported:
       heading: Scripturi importate anterior

@@ -45,7 +45,7 @@ sk:
       info_html: "Teraz by ste mali mať nainštalovaný skript %{script}. Ak ste mali problémy s inštaláciou, %{help_link:prečítajte si našu dokumentáciu}. Vaša spätná väzba je dôležitá na udržanie kvality skriptov na %{site_name}. Keď ste vyskúšali %{script}, zvážte, prosím, %{feedback_link:napísanie recenzie}."
       promoted_script_intro: "Možno sa vám bude páčiť aj"
       similar_script_html: "%{name} – %{description}"
-    library_instructions_html: "Tento skript by nemal byť nainštalovaný priamo. Je to knižnica pre ďalšie skripty, ktorú by mali používať cez meta príkaz  %{code}"
+    library_instructions_html: "Tento skript by sa nemal inštalovať priamo. Ide o knižnicu, ktorú môžu ostatné skripty používať pomocou meta-direktívy %{code}"
     deleted_notice: "Tento skript bol odstránený."
     deleted_notice_with_reason: "Tento skript bol odstránený na základe %{report_link:tejto sťažnosti}."
     deleted_notice_with_related: "Skript, ktorý požadujete bol odstránený, ale tu sú podobné skripty."
@@ -61,6 +61,13 @@ sk:
     info_page: "Info"
     code_page: "Kód"
     wrap_lines: "Zalomiť riadky"
+    explain_with_claude: "✨ Vysvetli kód."
+    ai_warning:
+      title: "Pred použitím AI"
+      accuracy: "Vysvetlenia generované AI môžu byť nepresné alebo neúplné. Neverte im automaticky; skontrolujte zdrojový kód a overte dôležité tvrdenia."
+      account: "Vyžaduje sa účet Claude. Všetky žiadosti, ktoré odošlete Claudeovi, sa budú odpočítavať z vášho účtu Claude."
+      cancel: "Zrušiť"
+      continue: "Pokračujte do Clauda"
     history_page: "História"
     feedback_page: "Spätná väzba (%{count})"
     stats_page: "Štatistika"
@@ -72,7 +79,7 @@ sk:
     delete_update_behaviours:
       keep: "Ponechať to tak, ako to je."
       blanked: "Aktualizovať na prázdny skript. Vhodné pre skripty, ktoré negatívne ovplyvňujú chod stránky."
-      redirect: "Budú presmerovaní a aktualizovaní na skript, ktorý zadáte nižšie."
+      redirect: "Budú presmerované a aktualizované podľa skriptu, ktorý uvediete nižšie."
     delete_permanently_heading: "Trvalé odstránenie"
     delete_permanently_explanation_html: >-
         <p>Trvalé odstránenie skriptu odstráni skript a všetky jeho záznamy, okrem
@@ -227,7 +234,7 @@ sk:
     warning_version_not_incremented_html: "Aktualizovali ste kód, ale nepovýšili ste <code>@version</code>. Tí, ktorí si predtým nainštalovali váš skript nemusia dostať aktualizáciu."
     warning_version_missing_html: "Nezadali ste <code>@version</code>. Metakľúč <code>@version</code> je pre používateľov potrebný na získavanie aktualizácií. Môžete ju zadať takto: <code>// @version 1.0</code>."
     warning_version_missing_generate_automatically_html: "Generovať <code>@version</code> automaticky"
-    warning_namespace_missing_html: "Nezadali ste <code>@namespace</code>. Metakľúč <code>@namespace</code> pomáha predchádzať kolíziám, ak používatelia nainštalujú iný skript s rovnakým názvom. <code>@namespace</code> musí byť unikátny reťazec, často sa používa URL vo vašej správe."
+    warning_namespace_missing_html: "Neuviedli ste <code>@namespace</code>. <code>@namespace</code> pomáha predchádzať kolíziám, ak si používatelia nainštalujú iný skript s rovnakým názvom. <code>@namespace</code> musí byť len jedinečný reťazec; často sa používa URL, ktorú máte pod kontrolou."
     warning_namespace_missing_generate_automatically_html: "Generovať <code>@namespace</code> automaticky"
     warning_namespace_changed_html: "Váš <code>@namespace</code> sa zmenil. Konzistentný <code>@namespace</code> umožňuje používateľom preinštalovať skript pre jeho aktualizáciu."
     warning_potentially_minified_html: "Zdá sa, že váš skript obsahuje (zmenšený) komprimovaný kód. Ak používate komprimovanú knižnicu, prosím, vložte ju pomocou <code>@require</code> z %{allowed_requires_link}. Skripty s komprimovaným kódom nie sú povolené a budú odstránené."
@@ -243,7 +250,7 @@ sk:
     localized_additional_info_with_no_name: "Dodatočné informácie boli uvedené pre jazyk '%{locale_code}', ale nebol doplnený parameter @name:%{locale_code}."
     invalid_matchers: "Použití neplatné metakľúče: %{matches}"
     code_syncing_from_url_html: "Tento kód skriptu je nastavený na synchronizáciu z: %{field}"
-    provide_code_syncing_from_url_html: "%{site_name} dokáže importovať skripty, ktoré sú hotovostné už niekde inde, napríklad na verziovacom systéme (ako GitHub), vlastnom serveri, alebo ďalšej stránke s používateľskými skriptami. Pre zapnutie synchronizácie vášho skriptu, zadajte URL: %{field}"
+    provide_code_syncing_from_url_html: "%{site_name} dokáže importovať skripty, ktoré sú už hostované inde, napríklad v systéme na správu verzií (ako Github), na vašom vlastnom serveri alebo na inej stránke slúžiacej na hostovanie používateľských skriptov. Ak chcete povoliť synchronizáciu vášho skriptu, zadajte URL adresu: %{field}"
     code_syncing_from_webhook_html: "Kód tohto skriptu je nastavený na synchronizáciu s webhookom. Na základe tejto adresy URL budeme tomuto skriptu priraďovať požiadavky webhooku: %{field}"
     sync_type_intro: "Skript bude synchronizovaný:"
     sync_type_1:
@@ -431,10 +438,10 @@ sk:
         other: "Máte skripty s nesprávnymi hashmi integrity čiastkových zdrojov:\n%{script_links}."
       script_notice:
         text_html:
-          one: "Tento skript používa nesprávny hash integrity čiastkového zdroja: %{detail}."
-          few: "Tento skript používa nesprávne hashe integrity čiastkových zdrojov: %{detail}."
-          many: "Tento skript používa nesprávne hashe integrity čiastkových zdrojov: %{detail}."
-          other: "Tento skript používa nesprávne hashe integrity čiastkových zdrojov: %{detail}."
+          one: "Tento skript používa nesprávny hash integrity podzdroja: %{detail}."
+          few: "Tento skript používa nesprávne hashe integrity podzdroja: %{detail}."
+          many: "Tento skript používa nesprávne hashe integrity podzdroja: %{detail}."
+          other: "Tento skript používa nesprávne hashe integrity podzdroja: %{detail}."
         detail: "URL<code>%{url}</code> by mala používať hash <code>%{expected_hash}</code> (naposledy kontrolované %{last_checked_at})"
   script_sets:
     heading: "Zbierka skriptov"
@@ -584,8 +591,8 @@ sk:
     sign_in_external: "Prihlásiť sa cez externú službu"
     sign_in_with: "Prihlásiť sa cez %{provider}"
     sign_in_password: "Prihlásiť sa s heslom"
-    sign_in_email_used_no_external_services_html: "'%{email}' už používa iný používateľ '%{user_name}'. Ak ste to Vy, a prajete si pridať ďalšie prihlásenie cez %{provider}, %{sign_in_link} k vášmu účtu, a potom pridajte prihlásenie cez %{provider}."
-    sign_in_email_used_with_external_services_html: "'%{email}' už používa používateľ '%{user_name}', ktorý sa prihlásil cez %{existing_providers}. Ak ste to Vy, a prajete si pridať ďalšie prihlásenie cez %{provider}, %{sign_in_link} k vášmu účtu, a potom pridajte prihlásenie cez %{provider}."
+    sign_in_email_used_no_external_services_html: "E-mail \"%{email}\" sa už používa používateľom \"%{user_name}\". Ak ste to vy a chcete sa dodatočne prihlásiť cez %{provider}, najprv sa prihláste na svoj účet cez %{sign_in_link} a potom pridajte svoje prihlasovacie údaje pre %{provider}."
+    sign_in_email_used_with_external_services_html: "E-mail \"%{email}\" sa už používa požívateľom \"%{user_name}\", ktorý sa prihlasuje pomocou %{existing_providers}. Ak ste to vy a chcete sa dodatočne prihlásiť cez %{provider}, %{sign_in_link} najprv na svoj účet, potom pridajte svoje prihlasovacie údaje pre %{provider}."
     sign_in_email_used_sign_in_link: "prihlásiť sa"
     sign_in_email_missing: "%{site_name} potrebuje pre vytvorenie nového účtu email, ale %{provider} žiadnu adresu neposkytol. Môžete buď pridať účet k vášmu %{provider} účtu, a potom sa skúsiť prihlásiť znova, alebo vytvoriť normálny účet email/heslo na %{site_name}, a potom naň pridať %{provider} účet."
     sign_in_name_used: "Meno '%{name}' sa už používa. Zvoľte iné."
@@ -890,9 +897,12 @@ sk:
       ask_in_forum_link_text: 'opýtať na fóre'
       user_page_link_text: 'stránke používateľa'
       post_new_script_link_text: 'poslať nový skript'
+    rules:
+      title: "Pravidlá %{site_name}"
     code_rules:
       title: "Pravidlá pre poslané skripty na %{site_name}"
       preamble: Toto sú požiadavky na skripty odosielané do %{site_name}. Ich cieľom je udržať %{site_name} na bezpečnom a vhodnom mieste pre používateľské skripty. Akýkoľvek skript, ktorý nespadá do týchto požiadaviek, môžu moderátori %{site_name} vymazať.
+      rules: Pravidlá, ktoré sa konkrétne netýkajú kódu, nájdete vo všeobecných %{rules_link:pravidlách pre %{site_name}}.
       functionality_header: Funkčnosť
       description: Skripty musia obsahovať opis toho, čo robia, a nesmú robiť veci bezdôvodne mimo neho. Používatelia musia pred inštaláciou skriptu vedieť, čo urobí.
       reason: Skripty musia mať dôvod na to, aby boli skriptom. Napríklad skript, ktorý iba nasmeruje používateľa na web, nemusí byť skript; môže to byť odkaz. Skripty, ktoré používajú webovú službu na vykonanie akcie na aktuálnej stránke (napr. prevod na iný formát), sú povolené.
@@ -930,15 +940,7 @@ sk:
       rationale:
         title: Odôvodnenie
         content_html: |
-            <p>Používateľské skripty majú technickú schopnosť načítať a vykonávať iné skripty. To možno vykonať niekoľkými rôznymi spôsobmi, vrátane:</p>
-            <ul>
-            <li>%{require_doc_link:<code>@require</code>} a %{resource_doc_link:<code>@resource</code>} metadátové kľúče.</li>
-            <li><code>XmlHttpRequest</code>na stiahnutie skriptu, a potom <code>eval</code> na vykonanie.</li>
-            <li>Dynamické pridanie značky <code>&lt;script&gt;</code>.</li>
-            <li>Možnosti webpakov %{webpack_externals_link:externals<code>}.</li>
-            <li>Vykonanie aktualizácie skriptu, či už automaticky alebo usmernením používateľa na vykonanie akcie.</li>
-            </ul>
-            <p>Hoci ide o užitočnú funkciu a väčšina autorov skriptov ju využíva na legitímne účely, môže byť použitá aj zlomyseľne. Jednou zo základných zásad stránky %{site_name} je, že používateľ musí mať možnosť kontrolovať kód v skripte. Externé skripty môžu túto zásadu obchádzať viacerými spôsobmi: môžu sa meniť bez varovania alebo histórie, môžu slúžiť na zobrazenie rôzneho kódu rôznym ľuďom a môžu sa použiť na skrytie škodlivého kódu uprostred známych knižníc. Aj keby niekto skontroloval externý skript a určil ho ako legitímny, nebola by to žiadna záruka, že tento skript vždy bol alebo vždy bude legitímny.</p>
+            <p>Používateľské skripty majú technickú schopnosť načítať a spustiť iné skripty. To je možné vykonať niekoľkými rôznymi spôsobmi, vrátane:</p><ul><li>Kľúče metaúdajov %{require_doc_link:<code>@require</code>} a %{resource_doc_link:<code>@resource</code>}.</li><li><code>XmlHttpRequest</code> na stiahnutie skriptu a následne <code>eval</code> na jeho spustenie.</li><li>Dynamické pridanie značky <code>&lt;script&gt;</code>.</li><li>Možnosť %{webpack_externals_link:<code>externé</code>} vo Webpacku.</li><li>Vykonanie aktualizácie skriptu, či už automaticky, alebo nasmerovaním používateľa na vykonanie akcie.</li></ul><p>Hoci ide o užitočnú funkciu a väčšina autorov skriptov ju používa na legitímne účely, dá sa využiť aj na škodlivé účely. Jedným zo základných princípov %{site_name} je, že používateľ musí mať možnosť skontrolovať kód v skripte. Externé skripty môžu tento princíp obísť viacerými spôsobmi: môžu sa meniť bez varovania alebo histórie, môžu poskytovať odlišný kód rôznym ľuďom a môžu sa použiť na skrytie škodlivého kódu uprostred známych knižníc. Aj keby niekto skontroloval externý skript a zistil, že je legitímny, nebola by to žiadna záruka, že skript bol vždy alebo vždy bude legitímny.</p>
       cdns:
         title: Sieť pre doručovanie obsahu (CDN)
         content_html: |
@@ -1079,14 +1081,16 @@ sk:
           ak si tento skript nainštalujú.</p>
       data_retention_html: >
           <h2>Uchovávanie údajov</h2> <p>%{site_name} uchováva údaje používateľských
-          účtov a obsah uverejnený používateľmi (ako sú skripty a komentáre) na neurčito.
-          Používatelia môžu odstrániť svoje účty a obsah %{delete_user_link:tu}.</p>
-          <p>Keď je účet odstránený, jeho konverzácie a správy sa odstránia všetkým
-          účastníkom.</p> <p>Anonymné údaje prehliadania, ako je IP adresa, používateľský
-          agent a navštívené stránky, sa uchovávajú jeden týždeň po prístupe.</p>
-          <p>Záznamy v databáze týkajúce sa podaní na kontrolu spamových komentárov
-          odoslaných do služby Akismet sa zvyčajne odstránia po uplynutí jedného týždňa,
-          avšak zostávajú uchované, pokiaľ je príslušná správa v riešení.</p>
+          účtov a obsah zverejnený používateľmi (ako sú skripty a komentáre) na neurčito.
+          Používatelia môžu odstrániť svoje účty a obsah %{delete_user_link:tu}. V
+          prípade akýchkoľvek špeciálnych situácií týkajúcich sa odstránenia údajov
+          %{contact_link:nás kontaktujte}.</p> <p>Keď je účet odstránený, jeho konverzácie
+          a správy sa odstránia všetkým účastníkom.</p> <p>Anonymné údaje o prehliadaní,
+          ako je IP adresa, používateľský agent a navštívené stránky, sa uchovávajú
+          jeden týždeň po prístupe.</p> <p>Záznamy databázy o odoslaných príspevkoch
+          na kontrolu spamu v komentároch odoslaných do služby Akismet sa zvyčajne
+          odstránia po jednom týždni, uchovávajú sa však dovtedy, kým je súvisiaca
+          správa nevybavená.</p>
       third_party_libraries_html: >
           <h2>Knižnice tretích strán</h2> <p>%{site_name} môže obsahovať kód tretích
           strán slúžiaci na zbieranie štatistických údajov alebo zobrazovanie reklám
@@ -1250,20 +1254,13 @@ sk:
         <li>Zneužitie tejto funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
 
         </ul>
-    new_message_notes_html: >
-        <p>Pred nahlásením si uvedomte:</p> <ul>
-
-        <li>Všetko, čo do svojej sťažnosti zahrniete, bude verejne viditeľné, avšak
-        len moderátori budú vedieť, že ste to práve vy, kto ju odoslal aj jej obsah.</li>
-
-        <li>Moderátor posúdi vašu sťažnosť a podľa toho bude konať.</li>
-
-        <li>Nesúhlas s obsahom alebo presvedčenie, že je nepravdivý, nie je platným
-        dôvodom na nahlásenie.</li>
-
-        <li>Zneužitie tejto funkcie nahlasovania môže viesť k <i>vášmu</i> zablokovaniu.</li>
-
-        </ul>
+    new_message_report_notes_html: >
+        <p>Pred hlásením si uvedomte:</p> <ul>  <li>Všetko, čo do hlásenia uvediete,
+        bude verejne viditeľné, avšak len moderátori budú môcť zistiť, že ste to boli
+        práve vy, kto hlásenie podal, a budú mať prístup k obsahu správy.</li>  <li>Moderátor
+        vaše hlásenie preskúma a podnikne príslušné kroky.</li>  <li>Nesúhlas s obsahom
+        alebo presvedčenie, že je nepravdivý, nie je platným dôvodom na nahlásenie.</li>  <li>Zneužitie
+        tejto funkcie nahlásenia môže viesť k <i>vám</i> a k zablokovaniu vášho účtu.</li></ul>
     reason:
       non_functional: "Skript nefunguje"
       paid_benefits: "Zaplatili ste za funkcie, ale nedostali ste to, čo ste si kúpili"
@@ -1628,7 +1625,7 @@ sk:
     attribution: "Autorské práva autorov skriptov nájdete na jednotlivých stránkach skriptov"
   importing:
     title: Importovať skripty
-    intro: "%{site_name} dokáže importovať skripty, ktoré už sú hostované niekde inde, napríklad v systéme správy verzií (ako GitHub), vlastnom serveri, alebo ďalšej stránke s používateľskými skriptami."
+    intro: "%{site_name} dokáže importovať skripty, ktoré sú už hostované inde, napríklad v systéme na správu verzií (ako Github), na vašom vlastnom serveri alebo na inej stránke slúžiacej na hostovanie používateľských skriptov."
     url_entry_label: Zadajte URL adresy, z ktorých sa majú importovať, oddelené novými riadkami. Mali by to byť URL na neupravené JS-y alebo CSS súbory.
     language:
       label: V akom jazyku sú uvedené adresy URL?
