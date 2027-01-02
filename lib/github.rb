@@ -53,18 +53,13 @@ class Github
     end
 
     def urls_for_ref(repo_url, ref, file, release: false)
-      # construct the raw URLs from the provided info. This will be used to find the related scripts. Need handle spaces as %20 and +.
-      urls = possible_sync_url_prefixes_for_repo_url(repo_url, release:).map do |url|
-        next ["#{url}#{file.tr(' ', '+')}", "#{url}#{CGI.escape(file).tr(' ', '+').gsub('%2F', '/')}"] if url.ends_with?('latest/download/')
-
-        [
-          "#{url}#{ref}/#{file.tr(' ', '+')}",
-          "#{url}#{ref}/#{CGI.escape(file).tr(' ', '+').gsub('%2F', '/')}",
-          *WebhookFilePath.url_forms(file).map { |path| "#{url}#{ref}/#{path}" },
-        ]
+      # construct the raw URLs from the provided info. This will be used to find the related scripts.
+      paths = WebhookFilePath.url_forms(file)
+      urls = possible_sync_url_prefixes_for_repo_url(repo_url, release:).flat_map do |url|
+        prefix = url.ends_with?('latest/download/') ? url : "#{url}#{ref}/"
+        paths.map { |path| "#{prefix}#{path}" }
       end
-      urls = urls.flatten
-      (urls + urls.map { |url| url.gsub('+', '%20') }).uniq
+      urls.uniq
     end
 
     def possible_sync_url_prefixes_for_repo_url(repo_url, release: false)

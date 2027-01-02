@@ -12,7 +12,8 @@ class WebhookFilePath
 
   # All the forms the path can have in a URL.
   def self.url_forms(path)
-    [path] + UNENCODED_PUNCTUATION.map { |punctuation| Addressable::URI.encode_component(path, "A-Za-z0-9\\-._~/#{Regexp.escape(punctuation)}") }
+    # Some people only encode the spaces.
+    [path, path.gsub(' ', '%20')] + UNENCODED_PUNCTUATION.map { |punctuation| Addressable::URI.encode_component(path, "A-Za-z0-9\\-._~/#{Regexp.escape(punctuation)}") }
   end
 
   # The plain path for a path taken from a URL.
