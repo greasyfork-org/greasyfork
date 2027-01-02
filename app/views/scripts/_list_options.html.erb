@@ -103,9 +103,9 @@ current_options[:rel] = rel if rel
 
   <% # This doesn't work for search
   if include_script_sets && (action_name != 'index' || params[:q].blank?)  && user_signed_in? && !current_user.script_sets.empty? %>
-    <div id="script-list-set" class="list-option-group">Script set:
+    <div id="script-list-set" class="list-option-group"><%= t('scripts.listing_filter_by_set_label') %>
       <ul>
-        <%= script_list_link('All', **current_options.merge(set: nil)) %>
+        <%= script_list_link(t('scripts.listing_set_all'), **current_options.merge(set: nil)) %>
         <% ScriptSet.favorites_first(current_user.script_sets).each do |set| %>
           <%= script_list_link(set.display_name, **current_options.merge(set: set.id.to_s)) %>
         <% end %>
