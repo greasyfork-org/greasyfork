@@ -376,4 +376,15 @@ class BitbucketWebhookTest < ActionDispatch::IntegrationTest
     assert_equal '200', response.code
     assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
   end
+
+  def test_webhook_change_encoded_filename
+    script = Script.find_by(sync_identifier: 'https://github.com/JasonBarnabe/webhooktest/raw/master/test.user.js')
+    script.update!(sync_identifier: 'https://bitbucket.org/JasonBarnabe/webhookstest/raw/master/My%20Script.user.js')
+    Git.expects(:get_contents).yields('My Script.user.js', '12245dbfb00de399a3108828b5aa2dc8bdbc4107', script.newest_saved_script_version.rewritten_code)
+    Git.expects(:get_files_changed).yields('12245dbfb00de399a3108828b5aa2dc8bdbc4107', ['My Script.user.js'])
+    user = users(:one)
+    webhook_request(user)
+    assert_equal '200', response.code
+    assert_equal({ 'updated_scripts' => ["https://greasyfork.org/en/scripts/#{script.reload.to_param}"], 'updated_failed' => [] }, response.parsed_body)
+  end
 end

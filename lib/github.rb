@@ -46,7 +46,7 @@ class Github
       urls = possible_sync_url_prefixes_for_repo_url(repo_url, release: true)
       sync_identifiers = Script.where((['sync_identifier LIKE ?'] * urls.count).join(' OR '), *urls.map { |url| "#{Script.sanitize_sql_like(url)}%" }).pluck(:sync_identifier)
 
-      rv = sync_identifiers.map { |file| file_from_root_for_url(file, repo_url) }.index_with { |file| { messages: [release_name], urls: urls_for_ref(repo_url, ref, file, release: true) + urls_for_ref(repo_url, default_branch, file, release: true), ref: } }
+      rv = sync_identifiers.map { |url| WebhookFilePath.from_url(file_from_root_for_url(url, repo_url)) }.index_with { |file| { messages: [release_name], urls: urls_for_ref(repo_url, ref, file, release: true) + urls_for_ref(repo_url, default_branch, file, release: true), ref: } }
       rv.each do |file, info|
         info[:asset_url] = assets.find { |asset| asset[:name] == file }&.[](:browser_download_url)
       end
@@ -60,6 +60,7 @@ class Github
         [
           "#{url}#{ref}/#{file.tr(' ', '+')}",
           "#{url}#{ref}/#{CGI.escape(file).tr(' ', '+').gsub('%2F', '/')}",
+          *WebhookFilePath.url_forms(file).map { |path| "#{url}#{ref}/#{path}" },
         ]
       end
       urls = urls.flatten
